@@ -47,10 +47,10 @@
         <table class="ask-table">
           <thead><tr><th scope="col">What you see</th><th scope="col">Usually starts at</th><th scope="col">Check first</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><a href="fix/live-not-on-platform.html">Live in the app, but nobody sees it</a></th><td data-label="Usually starts at">The hub</td><td data-label="Check first">Is the hub live too? OBS needs its own Start Streaming, and a cloud hub its own start.</td></tr>
+            <tr><th scope="row"><a href="fix/live-not-on-platform.html">Live in the app, but nobody sees it</a></th><td data-label="Usually starts at">The hub</td><td data-label="Check first">Is the hub live too? You have to press Start Streaming in OBS. A cloud hub has to be started too.</td></tr>
             <tr><th scope="row"><a href="fix/picture-frozen.html">The picture froze, but you're still live</a></th><td data-label="Usually starts at">The camera, or the source in OBS</td><td data-label="Check first">Does the preview on the phone still move?</td></tr>
             <tr><th scope="row"><a href="fix/no-sound-or-alerts.html">No sound, or the alerts are gone</a></th><td data-label="Usually starts at">The mic, OBS or the alerts' browser source</td><td data-label="Check first">Does the mic level move in your app when you speak?</td></tr>
-            <tr><th scope="row"><a href="fix/second-link-idle.html">The second connection carries nothing</a></th><td data-label="Usually starts at">Your app, or that network</td><td data-label="Check first">Is bonding on, and does each connection show traffic?</td></tr>
+            <tr><th scope="row"><a href="fix/second-link-idle.html">Nothing is going out over the second connection</a></th><td data-label="Usually starts at">Your app, or that network</td><td data-label="Check first">Is bonding on, and does each connection show traffic?</td></tr>
           </tbody>
         </table>
       </div>
@@ -61,7 +61,7 @@
       <div class="read">
         <p>A short glitch while you move is normal: when your phone switches to another cell tower, the connection can lose data or stall for a moment (<a href="why-bonding.html#handover">more on why, with sources</a>). You can't fully avoid that. You can change how long a bad moment lasts, and what your viewers see during it.</p>
 
-        <h3 id="lower-bitrate">Let the bitrate drop before the stream does</h3>
+        <h3 id="lower-bitrate">Let your app lower the bitrate before the stream drops</h3>
         <p>A high <a href="glossary.html#bitrate">bitrate</a> doesn't look better if the connection can't carry it. Then the picture freezes instead. With <a href="glossary.html#adaptive-bitrate">adaptive bitrate</a> on, your app lowers the bitrate when the connection gets weak and raises it again when it recovers. Moblin and BELABOX both have it. VDO.Ninja's IRL guide says the same: if it still freezes while you move, try a lower profile before you raise the bitrate. Smaller frames recover faster after a loss.</p>
 
         <h3 id="time-to-recover">Give the stream time to recover</h3>

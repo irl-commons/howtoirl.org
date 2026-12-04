@@ -668,8 +668,8 @@ answers:
     dir: fix
     back: {href: fix.html, label: All problems}
     icon: i-network
-    title: "The second connection carries nothing"
-    summary: "Connected isn't the same as carrying. Either your app isn't bonding over that connection, or your receiver can't be reached over it."
+    title: "Nothing is going out over the second connection"
+    summary: "A connection can be on and still send none of your stream. Either your app isn't bonding over that connection, or your receiver can't be reached over it."
     layout: steps
     blocks:
       - title: Check that your app bonds

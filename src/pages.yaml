@@ -101,7 +101,7 @@ tips/wifi-off-test.html:
 
 tips/twitch-test-mode.html:
   title: Test on Twitch without going live · How to IRL
-  description: "Add ?bandwidthtest=true after your Twitch stream key: Twitch takes the stream without showing it, and Twitch Inspector shows its bitrate. Take it out before the real stream."
+  description: "Add ?bandwidthtest=true after your Twitch stream key: Twitch gets your stream but doesn't show it to anyone, and Twitch Inspector shows its bitrate. Take it out before the real stream."
   section: tips.html
   illustrations: guide
   share_icon: i-tick
