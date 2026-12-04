@@ -27,7 +27,7 @@
           </ul>
         </div>
 
-        <h3 id="rtmp">RTMP: simple, and every big platform takes it</h3>
+        <h3 id="rtmp">RTMP: simple, and every big platform accepts it</h3>
         <p>RTMP sends your stream over TCP. TCP delivers everything, in order. When a piece goes missing, it's sent again, and everything behind it waits. On a steady connection you never notice. On a mobile connection that loses pieces now and then, those waits can add up, and the stream stutters or drops.</p>
         <p>Twitch, YouTube and Kick all take RTMP, or RTMPS, which is RTMP with encryption. OBS uses it to stream to them.</p>
 
@@ -65,7 +65,7 @@
         <table class="ask-table">
           <thead><tr><th scope="col">Protocol</th><th scope="col">Good for</th><th scope="col">Needs</th></tr></thead>
           <tbody>
-            <tr><th scope="row">RTMP</th><td data-label="Good for">One place, a steady connection</td><td data-label="Needs">Nothing extra: the platform takes it</td></tr>
+            <tr><th scope="row">RTMP</th><td data-label="Good for">One place, a steady connection</td><td data-label="Needs">Nothing extra. The platform accepts RTMP.</td></tr>
             <tr><th scope="row">SRT</th><td data-label="Good for">One mobile connection</td><td data-label="Needs">OBS, a receiver or a cloud hub that takes SRT</td></tr>
             <tr><th scope="row">SRTLA</th><td data-label="Good for">Two or more connections</td><td data-label="Needs">An SRTLA <a href="receiver.html">receiver</a>, then SRT on to OBS or a cloud hub</td></tr>
           </tbody>
@@ -162,7 +162,7 @@
         <ul class="bul">
           <li><strong>SRT's own default is 120 ms.</strong> Both ends can set a latency, and the higher of the two is used.</li>
           <li><strong>The general rule</strong> from Haivision, who made SRT: latency is the round-trip time times a multiplier. On a good network with little loss, about 4 times the round trip. With more loss, more: 8 times at up to 10 % loss. It should also be longer than the longest burst of loss you expect.</li>
-          <li><strong>On the move,</strong> losses can come in bursts, for example while the phone switches towers. That's likely why phone apps start much higher than the rule gives for a ping: Moblin's default is 3000 ms (3 seconds). BELABOX starts at 2000 ms and recommends 1500 to 2500 ms.</li>
+          <li><strong>On the move,</strong> losses can come in bursts, for example while the phone switches towers. That's probably why phone apps start much higher than this rule suggests: Moblin's default is 3000 ms (3 seconds). BELABOX starts at 2000 ms and recommends 1500 to 2500 ms.</li>
           <li class="w"><span class="vh">Watch out: </span>In an SRT address in OBS, latency is in microseconds, not milliseconds: 2 seconds is <code>latency=2000000</code>. Without it, OBS asks for SRT's 120 ms, and the stream uses the other end's setting if that's higher. Moblin and BELABOX count in milliseconds.</li>
         </ul>
         <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md">SRT socket options</a> (<code>SRTO_LATENCY</code>), <a href="https://doc.haivision.com/SRT/1.5.7/latency">Haivision: SRT latency</a>, <a href="https://doc.haivision.com/SRT/1.5.7/rtt-multiplier">Haivision: RTT multiplier</a> (the table by packet loss), <a href="https://doc.haivision.com/SRT/1.5.7/packet-loss-rate">Haivision: packet loss rate</a> (longer than the worst burst), <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/Various/Settings/Settings.swift">Moblin's settings (source code)</a>, <a href="https://github.com/BELABOX/belaUI/blob/ws_nodejs/public/script.js">BELABOX's web interface</a> (<a href="https://github.com/BELABOX/belaUI/blob/ws_nodejs/public/index.html">"Recommended latency: 1500-2500ms"</a>), <a href="https://obsproject.com/kb/srt-protocol-streaming-guide">OBS: SRT protocol streaming guide</a>.</p></details>

@@ -859,7 +859,7 @@ def edit_icon(dataset: str, ident: str, name: str) -> str:
 # (class, anchor, heading, what it is for). Building blocks and docs are not on the streamer site.
 CLASS_SECTIONS = [
     ('phone-app', 'phone-apps', 'Phone streaming apps', 'The app on your phone that films and sends your stream.'),
-    ('helper-app', 'helper-apps', 'Helper apps', 'Small apps around the stream: chat, sharing your location, remote control, a camera into the phone.'),
+    ('helper-app', 'helper-apps', 'Helper apps', 'Small apps that help with your stream: chat, location sharing, remote control, or connecting a camera to the phone.'),
     ('connections', 'connections', 'More connections', 'Add another network to your stream, so one weak signal doesn’t end it.'),
     ('bonding', 'bonding', 'Bonding and receivers', 'A bonded stream leaves over several connections. A receiver joins it back together and passes it on to OBS or the platform.'),
     ('hardware', 'hardware', 'Backpacks and encoders', 'A box that encodes and sends over several modems, and takes a standalone camera. Ready-made, or a kit you build.'),

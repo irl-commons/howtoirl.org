@@ -222,14 +222,14 @@
         </details>
 
         <details class="more fold" id="eu-four-months" open><summary>The four-month check</summary>
-        <p>This check is about living abroad. Normal trips pass it.</p>
+        <p>This check is about living abroad. A normal trip is fine.</p>
         <p>The operator may look at your days and your data use over at least four months. If most of your days or most of your data use were at home, all is fine. Every day your phone logs on to the home network counts as a day at home.</p>
         <p>A stream abroad uses a lot of data, so your days at home are what count. If both your days and your data use point abroad, the operator must warn you first. You then get at least two weeks to change. Only after that may it charge extra, at the same capped price.</p>
         </details>
 
         <details class="more fold" id="eu-routing" open><summary>Where your data goes</summary>
         <p>Inside the EU too, roaming data usually goes to your home network first, which adds delay (see <a href="#abroad">Abroad</a>). The EU rules set prices and quality. They don't say which way your data goes.</p>
-        <p>The <a href="glossary.html#srt-latency">SRT latency setting</a> should cover several round trips, about four on a good network. So if home routing adds 60 ms to the round trip, add about 240 ms of latency. IRL setups often run well above the 120 ms default, so this extra delay often fits. Jitter and loss on the roaming connection matter more. In a <a href="glossary.html#bonding">bonded</a> stream, the worst connection decides.</p>
+        <p>The <a href="glossary.html#srt-latency">SRT latency setting</a> should cover several round trips, about four on a good network. So if home routing adds 60 ms to the round trip, add about 240 ms of latency. IRL setups often run well above the 120 ms default, so this extra delay often fits. Jitter and loss on the roaming connection matter more. In a <a href="glossary.html#bonding">bonded</a> stream, set the latency for your worst connection.</p>
         <p>Where your <a href="glossary.html#relay">receiver</a> is matters too. A receiver in your home country adds little, because your data goes there anyway. A receiver near you abroad makes every packet travel to your home country and back.</p>
         </details>
 
@@ -271,7 +271,7 @@
       <div class="read after-table">
         <ul class="bul">
           <li><strong>Good for:</strong> travelling to many countries, little time to buy SIMs, and one number to call if something fails.</li>
-          <li><strong>Your own SIMs suit:</strong> streaming mostly in one or two countries, on a budget, with time to test networks first.</li>
+          <li><strong>Use your own SIMs</strong> if you stream mostly in one or two countries, have a small budget and have time to test networks first.</li>
           <li><strong>Check:</strong> whether "unlimited" has a fair-use limit, whether the SIMs work in other gear, and whether bonding needs the maker's server.</li>
         </ul>
         <p>Abroad, the makers' roaming SIMs may also send your data home or to a hub first, like other roaming SIMs. The pages I read don't say.</p>
