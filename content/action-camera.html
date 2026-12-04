@@ -1,0 +1,69 @@
+<div class="wrap page plans-page guide-page">
+  <header class="page-head">
+    <h1>Use an action camera in your stream</h1>
+    <p class="lede">You can send live video from a DJI, GoPro or similar camera to your phone, over a USB cable or over Wi-Fi. Your phone then streams it to your viewers.</p>
+  </header>
+
+  <div class="parts">
+    <section class="part" id="usb-or-wifi" aria-labelledby="usb-or-wifi-h" data-checked="2026-12-04">
+      <h2 id="usb-or-wifi-h"><svg class="sec-ill" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><path class="il-ground" d="M10 72h100"/><rect class="il" x="14" y="28" width="40" height="32" rx="6"/><circle class="il" cx="34" cy="44" r="8"/><path class="il" d="M54 50h24"/><path class="il-thin" d="M62 22a14 14 0 0 1 14 14M62 14a22 22 0 0 1 22 22"/><rect class="il" x="84" y="30" width="22" height="36" rx="4"/></svg>USB or Wi-Fi?</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> for USB, your camera needs a webcam mode. For Wi-Fi, it needs to be able to stream over RTMP. Your streaming app has to support whichever one you use.</p>
+        <table class="ask-table maker-table">
+          <thead><tr><th scope="col"><span class="vh">Connection</span></th><th scope="col">What your camera needs</th><th scope="col">Apps on Android</th><th scope="col">Apps on iPhone or iPad</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">USB</th><td data-label="What your camera needs">A webcam mode</td><td data-label="Apps on Android">IRL+ Cast, IRLwhatever, LifeStreamer or Larix Premium</td><td data-label="Apps on iPhone or iPad">On iPad: Moblin, TVU Go or Larix</td></tr>
+            <tr><th scope="row">Wi-Fi</th><td data-label="What your camera needs">RTMP streaming</td><td data-label="Apps on Android">IRL+ Cast, IRLwhatever, or LifeStreamer with MediaSrvr</td><td data-label="Apps on iPhone or iPad">Moblin, or TVU Go (on iPhone)</td></tr>
+          </tbody>
+        </table>
+        <ul class="bul">
+          <li><strong>DJI over Wi-Fi:</strong> Set up the stream in DJI's Mimo app, which supports RTMP. DJI lists these cameras for live streaming: Osmo Action, Action 2, 3, 4, 5 Pro and 6, Pocket 2, 3, 4 and 4P, and Osmo 360 in single-lens mode.</li>
+          <li><strong>Using Moblin?</strong> It can start the live stream on some DJI cameras over Bluetooth. Moblin lists the Action 3, 4 and 6 and the Pocket 3 and 4 as tested.</li>
+          <li><strong>GoPro over Wi-Fi:</strong> In the Quik app, choose RTMP and enter the RTMP address. GoPro says live streaming works with the HERO7 Black and newer, except the MAX2, the Lit HERO and the HERO (2024).</li>
+          <li><strong>GoPro sound:</strong> GoPros don't send sound in USB webcam mode. When they live stream over Wi-Fi, you get stereo.</li>
+          <li><strong>Streaming with a box?</strong> If your box has a <a href="glossary.html#local-ingest">local ingest</a>, the camera can send its video to the box instead of your phone.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://www.irlplus.uk/cast/">IRL+ Cast</a> ("USB cameras, wired straight into the phone", "DJI cameras over RTMP"), <a href="https://irlwhatever.com/">IRLwhatever</a> ("USB cameras, and incoming RTMP"), <a href="https://github.com/dimadesu/LifeStreamer">LifeStreamer README</a> (USB video), <a href="https://play.google.com/store/apps/details?id=com.wmspanel.larix_broadcaster">Larix on Google Play</a> ("UVC camera input via USB OTG"; Premium feature), <a href="https://github.com/dimadesu/MediaSrvr">MediaSrvr README</a> ("You can publish RTMP stream to it from an action camera"), <a href="https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/README.md">Moblin README</a> ("Supports UVC (USB-C) cameras on iPad"; RTMP ingest; "Automatically start DJI camera live stream", "Tested with OA4, OA3, OA6, OP3 and Pocket 4"), <a href="https://tvugo.app/">TVU Go</a> ("UVC-supported cameras" on iPad, "Wireless RTMP streaming" on iPhone), <a href="https://softvelum.com/larix/ios/">Larix for iOS</a> (external USB cameras with iPadOS), <a href="https://support.dji.com/help/content?customId=en-us03400006962&amp;spaceId=34&amp;re=US&amp;lang=en">DJI: Osmo as a webcam</a>, <a href="https://support.dji.com/help/content?customId=01700006728&amp;lang=en&amp;re=US&amp;spaceId=17">DJI: livestreaming with Mimo</a>, <a href="https://community.gopro.com/s/article/How-To-Live-Stream-From-Your-GoPro?language=en_US">GoPro: how to live stream</a>, <a href="https://gopro.github.io/OpenGoPro/docs/faq">Open GoPro FAQ</a> (webcam: audio "None"; live stream: "Stereo"). Box: the <a href="glossary.html#local-ingest">glossary</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="wifi" aria-labelledby="wifi-h" data-checked="2026-12-04">
+      <h2 id="wifi-h"><svg class="sec-ill" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><path class="il-ground" d="M10 72h100"/><path class="il" d="M26 38a48 48 0 0 1 68 0M38 48a31 31 0 0 1 44 0M49 58a16 16 0 0 1 22 0"/><circle class="il-dot" cx="60" cy="66" r="3"/></svg>2.4 or 5 GHz?</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> 2.4 GHz reaches further, but 5 GHz is usually less crowded.</p>
+        <ul class="bul">
+          <li><strong>iPhone hotspot:</strong> If the camera can't join, turn on <a href="glossary.html#maximize-compatibility">Maximize Compatibility</a>. On an iPhone 12 or later, the hotspot then uses only 2.4 GHz.</li>
+          <li><strong>Samsung hotspot:</strong> Choose 2.4 or 5 GHz under Band in the hotspot settings.</li>
+          <li><strong>DJI cameras:</strong> According to DJI's specs, the Action 4, Action 5 Pro, Action 6 and Pocket 3 support both 2.4 and 5 GHz.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://kb.netgear.com/29396/What-is-the-difference-between-2-4-GHz-5-GHz-and-6-GHz-wireless-frequencies">NETGEAR: 2.4 and 5 GHz</a>, <a href="https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf#page=208">Apple Platform Security, PDF</a> ("Restricts the device to the use of only 2.4GHz"), <a href="https://support.apple.com/en-us/119837">Apple: if Personal Hotspot isn't working</a> ("turn on Maximize Compatibility"), <a href="https://www.samsung.com/us/support/answer/ANS10002546/">Samsung: mobile hotspot</a> ("Band"), DJI specs: <a href="https://www.dji.com/osmo-action-4/specs">Action 4</a>, <a href="https://www.dji.com/osmo-action-5-pro/specs">Action 5 Pro</a>, <a href="https://www.dji.com/osmo-action-6/specs">Action 6</a>, <a href="https://www.dji.com/osmo-pocket-3/specs">Pocket 3</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="go-live" aria-labelledby="go-live-h">
+      <h2 id="go-live-h" class="vh">Test it at home</h2>
+      <div class="read">
+        <div class="golive" id="before-you-go-live" role="group" aria-labelledby="action-camera-go-h" data-checklist="guide-action-camera">
+          <h3 id="action-camera-go-h">Test it at home</h3>
+          <p class="golive-count" hidden></p>
+          <ul class="golive-list">
+            <li><label><input type="checkbox" value="0" data-nojs-ok> Mount the camera the way you'll use it, and check that you get picture and sound.</label></li>
+            <li><label><input type="checkbox" value="1" data-nojs-ok> Don't use your home Wi-Fi. Use the same hotspot and mobile data you'll use outside.</label></li>
+            <li><label><input type="checkbox" value="2" data-nojs-ok> Let the test run as long as your stream will, with the cables and power you'll use outside.</label></li>
+            <li><label><input type="checkbox" value="3" data-nojs-ok> Turn the camera off and on again during the test, so you know how to get the picture back.</label></li>
+          </ul>
+          <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="next-steps" aria-labelledby="next-steps-h">
+      <h2 id="next-steps-h">Where next</h2>
+      <div class="read">
+        <ul class="bul">
+          <li>Do a <strong><a href="phone-setup.html#private-test">private test</a></strong> before anyone watches.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>

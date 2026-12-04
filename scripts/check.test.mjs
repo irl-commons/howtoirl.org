@@ -175,7 +175,8 @@ test('Home: visible h1, no lede, steps bar, SIMs note or pager, the four groups 
   'Glossary — IRL terms explained','Help — Guides and app support',
   'Data plans and SIMs — Upload speed and data use','Why more than one network? — A second one covers the gaps',
   "Find what broke while you're live — Trace the stream step by step","RTMP, SRT or SRTLA? — Which one fits your connection","Power, and taking power banks on a flight — Power banks, cables, flights",
-  "How to IRL stream with your phone — Set up, then test each connection"]);
+  "How to IRL stream with your phone — Set up, then test each connection",
+  "Use an action camera in your stream — USB or Wi-Fi"]);
  assert.deepEqual([...noBadge(start).matchAll(/<h2 class="grp[^"]*"[^>]*>([^<]+)</g)].map(m=>m[1]),['Start or add something','Improve your setup',"Trying to stream, but something's not working?",'Learn more']);
 });
 
@@ -422,7 +423,7 @@ test('Help: Guides list the site\'s own pages first, then every IRL Commons guid
  assert.deepEqual([...own.matchAll(/<a class="tt" href="([^"]+)">/g)].map(m=>m[1]),['/one-phone','/second-network','/hybrid','/better-picture',
   '/several-cameras','/cloud','/more','/satellite','/receiver','/into-obs','/build','/ready-made',
   '/fix/live-not-on-platform','/fix/picture-frozen','/fix/no-sound-or-alerts','/fix/second-link-idle','/data-plans','/why-bonding',
-  '/something-wrong','/protocols','/power','/phone-setup']);
+  '/something-wrong','/protocols','/power','/phone-setup','/action-camera']);
  for(const m of own.matchAll(/<a class="tt"[^>]*>([^<]+)<\/a><span class="by">([^<]*)</g)) assert.ok(m[2]&&!m[2].toLowerCase().startsWith(m[1].toLowerCase()),m[1]);
  const guides=JSON.parse(readFileSync('node_modules/@irl-commons/data/data/guides.json','utf8')).guides;
  const other=h.slice(h.indexOf('id="g-other"'));
@@ -516,7 +517,8 @@ test("Trying to stream, but something's not working?: four symptom cards, each w
 
 test('Guide pages: each section with claims ends in its Sources, each has a checklist, Home and Help link them', ()=>{
  const sourced={'something-wrong.html':['chain','drops'],'protocols.html':['pick','caller-listener','setups','latency'],'power.html':['runtime','cables','power-or-not','flying'],
-  'phone-setup.html':['phone-only','private-test','second-connection','link-test']};
+  'phone-setup.html':['phone-only','private-test','second-connection','link-test'],
+  'action-camera.html':['usb-or-wifi','wifi']};
  const home=docs.get('index.html');
  for(const [name,ids] of Object.entries(sourced)){
   const text=docs.get(name);
