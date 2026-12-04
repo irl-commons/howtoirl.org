@@ -116,7 +116,7 @@
         </div>
         <h3 id="obs-listens">Let OBS listen</h3>
         <p>OBS can receive SRT in a Media Source. Untick "Local File" and enter an address with <code>mode=listener</code> at the end, like <code>srt://0.0.0.0:9000?mode=listener</code>. Here <code>0.0.0.0</code> means "on every network this PC is on", and 9000 is the port your app sends to. In your app, enter the PC's address and the same port.</p>
-        <p>OBS can also call: to get a stream from a receiver, enter the receiver's address without <code>mode=listener</code>.</p>
+        <p>OBS can also connect to a receiver and get the stream from there. Enter the receiver's address without <code>mode=listener</code>.</p>
         <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://github.com/Haivision/srt/blob/master/docs/apps/srt-live-transmit.md">SRT: caller, listener and rendezvous</a>, <a href="https://obsproject.com/kb/srt-protocol-streaming-guide">OBS: SRT protocol streaming guide</a>, <a href="https://ffmpeg.org/ffmpeg-protocols.html#srt">FFmpeg: SRT options</a>. Carrier-grade NAT: <a href="https://www.rfc-editor.org/rfc/rfc6269#section-5.2.1">RFC 6269, section 5.2.1</a> ("the port must also be opened in the CGN").</p></details>
       </div>
     </section>
