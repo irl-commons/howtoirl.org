@@ -374,7 +374,7 @@ def compare_tables(standards: list[dict]) -> str:
         cells = [f'<td>{lic}</td>', f'<td>{eff}</td>', *hw, *(f"<td>{compact(cn, c['ingest'][k]['value'], c['ingest'][k])}</td>" for k, _ in PLATFORMS)]
         rows.append(row_head(x) + ''.join(cells))
     ordered = sorted(codecs, key=lambda x: x['codec']['media'] != 'video')
-    out = [table('compare-codecs', 'Codecs compared', 'Video first, then sound. Hardware is what the chip or platform maker lists; a phone app may still fall back to software.', f'{row_names(ordered)}, side by side: licence and royalties, how much data they need for the same quality, which chips encode and decode them, and which platforms take them.', CODEC_HEADERS, rows, cn)]
+    out = [table('compare-codecs', 'Codecs compared', 'Video first, then sound. Hardware is what the chip or platform maker lists; a phone app may still fall back to software.', f'{row_names(ordered)}, side by side: licence and royalties, how much data they need for the same quality, which chips encode and decode them, and which platforms accept them.', CODEC_HEADERS, rows, cn)]
     tn, rows = (Notes('ct'), [])
     for x in [x for x in standards if 'transport' in x]:
         t = x['transport']
@@ -382,7 +382,7 @@ def compare_tables(standards: list[dict]) -> str:
         cells += [f"<td>{compact(tn, t['ingest'][k]['value'], t['ingest'][k])}</td>" for k, _ in PLATFORMS]
         rows.append(row_head(x) + ''.join(cells))
     transports = [x for x in standards if 'transport' in x]
-    out.append(table('compare-transports', 'Ways to send a stream compared', "How each protocol gets a stream from the phone or box to the next step. Where a platform doesn't take one, a receiver or production service turns it into RTMP.", f'{row_names(transports)}, side by side: whether they can be bonded, licence, delay, how they recover lost packets, and which platforms take them.', TRANSPORT_HEADERS, rows, tn))
+    out.append(table('compare-transports', 'Ways to send a stream compared', "How each protocol gets a stream from the phone or box to the next step. Where a platform doesn't accept one, a receiver or production service turns it into RTMP.", f'{row_names(transports)}, side by side: whether they can be bonded, licence, delay, how they recover lost packets, and which platforms accept them.', TRANSPORT_HEADERS, rows, tn))
     return '\n\n'.join(out)
 
 WORDS_FOR_CHECK: list[dict] = []
@@ -862,7 +862,7 @@ CLASS_SECTIONS = [
     ('helper-app', 'helper-apps', 'Helper apps', 'Small apps that help with your stream: chat, location sharing, remote control, or connecting a camera to the phone.'),
     ('connections', 'connections', 'More connections', 'Add another network to your stream, so one weak signal doesn’t end it.'),
     ('bonding', 'bonding', 'Bonding and receivers', 'A bonded stream leaves over several connections. A receiver joins it back together and passes it on to OBS or the platform.'),
-    ('hardware', 'hardware', 'Backpacks and encoders', 'A box that encodes and sends over several modems, and takes a standalone camera. Ready-made, or a kit you build.'),
+    ('hardware', 'hardware', 'Backpacks and encoders', 'A box that encodes the video from a standalone camera and sends it over several modems. Ready-made, or a kit you build.'),
     ('parts', 'parts', 'Parts and add-ons', 'Extras for a box or backpack you already have.'),
     ('store', 'stores', 'Shops', 'Where to buy built backpacks, cases and parts.'),
     ('cloud', 'cloud', 'Cloud production', 'OBS and its tools running on a server for you, so your stream doesn’t depend on your home PC and internet.'),

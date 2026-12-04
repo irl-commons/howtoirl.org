@@ -113,7 +113,7 @@
         </div>
         <div class="why-step">
           <div class="why-text">
-            <h3 id="priority">Some plans wait in line</h3>
+            <h3 id="priority">On a busy tower, some plans are slower than others</h3>
             <p>When a tower is busy, a carrier may serve some plans before others. At a quiet tower, all of them get through. One US carrier's terms say that on certain plans, it "may prioritize your 5G and 4G LTE data behind other traffic" when the cell site is busy. So at a busy place, two people at the same tower can get very different upload. Each plan's terms say whether it has this. <a href="data-plans.html#small-print">More on the limits behind "unlimited".</a></p>
           </div>
           <figure class="line-fig why-fig">
@@ -139,7 +139,7 @@
           <figure class="line-fig why-fig">
           <svg class="line-svg" viewBox="0 0 400 300" role="img" aria-labelledby="upl-t upl-d">
             <title id="upl-t">Strong download, weak upload</title>
-            <desc id="upl-d">A cell tower with large radio waves and your phone with one small wave. From the tower to the phone runs a thick arrow: the download. From the phone back to the tower runs a thin arrow: the upload, which carries your stream.</desc>
+            <desc id="upl-d">A cell tower with large radio waves and your phone with one small wave. From the tower to the phone runs a thick arrow: the download. A thin arrow runs from the phone back to the tower. It shows the upload, which your stream uses.</desc>
             <path class="tw-ground" d="M20 262H380"/>
             <path class="tw-line" d="M70 112L52 262M70 112L88 262M65 154H75M58.7 206H81.3M65 154L81.3 206M75 154L58.7 206M70 112V98"/><circle class="tw-dot" cx="70" cy="94" r="4"/><path class="tw-thin" d="M57 85a15 15 0 0 0 0 18M83 85a15 15 0 0 1 0 18"/>
             <path class="tw-thin" d="M48 79a24 24 0 0 0 0 30M92 79a24 24 0 0 1 0 30M39 73a34 34 0 0 0 0 42M101 73a34 34 0 0 1 0 42"/>
@@ -186,7 +186,7 @@
           <div class="why-text">
             <h3 id="pieces">Bonding splits the stream into small pieces</h3>
             <p>Your app cuts the stream into small packets, about 1,300 bytes each. With <a href="glossary.html#srtla">SRTLA</a>, the open bonding protocol many IRL apps use, the sender sends each packet over the link that has the most room at that moment. A <a href="glossary.html#relay">receiver</a> on the internet collects the packets from every link. It puts them back in order and passes one stream on to OBS or the platform.</p>
-            <p>A faster link gets more packets. A link that loses packets gets fewer. If a packet goes missing, the receiver asks for it again, and the resend can take another link. This is why bonding needs a delay buffer: the <a href="glossary.html#srt-latency">SRT latency setting</a> is the time the receiver waits for late and resent packets.</p>
+            <p>A faster link gets more packets. A link that loses packets gets fewer. If a packet goes missing, the receiver asks for it again, and the resend can go over another link. This is why bonding needs a delay buffer: the <a href="glossary.html#srt-latency">SRT latency setting</a> is the time the receiver waits for late and resent packets.</p>
           </div>
           <figure class="line-fig why-fig">
           <svg class="line-svg" viewBox="0 0 400 300" role="img" aria-labelledby="pieces-t pieces-d">
@@ -207,9 +207,9 @@
         </div>
         <details class="more fold" id="how-srtla-splits" open><summary>How SRTLA picks a link</summary>
         <ul class="bul">
-          <li><strong>Room on each link:</strong> for every link, the sender counts the packets that are on their way and not yet confirmed. It also keeps a window, a guess of how many packets that link can carry. Each new packet goes to the link with the most free room in its window.</li>
+          <li><strong>Room on each link:</strong> for every link, the sender counts the packets that are on their way and not yet confirmed. It also keeps a window, a guess of how many packets that link can handle. Each new packet goes to the link with the most free room in its window.</li>
           <li><strong>Confirmations:</strong> the receiver confirms packets on the link they came in on. A link whose packets keep getting confirmed gets a bigger window.</li>
-          <li><strong>Losses:</strong> when the receiver reports a lost packet, the window of the link that carried it shrinks. So a link that gets worse quickly gets fewer packets.</li>
+          <li><strong>Losses:</strong> when the receiver reports a lost packet, the sender shrinks the window of the link that packet was sent over. So a link that gets worse quickly gets fewer packets.</li>
           <li><strong>A silent link:</strong> after about 4 to 5 seconds without a reply, the BELABOX sender leaves the link out until it reconnects. An idle link can still answer a small test packet (keepalive).</li>
           <li><strong>Order and resends</strong> are SRT's job. Every packet has a number, so the SRT receiver can put them in order and ask for the missing ones. SRTLA itself doesn't control the bitrate. Your app has to lower it when all links get weak (<a href="glossary.html#adaptive-bitrate">adaptive bitrate</a>).</li>
         </ul>
@@ -218,7 +218,7 @@
         <div class="why-step">
           <div class="why-text">
             <h3 id="add-up">Links add up</h3>
-            <p>Say each of two links gives 4 Mbps at a busy place. Together they give almost 8. So you can keep a higher bitrate than either link could carry alone. The total is a little less than the sum, because bonding sends some extra data and the links have different delays.</p>
+            <p>Say each of two links gives 4 Mbps at a busy place. Together they give almost 8. So you can keep a higher bitrate than either link could handle alone. The total is a little less than the sum, because bonding sends some extra data and the links have different delays.</p>
           </div>
           <figure class="line-fig why-fig">
           <svg class="line-svg" viewBox="0 0 400 300" role="img" aria-labelledby="add-t add-d">
@@ -288,7 +288,7 @@
         <div class="why-step">
           <div class="why-text">
             <h3 id="more-data">It uses more data</h3>
-            <p>Bonding sends a little extra: packet headers, confirmations on every link, and resent packets. In total that's about 10 % on top of your bitrate, a little more with bonding and loss. If your app sends a full copy over each link (redundant mode), the data use grows with every link. And one link may end up carrying most of the stream, so choose each plan as if it carries all of it. <a href="data-plans.html#calculator">Work out your own in the data calculator.</a></p>
+            <p>Bonding sends a little extra: packet headers, confirmations on every link, and resent packets. In total that's about 10 % on top of your bitrate, a little more with bonding and loss. If your app sends a full copy over each link (redundant mode), the data use grows with every link. And most of the stream may end up going over one link, so choose each plan as if it had to cover the whole stream. <a href="data-plans.html#calculator">Work out your own in the data calculator.</a></p>
           </div>
           <figure class="line-fig why-fig">
           <svg class="line-svg" viewBox="0 0 400 300" role="img" aria-labelledby="md-t md-d">
@@ -308,12 +308,12 @@
         <div class="why-step">
           <div class="why-text">
             <h3 id="not-camera">It doesn't fix the camera or the encoder</h3>
-            <p>Bonding only carries the stream. A dark, shaky or blurry picture stays the same. So does a phone or encoder that is too hot or too slow, and a wrong setting in OBS or on the platform.</p>
+            <p>Bonding only changes how the stream is sent. A dark, shaky or blurry picture stays the same. So does a phone or encoder that is too hot or too slow, and a wrong setting in OBS or on the platform.</p>
           </div>
           <figure class="line-fig why-fig">
           <svg class="line-svg" viewBox="0 0 400 300" role="img" aria-labelledby="chain-t chain-d">
             <title id="chain-t">Where bonding sits</title>
-            <desc id="chain-d">Four boxes in a column with arrows between them: camera, phone or encoder, bonding, then OBS or the platform. Only the bonding box is marked: bonding carries the stream between the encoder and OBS or the platform, and changes nothing in the other boxes.</desc>
+            <desc id="chain-d">Four boxes in a column with arrows between them: camera, phone or encoder, bonding, then OBS or the platform. Only the bonding box is marked: bonding gets the stream from the encoder to OBS or the platform, and changes nothing in the other boxes.</desc>
             <rect class="ch-other" x="110" y="22" width="180" height="44" rx="4"/>
             <rect class="ch-other" x="110" y="94" width="180" height="44" rx="4"/>
             <rect class="acc-box" x="110" y="166" width="180" height="44" rx="4"/>

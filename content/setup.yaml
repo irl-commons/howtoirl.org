@@ -98,7 +98,7 @@ answers:
       - "Power bank charged, for a long stream."
       - "A spot out of direct sun, and the phone out of bags and pockets."
       - "Resolution, frame rate or bitrate lowered, if the phone got hot last time."
-      - "A codec your receiver and platform accept. Kick takes only H.264."
+      - "A codec your receiver and platform accept. Kick only accepts H.264."
     extra: |
       <div class="cool-tips">
         <h3 id="cool-h">Keep the phone cool and charged</h3>
@@ -158,7 +158,7 @@ answers:
         notes:
           moblin: free, for iPhone and iPad. It can bond several connections into one stream.
           irl-pro: an Android streaming app that can bond several connections. The maker's product page lists a free bonding service and gives no usage limits for it.
-          lifestreamer: an Android app that takes USB cameras, can bond several connections, and can use spare phones running Moblink.
+          lifestreamer: an Android app that works with USB cameras, can bond several connections, and can use spare phones running Moblink.
           tvu-go: one phone app that combines mobile data, Wi-Fi and other phones' connections, by subscription.
       - title: Good to have
         open: true
@@ -181,7 +181,7 @@ answers:
     checked: 2026-11-21
     icon: i-network
     title: Add a second network
-    summary: 'Add a second internet connection on a different mobile network, and let your streaming app use both at once. That''s called <a class="gl" href="glossary.html#bonding">bonding</a>. If one network has a bad moment, the other can carry the stream.'
+    summary: 'Add a second internet connection on a different mobile network, and let your streaming app use both at once. That''s called <a class="gl" href="glossary.html#bonding">bonding</a>. If one network has a bad moment, your stream can keep going over the other.'
     checklist:
       - "Second connection on a different network from the first."
       - "Bonding switched on in your app."
@@ -201,7 +201,7 @@ answers:
         lead: "Or a helper that bonds for your app or adds spare phones:"
         select: [{role: extra-connections, platforms: [android, ios]}]
         notes:
-          bond-bunny: an Android helper that takes the stream from another app on the phone and bonds it over several connections; from LifeStreamer's developer.
+          bond-bunny: an Android helper app from LifeStreamer's developer. It gets the stream from another app on the phone and bonds it over several connections.
           moblink: turns spare Android phones into extra connections for bonding. An iPhone running Moblin can do the same.
         after:
           - "! Without bonding, a hotspot isn't combined with the phone's mobile data."
@@ -306,17 +306,17 @@ answers:
         count: [app, apps]
         select: [{class: phone-app, tags: camera-in}]
         notes:
-          moblin: 'on iPad, takes USB-C cameras. On iPhone, a camera that streams over Wi-Fi can send to Moblin''s <a class="gl" href="glossary.html#local-ingest">local ingest</a>.'
-          irlplus-cast: for Android, in open testing, takes USB and network cameras.
+          moblin: 'on iPad, works with USB-C cameras. On iPhone, a camera that streams over Wi-Fi can send to Moblin''s <a class="gl" href="glossary.html#local-ingest">local ingest</a>.'
+          irlplus-cast: for Android, in open testing, works with USB and network cameras.
           lifestreamer: "for Android, with USB video in. With {mediasrvr}, an action camera can send its picture to the phone."
-          irlwhatever: for Android, in open beta, takes USB cameras.
+          irlwhatever: for Android, in open beta, works with USB cameras.
         after: [An HDMI camera needs an HDMI-to-USB capture adapter to plug into a phone. A camera with a USB webcam mode plugs in without one., 'For a DJI, GoPro or similar camera, see <a href="action-camera.html">Use an action camera in your stream</a>.']
       - title: In a backpack
         small: build or buy
-        pre: 'A backpack takes the camera''s HDMI and streams it over several mobile modems. Your phone stays free for chat. <a href="#build">Build one</a> or <a href="#ready-made">buy one</a>.'
+        pre: 'The camera plugs into the backpack over HDMI, and the backpack streams over several mobile modems. Your phone stays free for chat. <a href="#build">Build one</a> or <a href="#ready-made">buy one</a>.'
       - title: On the camera
         count: [maker, makers]
-        pre: "An encoder that takes the camera's HDMI and streams over its own modems or SIM cards, without a phone."
+        pre: "An encoder that you connect your camera to over HDMI. It streams over its own modems or SIM cards, without a phone."
         select: [{class: hardware, tags: camera-in}]
         notes:
           teradek-prism-mobile: an encoder on the back of the camera that bonds; by subscription or licence.
@@ -345,7 +345,7 @@ answers:
         pre: When your phone app can show those cameras.
         select: [{class: phone-app, tags: multi-camera}]
         notes:
-          moblin: "for iPhone, shows several of the phone's cameras at once, picture-in-picture. Also takes streams from other phones and cameras into a scene."
+          moblin: "for iPhone, shows several of the phone's cameras at once, picture-in-picture. Can also add streams from other phones and cameras to a scene."
           irlwhatever: for Android, in open beta, phone and USB cameras in scenes with picture-in-picture.
       - title: In OBS, at home or anywhere
         count: [tool, tools]
@@ -470,7 +470,7 @@ answers:
           irlplus-chat: an Android chat manager with OBS control.
           irlwhatever: OBS scene switching from the app you stream with, and a browser remote.
           moblin: changes OBS scenes, starts and stops the stream and mutes inputs, from the app you stream with.
-          noalbs-tool: switches to your BRB scene by itself when the signal drops, and back. Takes chat commands.
+          noalbs-tool: switches to your BRB scene by itself when the signal drops, and back. Works with chat commands.
           noalbs-cloud: the hosted NOALBS, with a phone dashboard and chat commands.
           obs-blade: a remote for OBS on iPhone, iPad and Android.
           streamer-bot: switches scenes from chat commands or a Stream Deck; runs on the Windows PC next to OBS.
@@ -482,7 +482,7 @@ answers:
           - '! When the phone''s signal drops, drop protection shows your BRB scene instead of a frozen picture. Set it up once: see <a href="#into-obs">into OBS</a>.'
     side:
       - else: '<strong>Choose something else when</strong> you want desk and phone on screen at the same time: <a href="#several-cameras">several cameras</a>.'
-      - next: '<strong>Next:</strong> a phone that bonds sends to a <a href="#receiver">receiver</a> first, and the hub takes the stream from there. Most hosted hubs include one.'
+      - next: '<strong>Next:</strong> if your phone uses bonding, it sends to a <a href="#receiver">receiver</a> first, and the hub gets the stream from there. Most hosted hubs include one.'
     sources:
       - {label: "IRLToolkit plans", url: "https://irltoolkit.com/pricing"}
 
@@ -496,7 +496,7 @@ answers:
       - "A receiver that works with the kind of bonding your app or backpack uses."
       - "Reachable from the internet: a server, or port forwarding at home."
       - "Your app or backpack sends to the receiver's address."
-      - "OBS or your hub takes the stream from the receiver."
+      - "OBS or your hub gets the stream from the receiver."
     before:
       - '! Pick one that works with the kind of bonding your app or backpack uses, such as SRTLA or RIST: see <a href="protocols.html">RTMP, SRT or SRTLA</a>.'
     blocks:
@@ -528,7 +528,7 @@ answers:
     back: history
     icon: a-chain
     title: Into OBS
-    summary: Your app or backpack sends the stream to a receiver. OBS takes it from there. Start Streaming in OBS is what goes live.
+    summary: Your app or backpack sends the stream to a receiver. OBS gets it from there. You go live when you press Start Streaming in OBS.
     checklist:
       - "OBS source set to the receiver's address, not the phone's."
       - "A source made for IRL, which reconnects on its own."

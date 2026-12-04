@@ -29,13 +29,13 @@
 
         <h3 id="rtmp">RTMP: simple, and every big platform accepts it</h3>
         <p>RTMP sends your stream over TCP. TCP delivers everything, in order. When a piece goes missing, it's sent again, and everything behind it waits. On a steady connection you never notice. On a mobile connection that loses pieces now and then, those waits can add up, and the stream stutters or drops.</p>
-        <p>Twitch, YouTube and Kick all take RTMP, or RTMPS, which is RTMP with encryption. OBS uses it to stream to them.</p>
+        <p>Twitch, YouTube and Kick all accept RTMP, or RTMPS, which is RTMP with encryption. OBS uses it to stream to them.</p>
 
         <div class="why-step">
           <div class="why-text">
             <h3 id="srt">SRT: made for connections that lose pieces</h3>
             <p><a href="glossary.html#srt">SRT</a> sends over UDP and handles losses itself. The receiver keeps a short buffer, the <a href="glossary.html#srt-latency">latency</a>. When a piece goes missing, the receiver asks for it again, and the resend has until the buffer runs out to arrive. In live mode, a piece that's still missing by then is dropped, so the rest of the stream doesn't wait for it.</p>
-            <p>SRT needs something on the other end that takes SRT: OBS, a receiver or a cloud hub. The ingest pages of Twitch, YouTube and Kick don't list SRT, so a hub sits in between and streams on with RTMP.</p>
+            <p>SRT needs something on the other end that accepts SRT: OBS, a receiver or a cloud hub. The ingest pages of Twitch, YouTube and Kick don't list SRT, so a hub sits in between and streams on with RTMP.</p>
 
           </div>
           <figure class="line-fig why-fig guide-fig">
@@ -60,13 +60,13 @@
           </figure>
         </div>
         <h3 id="srtla">SRTLA: SRT over several connections at once</h3>
-        <p><a href="glossary.html#srtla">SRTLA</a> spreads one SRT stream over two or more connections, for example two SIMs, or a SIM and a hotspot. A receiver on the internet joins the pieces back together and passes one SRT stream on to OBS or a cloud hub. OBS and the platforms don't take SRTLA directly. <a href="why-bonding.html#pieces">How SRTLA splits a stream.</a></p>
+        <p><a href="glossary.html#srtla">SRTLA</a> spreads one SRT stream over two or more connections, for example two SIMs, or a SIM and a hotspot. A receiver on the internet joins the pieces back together and passes one SRT stream on to OBS or a cloud hub. OBS and the platforms don't accept SRTLA directly. <a href="why-bonding.html#pieces">How SRTLA splits a stream.</a></p>
 
         <table class="ask-table">
           <thead><tr><th scope="col">Protocol</th><th scope="col">Good for</th><th scope="col">Needs</th></tr></thead>
           <tbody>
             <tr><th scope="row">RTMP</th><td data-label="Good for">One place, a steady connection</td><td data-label="Needs">Nothing extra. The platform accepts RTMP.</td></tr>
-            <tr><th scope="row">SRT</th><td data-label="Good for">One mobile connection</td><td data-label="Needs">OBS, a receiver or a cloud hub that takes SRT</td></tr>
+            <tr><th scope="row">SRT</th><td data-label="Good for">One mobile connection</td><td data-label="Needs">OBS, a receiver or a cloud hub that accepts SRT</td></tr>
             <tr><th scope="row">SRTLA</th><td data-label="Good for">Two or more connections</td><td data-label="Needs">An SRTLA <a href="receiver.html">receiver</a>, then SRT on to OBS or a cloud hub</td></tr>
           </tbody>
         </table>
@@ -115,8 +115,8 @@
           </figure>
         </div>
         <h3 id="obs-listens">Let OBS listen</h3>
-        <p>OBS can take SRT in a Media Source. Untick "Local File" and enter an address with <code>mode=listener</code> at the end, like <code>srt://0.0.0.0:9000?mode=listener</code>. Here <code>0.0.0.0</code> means "on every network this PC is on", and 9000 is the port your app sends to. In your app, enter the PC's address and the same port.</p>
-        <p>OBS can also call: to take a stream from a receiver, enter the receiver's address without <code>mode=listener</code>.</p>
+        <p>OBS can receive SRT in a Media Source. Untick "Local File" and enter an address with <code>mode=listener</code> at the end, like <code>srt://0.0.0.0:9000?mode=listener</code>. Here <code>0.0.0.0</code> means "on every network this PC is on", and 9000 is the port your app sends to. In your app, enter the PC's address and the same port.</p>
+        <p>OBS can also call: to get a stream from a receiver, enter the receiver's address without <code>mode=listener</code>.</p>
         <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://github.com/Haivision/srt/blob/master/docs/apps/srt-live-transmit.md">SRT: caller, listener and rendezvous</a>, <a href="https://obsproject.com/kb/srt-protocol-streaming-guide">OBS: SRT protocol streaming guide</a>, <a href="https://ffmpeg.org/ffmpeg-protocols.html#srt">FFmpeg: SRT options</a>. Carrier-grade NAT: <a href="https://www.rfc-editor.org/rfc/rfc6269#section-5.2.1">RFC 6269, section 5.2.1</a> ("the port must also be opened in the CGN").</p></details>
       </div>
     </section>
@@ -161,7 +161,7 @@
         <p>Latency is how long the receiver waits for late and resent pieces. More latency means more delay before your viewers see you, and fewer glitches when the connection stumbles.</p>
         <ul class="bul">
           <li><strong>SRT's own default is 120 ms.</strong> Both ends can set a latency, and the higher of the two is used.</li>
-          <li><strong>The general rule</strong> from Haivision, who made SRT: latency is the round-trip time times a multiplier. On a good network with little loss, about 4 times the round trip. With more loss, more: 8 times at up to 10 % loss. It should also be longer than the longest burst of loss you expect.</li>
+          <li><strong>The general rule</strong> from Haivision, who made SRT: latency is the round-trip time times a multiplier. On a good network with little loss, about 4 times the round trip. With more loss, use a higher number: 8 times at up to 10 % loss. It should also be longer than the longest burst of loss you expect.</li>
           <li><strong>On the move,</strong> losses can come in bursts, for example while the phone switches towers. That's probably why phone apps start much higher than this rule suggests: Moblin's default is 3000 ms (3 seconds). BELABOX starts at 2000 ms and recommends 1500 to 2500 ms.</li>
           <li class="w"><span class="vh">Watch out: </span>In an SRT address in OBS, latency is in microseconds, not milliseconds: 2 seconds is <code>latency=2000000</code>. Without it, OBS asks for SRT's 120 ms, and the stream uses the other end's setting if that's higher. Moblin and BELABOX count in milliseconds.</li>
         </ul>
