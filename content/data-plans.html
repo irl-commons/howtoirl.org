@@ -51,7 +51,7 @@
             <span><span class="k k-up" aria-hidden="true"></span> Upload: your phone struggles to reach the tower.</span>
           </figcaption>
         </figure>
-        <p>The newer, higher 5G bands reach less far, so upload gets weak even closer to the tower. In a crowd, many phones share one tower. Then the tower can be full even where the signal is good.</p>
+        <p>The newer, higher 5G bands don't reach as far, so upload gets weak even closer to the tower. In a crowd, many phones share one tower. Then the tower can be full even where the signal is good.</p>
         <ul class="bul">
           <li><strong>Look for a top upload speed.</strong> Some plans state one. It is the most you can get. The cell tower near you decides what you really get.</li>
           <li><strong>Find the upload speed</strong> on the plan's official fact sheet, if there is one: <a href="#fact-sheet">where to find it</a>.</li>
@@ -67,7 +67,7 @@
         <p>Data for one hour, in GB, is your <a href="glossary.html#bitrate">bitrate</a> in Mbps times 0.45. At 6 Mbps that's 2.7 GB an hour.</p>
         <!--calc:table-->
         <p>Sending a stream adds about 10 % on top: packing, packet headers, resent packets and the receiver's replies. <a href="glossary.html#bonding">Bonding</a>, loss and low bitrates add a little more. The table counts all of it, using <a href="#overhead">measured and worked-out figures</a>.</p>
-        <p><strong>If you bond, one connection may carry most of the stream.</strong> So choose every plan as if it carries the whole stream.</p>
+        <p><strong>If you bond, most of the stream may go over one connection.</strong> So choose every plan as if it had to cover the whole stream.</p>
         <p>Plans and speed tests count in megabits (Mbps). Data limits count in bytes (MB and GB). One byte is eight bits. <a href="#units">More on GB, GiB and Gb.</a></p>
 
         <h3 id="calculator" class="clear">Work out your own</h3>
@@ -79,10 +79,10 @@
           <li><strong>Packing:</strong> the app packs video and audio into an MPEG-TS stream of 188-byte packets, each with a 4-byte header (2.2 %), plus about 64 kbit/s of tables, timing and padding. <em>Worked out, and measured with ffmpeg at 3, 6 and 15 Mbit/s; other apps pack a little differently.</em></li>
           <li><strong>Packet headers:</strong> <a href="glossary.html#srt">SRT</a> sends 1,316 bytes of stream per packet, with 16 bytes of SRT, 8 of UDP and 20 of IP header: 3.3 %. Over IPv6 it's 4.9 %. Apps that send part-filled packets add a little more (3.4 % measured). <em>Worked out.</em></li>
           <li><strong>Resent packets:</strong> SRT sends a lost packet again while there's still time within its <a href="glossary.html#srt-latency">latency setting</a>, and again if the resend is lost too. That's loss ÷ (1 − loss) of the stream, and measured about 5 % above it: 2.1 % at 2 % loss, 5.5 % at 5 %. The calculator counts every packet sent, lost or not. <em>Assumption: whether a carrier counts a packet lost on the way isn't published.</em></li>
-          <li><strong>Out of order:</strong> bonded packets take different paths, arrive out of order, and SRT resends some that weren't lost: 0.9 % measured with two links of equal delay. Real links differ in delay and reorder more, so take it as a floor. <em>Measured.</em></li>
+          <li><strong>Out of order:</strong> bonded packets take different paths, arrive out of order, and SRT resends some that weren't lost: 0.9 % measured with two links of equal delay. Real links have different delays and mix up more packets, so expect at least this much. <em>Measured.</em></li>
           <li><strong>Replies (acknowledgements):</strong> the receiver acknowledges about 24 times a second and the sender answers each, about 14 kbit/s each way. Loss reports grow with loss. The BELABOX SRTLA receiver sends SRT acknowledgements on every link. It also sends a reply for each batch of 10 data packets on a link. That reply is 44 bytes of SRTLA data, or 72 bytes with UDP and IPv4 headers, about 0.5 % of what the link sends. <em>Measured, and from the <a href="https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_rec.c">receiver's source code</a>.</em></li>
           <li><strong>Keepalives:</strong> the BELABOX sender sends a tiny packet on an idle link, and the receiver echoes it. The calculator budgets one 30-byte IPv4 packet each way per second on each link, about 0.22 MB an hour per link. Busy links send fewer keepalives or none. <em>From the <a href="https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c">sender's source code</a>.</em></li>
-          <li><strong>Redundant sending:</strong> every link carries the whole stream, so the data grows with the number of links. A packet only needs resending when every copy is lost. A VPN-based bonding app adds its own tunnel headers, which aren't published, so they aren't counted. <em>Assumption.</em></li>
+          <li><strong>Redundant sending:</strong> the whole stream goes over every link, so the data grows with the number of links. A packet only needs resending when every copy is lost. A VPN-based bonding app adds its own tunnel headers, which aren't published, so they aren't counted. <em>Assumption.</em></li>
           <li><strong>Error correction (FEC):</strong> not counted. SRT can add correction packets, but it's off by default, and the sender code I read doesn't turn it on.</li>
           <li><strong>Not counted either:</strong> the app's own traffic (chat, stats, remote control), other apps on the phone, and encoders that run below or above the set bitrate. With <a href="glossary.html#adaptive-bitrate">adaptive bitrate</a> the stream drops lower on weak links, so real use is often less. <em>Assumption: the encoder sends its set bitrate.</em></li>
         </ul>
@@ -197,7 +197,7 @@
         <h3 id="which-sim">Which to pick</h3>
         <ul class="bul">
           <li><strong>Home SIM, roaming:</strong> simple for a short trip in the EU, at home prices (<a href="#eu-roaming">EU roaming below</a>). The delay grows with the distance from home. Cheap "unlimited" plans can have a lower limit abroad.</li>
-          <li><strong>Travel eSIM:</strong> good to arrive with data, or as a backup. Often slow after a daily limit, and often not local.</li>
+          <li><strong>Travel eSIM:</strong> good for having data as soon as you arrive, or as a backup. Often slow after a daily limit, and often not local.</li>
           <li><strong>Local SIM:</strong> the surest way to get local data. You may need ID to buy one, so buy it before the day you stream. Your phone or modem also needs the bands the local networks use.</li>
         </ul>
         <p><strong>Check it:</strong> turn off Wi-Fi and any VPN, then open a "what's my IP" page. If it shows another country, your data most likely goes there first. Some eSIMs let you pick that country, so the result is only a hint.</p>
@@ -264,13 +264,13 @@
           <tr><th scope="row">TVU</th><td data-label="What you get">TVU One models have SIM slots for your own mobile plans. TVU also advertises a pay-per-use offer with SIMs and data included, billed for time live. Its European offer page lists a waitlist.</td><td data-label="Where the stream is put back together">TVU's receivers or TVU Cloud.</td><td data-label="What it ties you to">TVU's receiving system. You own the unit under the pay-per-use offer.</td></tr>
           <tr><th scope="row">Teradek</th><td data-label="What you get">A Standard Data eSIM, as a card or built in, that can use several networks. Teradek says you can switch networks in as little as 30 seconds on Prism. Data is shared across the account, and Teradek says it doesn't slow the connection when you go over.</td><td data-label="Where the stream is put back together">Teradek Core or Teradek Cloud, or a debonding licence.</td><td data-label="What it ties you to">Standard Data SIM cards work in other modems too. Manual network selection depends on the modem.</td></tr>
           <tr><th scope="row">Dejero</th><td data-label="What you get">Global and European roaming SIMs, or several local SIMs on different networks. Dejero activates the SIMs and handles the plans. Rentals come with SIMs too.</td><td data-label="Where the stream is put back together">Dejero's WayPoint receivers, or WayPoint Flex in the cloud.</td><td data-label="What it ties you to">Dejero transmitters.</td></tr>
-          <tr><th scope="row">Haivision</th><td data-label="What you get">Transmitters that take your own SIMs. On the Falkon X2, for a SIM that can use several networks (a white SIM), you can let the unit choose or pick one yourself.</td><td data-label="Where the stream is put back together">StreamHub, which you can run on your own server, as a virtual machine, or in the cloud.</td><td data-label="What it ties you to">Use your own SIMs and plans. You can host StreamHub yourself.</td></tr>
+          <tr><th scope="row">Haivision</th><td data-label="What you get">Transmitters that work with your own SIMs. On the Falkon X2, for a SIM that can use several networks (a white SIM), you can let the unit choose or pick one yourself.</td><td data-label="Where the stream is put back together">StreamHub, which you can run on your own server, as a virtual machine, or in the cloud.</td><td data-label="What it ties you to">Use your own SIMs and plans. You can host StreamHub yourself.</td></tr>
           <tr><th scope="row">UnlimitedIRL</th><td data-label="What you get">LiveU Solo kits with setup and help for IRL streamers. LiveU sells the kits' Solo Connect data plans by region. UnlimitedIRL also sells its own receiver and backpacks.</td><td data-label="Where the stream is put back together">LiveU's cloud when using LiveU's bonding service (LRT).</td><td data-label="What it ties you to">Solo Connect SIMs and the LiveU service for that bundle.</td></tr>
         </tbody>
       </table>
       <div class="read after-table">
         <ul class="bul">
-          <li><strong>Good for:</strong> travelling to many countries, little time to buy SIMs, and one number to call if something fails.</li>
+          <li><strong>These plans are good</strong> if you travel to many countries, have little time to buy SIMs, and want one number to call if something fails.</li>
           <li><strong>Use your own SIMs</strong> if you stream mostly in one or two countries, have a small budget and have time to test networks first.</li>
           <li><strong>Check:</strong> whether "unlimited" has a fair-use limit, whether the SIMs work in other gear, and whether bonding needs the maker's server.</li>
         </ul>

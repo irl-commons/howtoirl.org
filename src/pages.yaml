@@ -67,7 +67,7 @@ power.html:
 
 phone-setup.html:
   title: How to IRL stream with your phone · How to IRL
-  description: "Stream IRL with just your phone: the app, a private test before you go public, adding a second connection with bonding, and a test that proves the second connection carries your stream."
+  description: "Stream IRL with just your phone: the app, a private test before you go live, adding a second connection with bonding, and a test that proves your stream goes over the second connection."
   section: help.html
   illustrations: guide
   next: {href: protocols.html, label: "RTMP, SRT or SRTLA?"}
@@ -88,7 +88,7 @@ fix.html:
 
 tips.html:
   title: Tips · How to IRL
-  description: Short tips for IRL streaming, one thing per page, with their sources.
+  description: Short tips for IRL streaming. Each page has one tip and its sources.
   illustrations: guide
   share_icon: i-list
 
@@ -101,7 +101,7 @@ tips/wifi-off-test.html:
 
 tips/twitch-test-mode.html:
   title: Test on Twitch without going live · How to IRL
-  description: "Add ?bandwidthtest=true after your Twitch stream key: Twitch gets your stream but doesn't show it to anyone, and Twitch Inspector shows its bitrate. Take it out before the real stream."
+  description: "Add ?bandwidthtest=true after your Twitch stream key: Twitch gets your stream but doesn't show it to anyone, and Twitch Inspector shows its bitrate. Remove ?bandwidthtest=true before the real stream."
   section: tips.html
   illustrations: guide
   share_icon: i-tick

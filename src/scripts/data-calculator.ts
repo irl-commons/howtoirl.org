@@ -234,14 +234,14 @@ export function initCalc() {
         r.links +
         " links: about " +
         f(r.per_link) +
-        " each. One link can end up carrying most of it, so size each plan for the whole stream.";
+        " each. Most of it can end up going over one link, so choose each plan for the whole stream.";
     } else if (v.mode === "redundant") {
       per.textContent =
         "Each of the " +
         r.links +
         " links: about " +
         f(r.per_link) +
-        ". Every link carries the whole stream.";
+        ". The whole stream goes over every link.";
     } else {
       per.textContent = "All of it on one connection.";
     }

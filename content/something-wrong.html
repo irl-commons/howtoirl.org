@@ -43,7 +43,7 @@
     <section class="part" id="symptoms" aria-labelledby="symptoms-h">
       <h2 id="symptoms-h"><svg class="sec-ill" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><path class="il-ground" d="M10 72h100"/><circle class="il" cx="50" cy="34" r="18"/><path class="il" d="M63 47l18 18"/><path class="il-thin" d="M40 34h6l4-8 4 14 3-6h4"/></svg>Four common problems, and where they usually start</h2>
       <div class="read">
-        <p>These four are the questions streamers ask most in app communities. Where each one usually starts is a tip from streamers, not a rule. Each has a page of checks in the order worth trying.</p>
+        <p>These four are the questions streamers ask most in app communities. The usual starting points come from streamers' experience. Your problem may start somewhere else. Each has a page of checks in the order worth trying.</p>
         <table class="ask-table">
           <thead><tr><th scope="col">What you see</th><th scope="col">Usually starts at</th><th scope="col">Check first</th></tr></thead>
           <tbody>
@@ -62,7 +62,7 @@
         <p>A short glitch while you move is normal: when your phone switches to another cell tower, the connection can lose data or stall for a moment (<a href="why-bonding.html#handover">more on why, with sources</a>). You can't fully avoid that. You can change how long a bad moment lasts, and what your viewers see during it.</p>
 
         <h3 id="lower-bitrate">Let your app lower the bitrate before the stream drops</h3>
-        <p>A high <a href="glossary.html#bitrate">bitrate</a> doesn't look better if the connection can't carry it. Then the picture freezes instead. With <a href="glossary.html#adaptive-bitrate">adaptive bitrate</a> on, your app lowers the bitrate when the connection gets weak and raises it again when it recovers. Moblin and BELABOX both have it. VDO.Ninja's IRL guide says the same: if it still freezes while you move, try a lower profile before you raise the bitrate. Smaller frames recover faster after a loss.</p>
+        <p>A high <a href="glossary.html#bitrate">bitrate</a> doesn't look better if the connection can't handle it. Then the picture freezes instead. With <a href="glossary.html#adaptive-bitrate">adaptive bitrate</a> on, your app lowers the bitrate when the connection gets weak and raises it again when it recovers. Moblin and BELABOX both have it. VDO.Ninja's IRL guide says the same: if it still freezes while you move, try a lower profile before you raise the bitrate. Smaller frames recover faster after a loss.</p>
 
         <h3 id="time-to-recover">Give the stream time to recover</h3>
         <p>With SRT and SRTLA, the receiver waits a set time for late and resent pieces of the stream. That time is the <a href="glossary.html#srt-latency">SRT latency</a>. Longer means more delay, but fewer glitches. <a href="protocols.html#latency">How to pick it.</a></p>

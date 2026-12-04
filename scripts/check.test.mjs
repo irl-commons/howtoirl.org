@@ -342,14 +342,14 @@ test('Numbered steps keep their numbers; watch-outs sit under a step without one
 test('Round 4: titles, summaries, steps, lead lines and side lines of the nine answers', ()=>{
  const text=allAnswers();
  const want={
-  'second-network':['Add a second network',"Add a second internet connection on a different mobile network, and let your streaming app use both at once. That's called bonding. If one network has a bad moment, the other can carry the stream."],
+  'second-network':['Add a second network',"Add a second internet connection on a different mobile network, and let your streaming app use both at once. That's called bonding. If one network has a bad moment, your stream can keep going over the other."],
   'more':['Keep the phone going','When heat or an empty battery ends your stream, try these first.'],
   'build':['Build your own backpack','You put the backpack together from parts and run one of these systems on it. You set it up and fix it yourself.'],
   'ready-made':['A ready-made backpack, with support','Ready to use when it arrives. Some fit in a backpack, others mount on the camera. Rentals and warranties depend on the package.'],
   'several-cameras':['Several cameras in one scene','Something has to put the pictures together: an app on the phone, OBS on a PC or server, a hub in the cloud, or a box in your backpack.'],
   'cloud':['Move the hub to the cloud','With the hub on a rented server, your away stream keeps running even if the PC, power or internet at home fails. The hub is OBS on that server, or a hosted service.'],
   'receiver':['A receiver for your bonded stream',"Bonding splits your stream over several connections. A receiver is the server that joins it back together before OBS or the platform. Some apps and cloud hubs include one. If yours doesn't, pick one here."],
-  'into-obs':['Into OBS','Your app or backpack sends the stream to a receiver. OBS takes it from there. Start Streaming in OBS is what goes live.'],
+  'into-obs':['Into OBS','Your app or backpack sends the stream to a receiver. OBS gets it from there. You go live when you press Start Streaming in OBS.'],
   'satellite':['Add a satellite dish',"Satellite internet works far from cell towers. Use it on its own where there's no mobile signal, or as one more connection where mobile networks are busy."]};
  for(const [id,[title,sum]] of Object.entries(want)){
   const h=answerHtml(text,id);
