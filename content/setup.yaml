@@ -201,7 +201,7 @@ answers:
         lead: "Or a helper that bonds for your app or adds spare phones:"
         select: [{role: extra-connections, platforms: [android, ios]}]
         notes:
-          bond-bunny: an Android helper app that gets the stream from another app on the phone and bonds it over several connections; from LifeStreamer's developer.
+          bond-bunny: an Android helper app from LifeStreamer's developer. It gets the stream from another app on the phone and bonds it over several connections.
           moblink: turns spare Android phones into extra connections for bonding. An iPhone running Moblin can do the same.
         after:
           - "! Without bonding, a hotspot isn't combined with the phone's mobile data."

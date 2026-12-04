@@ -234,7 +234,7 @@ export function initCalc() {
         r.links +
         " links: about " +
         f(r.per_link) +
-        " each. Most of it can end up going over one link, so choose each plan for the whole stream.";
+        " each. Most of it can end up going over one link, so choose each plan as if it had to cover the whole stream.";
     } else if (v.mode === "redundant") {
       per.textContent =
         "Each of the " +

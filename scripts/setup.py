@@ -556,7 +556,7 @@ def fix_html(setup: dict) -> str:
     return (f'<ul class="fix-list" aria-label="Problems">\n        ' + '\n        '.join(rows) + '\n      </ul>\n'
             f'      <section class="fix-band" aria-labelledby="every-time-h">\n'
             f'        <h2 id="every-time-h"{" class=\"has-cat\"" if cat else ""}>{category.badge(cat) if cat else ""}Happens every time?</h2>\n'
-            f'        <p>Then the problem is in your setup, not in this one stream.</p>\n'
+            f'        <p>Then the problem is in your setup, not just in this stream.</p>\n'
             f'        <ul class="choices{f" cat-{cat}" if cat else ""}" aria-labelledby="every-time-h">\n          {cards}\n        </ul>\n'
             f'      </section>')
 
