@@ -72,6 +72,14 @@ phone-setup.html:
   illustrations: guide
   next: {href: protocols.html, label: "RTMP, SRT or SRTLA?"}
 
+action-camera.html:
+  title: Use an action camera in your stream · How to IRL
+  description: "How to get live video from a DJI, GoPro or similar camera to your phone, over USB or Wi-Fi: what the camera and the app need, 2.4 or 5 GHz, and a test at home."
+  section: help.html
+  illustrations: guide
+  share_icon: s-camera
+  next: {href: better-picture.html, label: A standalone camera}
+
 fix.html:
   title: Something not working? · How to IRL
   description: "Trying to stream and something isn't working: the problems asked most, each with its checks in order and a link to send to whoever helps you."

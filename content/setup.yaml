@@ -85,6 +85,7 @@ groups:
       - {href: protocols.html, icon: a-chain, title: "RTMP, SRT or SRTLA?", text: Which one fits your connection}
       - {href: power.html, icon: s-hot, title: "Power, and taking power banks on a flight", text: "Power banks, cables, flights"}
       - {href: phone-setup.html, icon: i-phone, title: How to IRL stream with your phone, text: "Set up, then test each connection"}
+      - {href: action-camera.html, icon: s-camera, title: Use an action camera in your stream, text: USB or Wi-Fi}
 
 answers:
   - id: more
@@ -309,7 +310,7 @@ answers:
           irlplus-cast: for Android, in open testing, takes USB and network cameras.
           lifestreamer: "for Android, with USB video in. With {mediasrvr}, an action camera can send its picture to the phone."
           irlwhatever: for Android, in open beta, takes USB cameras.
-        after: [An HDMI camera needs an HDMI-to-USB capture adapter to plug into a phone. A camera with a USB webcam mode plugs in without one.]
+        after: [An HDMI camera needs an HDMI-to-USB capture adapter to plug into a phone. A camera with a USB webcam mode plugs in without one., 'For a DJI, GoPro or similar camera, see <a href="action-camera.html">Use an action camera in your stream</a>.']
       - title: In a backpack
         small: build or buy
         pre: 'A backpack takes the camera''s HDMI and streams it over several mobile modems. Your phone stays free for chat. <a href="#build">Build one</a> or <a href="#ready-made">buy one</a>.'

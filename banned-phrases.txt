@@ -32,3 +32,6 @@ so look at upload speed first when you pick a plan
 Plans change often. Read the plan's own page before you buy
 I haven't tested everything on it myself
 Help me check or correct it
+
+# Cut disclaimer.
+here has tested
