@@ -84,6 +84,9 @@ def problems(setup: dict, services: list[dict], allowed: dict[str, set]) -> list
     if sorted(issues) != sorted(a['id'] for a in setup['answers'] if a.get('dir') == 'fix'):
         out.append('The Fix group needs exactly one link for each problem')
     for a in setup['answers']:
+        keys = [key for key, _ in checklist_items(a)]
+        if len(set(keys)) != len(keys) or any(not re.fullmatch(r'[a-z0-9-]+', k) for k in keys):
+            out.append(f'#{a["id"]}: invalid or repeated checklist id')
         back = a.get('back')
         if isinstance(back, dict) and not back.get('href') and back.get('to') not in ids:
             out.append(f'#{a["id"]}: back link to #{back.get("to")}, which is no answer')
@@ -157,6 +160,14 @@ def problems(setup: dict, services: list[dict], allowed: dict[str, set]) -> list
     return out
 
 
+def checklist_items(answer: dict):
+    for i, entry in enumerate(answer.get('checklist', [])):
+        if isinstance(entry, str):
+            yield str(i), entry
+        else:
+            yield entry['id'], entry['text']
+
+
 def texts(setup: dict):
     for a in setup['answers']:
         yield from a.get('before', [])
@@ -173,7 +184,8 @@ def texts(setup: dict):
             for c in b.get('choose', []):
                 yield c['text']
                 yield from c.get('items', [])
-        yield from a.get('checklist', [])
+        for _, line in checklist_items(a):
+            yield line
 
 
 def link_services(text: str, by_id: dict) -> str:
@@ -440,7 +452,7 @@ def checklist_html(a: dict, by_id: dict) -> str:
         return ''
     aid = a['id']
     items = '\n            '.join(f'<li><label><input type="checkbox" value="{i}" data-nojs-ok> {link_services(t, by_id)}</label></li>'
-                                  for i, t in enumerate(a['checklist']))
+                                  for i, t in checklist_items(a))
     body = (f'<ul class="golive-list">\n            {items}\n          </ul>\n'
             f'          <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>')
     if aid == 'one-phone':

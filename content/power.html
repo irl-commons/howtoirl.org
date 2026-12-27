@@ -63,7 +63,7 @@
         <h3 id="measure">Measure your own draw</h3>
         <p>What your setup draws depends on the phone, the camera, the bitrate, the signal and the heat. No table gets it right for yours, so measure it:</p>
         <ol class="checklist">
-          <li>Put a USB power meter between the power bank and your phone or backpack. It shows volts, amps and watts.</li>
+          <li>Before you start, put a USB power meter between the power bank and your phone or backpack. It shows volts, amps and watts.</li>
           <li>Run a practice stream for 20 minutes with your real settings, outside if that's where you stream.</li>
           <li>Note the watts. Then divide the bank's usable watt-hours by it.</li>
         </ol>
@@ -79,7 +79,7 @@
         <ul class="bul">
           <li><strong>Cables:</strong> a standard USB-C cable is rated for 3 A. For up to 5 A, you need a cable with a chip that says it can handle 5 A (an e-marked cable). At 20 V, 3 A is 60 W, so from 60 to 100 W you need a 5 A cable. Above 100 W, at 28 to 48 V, you need a cable rated for 240 W.</li>
           <li><strong>Low draw:</strong> some power banks switch off when the device draws very little, for example a small board or a camera at rest. Some banks have a low-current mode for this. Anker says its banks need a device to draw at least 30 to 90 mA to keep going.</li>
-          <li><strong>Plugging in:</strong> some multi-port power banks and USB PD chargers cut their output for a moment when another device is plugged in or unplugged, while they share out the power again. Plug everything in before you go live.</li>
+          <li class="w"><span class="vh">Watch out: </span>Some multi-port power banks and USB PD chargers briefly cut power when a cable changes. <a href="tips/plug-in-before-live.html">Check what shares the bank</a> before you plug in or unplug while live.</li>
           <li><strong>Cameras:</strong> many cameras can run from outside power through a dummy battery (a DC coupler) in the battery slot. Sony's USB-C coupler needs a USB PD source of 65 W or more and a 5 A cable.</li>
         </ul>
         <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://www.usb.org/sites/default/files/2021-05/USB%20PG%20USB%20PD%203.1%20DevUpdate%20Announcement_FINAL.pdf">USB-IF: USB PD 3.1</a> (5, 9, 15 and 20 V; 28, 36 and 48 V up to 240 W), the <a href="https://www.usb.org/document-library/usb-power-delivery">USB Power Delivery specification</a> (table 3.1, voltages by power), the <a href="https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf">USB Type-C specification</a> (section 2.4, 3 A and 5 A; release 2.1 adds 240 W cables), <a href="https://service.anker.com/article-description/How-Can-I-Charge-Low-Current-Devices-Such-as-Headphones">Anker: charging low-current devices</a>, <a href="https://service.anker.com/article-description/Anker-737-Power-Bank-Special-Issues-Troubleshooting-FAQs">Anker 737 FAQ</a> (question 9), <a href="https://www.sony.jp/ichigan/products/DC-C1/">Sony DC-C1</a> (in Japanese).</p></details>
@@ -98,7 +98,7 @@
       <div class="read">
         <p>Power trouble and network trouble can look alike. These signs point to power. They come from streamers' experience, not from a measurement on your setup.</p>
         <ul class="bul">
-          <li><strong>The phone, board or modem restarts</strong> when the stream starts or the bitrate climbs. The bank or the cable may not keep up with the peak. Try another cable first, then another bank.</li>
+          <li><strong>The phone, board or modem restarts</strong> when the stream starts or the bitrate climbs. The bank or the cable may not keep up with the peak. When you’re off air, try another cable first, then another bank.</li>
           <li><strong>It shows "charging", but the percentage still falls.</strong> The setup probably uses more than the bank delivers at that voltage. A bank and cable that can deliver more may help.</li>
           <li><strong>Everything stops after a while in the sun.</strong> Phones slow down or pause charging when they get too hot. See <a href="more.html">Keep the phone going</a>.</li>
           <li><strong>It only happens in crowds or on the move,</strong> with full power: more likely the network. See <a href="something-wrong.html">Find what broke while you're live</a>.</li>

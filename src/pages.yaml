@@ -94,7 +94,7 @@ tips.html:
 
 tips/wifi-off-test.html:
   title: Test your stream with Wi-Fi off · How to IRL
-  description: "Turn Wi-Fi off in your phone's Settings before a test at home, so the test runs on mobile data. Watch it on a second device."
+  description: "Check whether a camera or spare phone needs Wi-Fi before testing on mobile data."
   section: tips.html
   illustrations: guide
   share_icon: i-network

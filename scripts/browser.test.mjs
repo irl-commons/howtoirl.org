@@ -354,5 +354,33 @@ test('Go-live ticks persist per answer, then clear from the existing storage key
   await list.locator('.golive-clear').click();
   assert.equal(await first.isChecked(),false);
   assert.equal(await page.evaluate(()=>localStorage.getItem('howtoirl.golive.v1')),null);
+  // A tick from the old three-scene list doesn't confirm the new break and sound tests.
+  await page.evaluate(()=>localStorage.setItem('howtoirl.golive.v1', JSON.stringify({hybrid:['0','1','5']})));
+  await page.goto(server.origin+'/hybrid');
+  assert.ok(await list.locator('[value="0"]').isChecked());
+  assert.equal(await list.locator('[value="break-sound"]').isChecked(),false);
+  assert.equal(await list.locator('[value="restore-sound"]').isChecked(),false);
+ }finally{await browser.close();await server.close();}
+});
+
+test('Power and Wi-Fi precautions work with and without script on a small phone',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try {
+  for(const javaScriptEnabled of [true,false]){
+   const page=await browser.newPage({javaScriptEnabled, viewport:{width:320,height:640}});
+   page.setDefaultTimeout(4000);
+   for(const [path,id,expected] of [
+    ['tips/wifi-off-test','wifi-camera',/Leave Wi-Fi on/],
+    ['tips/plug-in-before-live','power-unsure',/separate bank/],
+   ]){
+    await page.goto(server.origin+'/'+path);
+    await page.locator('#'+id+' > summary').click();
+    const result=page.locator('#'+id+' > p');
+    assert.ok(await result.isVisible(),path);
+    assert.match(await result.innerText(),expected);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=320),path);
+   }
+   await page.close();
+  }
  }finally{await browser.close();await server.close();}
 });

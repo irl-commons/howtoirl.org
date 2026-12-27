@@ -215,7 +215,7 @@ test('Desktop and IRL: one opening, five numbered steps, the home/cloud chooser 
  assert.ok(h.includes('<h1 id="hybrid-h">Desktop and IRL in one stream'));
  assert.ok(plain(h).includes('To switch between desktop and IRL without ending your stream, send both to a hub: a server or an OBS instance that lets you switch between different sources. Only the hub goes live on Twitch, YouTube or Kick.'));
  const steps=[...h.matchAll(/<h2 class="num"[^>]*><span class="n" aria-hidden="true">(\d)<\/span><span class="vh">Step \d: <\/span>([^<]+)</g)].map(m=>`${m[1]} ${m[2]}`);
- assert.deepEqual(steps,['1 Pick where the hub runs','2 Make three scenes in the hub','3 Send to the hub from where you are','4 Switch scenes while you are away','5 During the stream']);
+ assert.deepEqual(steps,['1 Pick where the hub runs','2 Set up scenes in the hub','3 Send to the hub from where you are','4 Switch scenes while you are away','5 During the stream']);
  assert.deepEqual([...h.matchAll(/<li class="opt">\s*<h3>([^<]+)/g)].map(m=>m[1]),['On your PC at home','In the cloud']);
  assert.ok(h.includes('href="#hybrid-home"')&&h.includes('id="hybrid-home"')&&h.includes('href="#hybrid-cloud"')&&h.includes('id="hybrid-cloud"'));
  const remote=h.slice(h.indexOf('Switch scenes while you are away'),h.indexOf('During the stream'));
@@ -242,8 +242,8 @@ test('Watch-out marks: a visually hidden "Watch out:" on every marked line, in a
  for(const line of ['! Keep the stream key secret. Anyone who has it can go live on your channel.',
   '! On YouTube, switch on live streaming a day early. The first time can take up to 24 hours.',
   "! If the mic receiver plugs into your phone's charging port, check that it can pass power through to the phone while you stream.",
-  'A power bank, in case your phone runs empty. ! Unplug it when the phone gets hot: charging adds heat.',
-  '! Coming back: switch to the desktop scene first, then stop the phone app. The other way round, viewers see a frozen picture or BRB.',
+  'A power bank, in case your phone runs empty. Plug everything in before you go live. ! Unplug it when the phone gets hot: charging adds heat.',
+  '! Coming back: switch to the desktop scene first. Check that viewers see and hear the desk before you stop the phone feed.',
   "! Check that your app or backpack uses the camera's sound. Not all do."])
   assert.ok(all.includes(line),line);
  assert.ok(!all.includes('Every backpack and encoder'));
@@ -586,6 +586,12 @@ test('Checked stamps: a date and Report a mistake, only where the last fact-chec
  }
 });
 
+test('The hybrid guide explains how to check for sound on a break and after the broadcast',()=>{
+ const hybrid=docs.get('hybrid.html');
+ assert.match(hybrid,/id="break"[\s\S]*Settings → Audio/);
+ assert.match(hybrid,/id="ending"[\s\S]*channel is offline/);
+});
+
 test('Before you go live: a checklist on every answer but the symptom checks, that ticks without script', ()=>{
  const symptoms=FIX;
  const pages=answerPages();
@@ -597,9 +603,12 @@ test('Before you go live: a checklist on every answer but the symptom checks, th
    : text.match(/<div class="golive" id="[^"]+" role="group" aria-labelledby="[^"]+" data-checklist="([^"]+)">[\s\S]*?<\/ul>[\s\S]*?<\/div>/);
   if(symptoms.includes(id)){assert.ok(!box,id);continue;}
   assert.ok(box&&box[1]===id,id);
-  const items=[...box[0].matchAll(/<li><label><input type="checkbox" value="(\d+)" data-nojs-ok> /g)];
+  const items=[...box[0].matchAll(/<li><label><input type="checkbox" value="([a-z0-9-]+)" data-nojs-ok> /g)];
   assert.ok(items.length>=3&&items.length<=7,id);
-  assert.deepEqual(items.map(m=>m[1]),items.map((_,i)=>String(i)),id);
+  const keys=items.map(m=>m[1]);
+  assert.equal(new Set(keys).size,keys.length,id);
+  if(id==='hybrid')assert.deepEqual(keys,['0','break-sound','2','3','4','restore-sound']);
+  if(id==='into-obs')assert.deepEqual(keys,['0','1','silent-break','3','4','check-return']);
   assert.ok(/<(p|span) class="golive-count" hidden><\/\1>/.test(box[0])&&/<p class="golive-note" hidden>/.test(box[0]),'count and storage note only with script');
   if(id==='one-phone')assert.ok(box[0].includes('<progress aria-label="Pre-stream checklist" hidden>'));
  }
