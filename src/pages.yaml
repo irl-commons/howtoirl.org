@@ -6,7 +6,6 @@
 #   alternate           the same page in the other language
 #   section             the top navigation item this page belongs under, when it isn't one itself
 #   next                the page the pager at the bottom points to, and its label
-#   illustrations       which drawings the page uses: home, guide or help
 #   stylesheet          a second stylesheet after assets/style.css
 #   share               site: use the site's share card instead of one of its own (scripts/share.py)
 #   share_icon          the drawing on the page's share card, where the page has none of its own
@@ -17,105 +16,91 @@
 index.html:
   title: How to IRL · Help for IRL streaming
   description: "For streamers and helpers that stream IRL or hybrid: guides, a glossary and an open list of apps and services."
-  illustrations: home
-  share_icon: a-pack
+  share_icon: river
+  share_line: Free setup guides and help when you’re live.
 
 help.html:
   title: Help · How to IRL
   description: Where to get help for the apps in your IRL stream, and guides for them.
-  illustrations: help
 
 glossary.html:
   title: Glossary · How to IRL
   description: Words you will meet around IRL streaming, explained in plain language.
-  illustrations: guide
   next: {href: index.html, label: How to IRL}
 
 data-plans.html:
   title: Data plans and SIMs · How to IRL
   description: 'What to look for in a data plan or SIM for an IRL stream: upload speed, how much data a stream uses, the limits behind "unlimited", coverage maps, testing a spot, and roaming abroad.'
   section: help.html
-  illustrations: guide
   next: {href: links.html, label: Apps and services}
 
 why-bonding.html:
   title: Why more than one network? · How to IRL
   description: Why one modem or phone, even a fast one, isn't enough for an IRL stream, how a second network helps, and what bonding can't fix.
   section: help.html
-  illustrations: guide
   next: {href: data-plans.html, label: Data plans and SIMs}
 
 something-wrong.html:
   title: Find what broke while you're live · How to IRL
   description: When your IRL stream misbehaves, follow it from the camera to your viewers, find the part that stopped, and know what to note before you ask for help.
   section: help.html
-  illustrations: guide
   next: {href: protocols.html, label: "RTMP, SRT or SRTLA?"}
 
 protocols.html:
   title: RTMP, SRT or SRTLA? · How to IRL
   description: What RTMP, SRT and SRTLA each do, which one fits your connection, caller and listener, three working setups into OBS, and how to pick SRT latency.
   section: help.html
-  illustrations: guide
   next: {href: power.html, label: "Power, and taking power banks on a flight"}
 
 power.html:
   title: Power, and taking power banks on a flight · How to IRL
   description: How long a power bank really runs your IRL stream, measuring your setup's draw, USB-C cables and voltages, and the rules for taking power banks on a flight.
   section: help.html
-  illustrations: guide
   next: {href: help.html, label: Help}
 
 phone-setup.html:
   title: How to IRL stream with your phone · How to IRL
   description: "Stream IRL with just your phone: the app, a private test before you go live, adding a second connection with bonding, and a test that proves your stream goes over the second connection."
   section: help.html
-  illustrations: guide
   next: {href: protocols.html, label: "RTMP, SRT or SRTLA?"}
 
 action-camera.html:
   title: Use an action camera in your stream · How to IRL
   description: "How to get live video from a DJI, GoPro or similar camera to your phone, over USB or Wi-Fi: what the camera and the app need, 2.4 or 5 GHz, and a test at home."
   section: help.html
-  illustrations: guide
-  share_icon: s-camera
+  share_icon: action
   next: {href: better-picture.html, label: A standalone camera}
 
 fix.html:
   title: Something not working? · How to IRL
   description: "Trying to stream and something isn't working: the problems asked most, each with its checks in order and a link to send to whoever helps you."
-  illustrations: home
-  share_icon: i-q
+  share_icon: tools
 
 tips.html:
   title: Tips · How to IRL
   description: Short tips for IRL streaming. Each page has one tip and its sources.
-  illustrations: guide
-  share_icon: i-list
+  share_icon: checklist
 
 tips/wifi-off-test.html:
   part: connections
   title: Test your stream with Wi-Fi off · How to IRL
   description: "Check whether a camera or spare phone needs Wi-Fi before testing on mobile data."
   section: tips.html
-  illustrations: guide
-  share_icon: i-network
+  share_icon: hotspot
 
 tips/twitch-test-mode.html:
   part: receiver
   title: Test on Twitch without going live · How to IRL
   description: "Add ?bandwidthtest=true after your Twitch stream key: Twitch gets your stream but doesn't show it to anyone, and Twitch Inspector shows its bitrate. Remove ?bandwidthtest=true before the real stream."
   section: tips.html
-  illustrations: guide
-  share_icon: i-tick
+  share_icon: test
 
 tips/clap-sync.html:
   part: tools
   title: Clap once to check your sound is in sync · How to IRL
   description: "Clap once on camera and watch your second device with headphones on. You should hear the clap when your hands meet."
   section: tips.html
-  illustrations: guide
-  share_icon: s-silent
+  share_icon: microphone
   share_line: Clap once on camera. You should hear the clap when your hands meet.
 
 tips/wave-and-count.html:
@@ -123,57 +108,50 @@ tips/wave-and-count.html:
   title: Wave and count to see your delay · How to IRL
   description: "Wave at the camera and count the seconds until the wave shows up on your second device: roughly your delay to that screen."
   section: tips.html
-  illustrations: guide
-  share_icon: i-between
+  share_icon: timer
 
 tips/wipe-the-lens.html:
   part: sender
   title: Hazy picture? Wipe the lens · How to IRL
   description: "A smudge on the lens can make lights glow and blur. Wipe it with a clean lens cloth and look at the same view again."
   section: tips.html
-  illustrations: guide
-  share_icon: i-phone
+  share_icon: camera
 
 tips/watch-the-mic-meter.html:
   part: sender
   title: Say one line and watch the mic meter · How to IRL
   description: "Say one normal sentence and watch the mic meter in your app. The bar should move with your words."
   section: tips.html
-  illustrations: guide
-  share_icon: i-tick
+  share_icon: microphone
 
 tips/power-bank-idle.html:
   part: sender
   title: Test your power bank with the camera idle · How to IRL
   description: "Some power banks shut off when a camera uses very little power. Check that yours keeps powering the camera while it sits idle."
   section: tips.html
-  illustrations: guide
-  share_icon: i-checklist
+  share_icon: battery
 
 tips/plug-in-before-live.html:
   part: sender
   title: Plug everything in before you go live · How to IRL
   description: "Some multiport power banks cut power for a moment when a second device is plugged in or unplugged. Plug everything in first."
   section: tips.html
-  illustrations: guide
-  share_icon: i-checklist
+  share_icon: cable
 
 tips/check-the-local-preview.html:
   part: sender
   title: Frozen on stream? Look at your own preview · How to IRL
   description: "Viewers see a frozen picture? Look at the preview on the phone you stream from, to see where to look next."
   section: tips.html
-  illustrations: guide
-  share_icon: s-camera
+  share_icon: phone
   share_line: Look at the preview on the phone you stream from while something moves in front of it.
 
 links.html:
   title: Apps and services · How to IRL
   description: Phone apps, bonding and receivers, backpacks, cloud production and more for IRL streaming, by what you need and what it runs on.
-  illustrations: guide
   stylesheet: assets/links-filters.css
   next: {href: help.html, label: Help}
-  share_icon: i-list
+  share_icon: book
   share_line: Phone apps, bonding and receivers, backpacks, cloud production and more for IRL streaming.
 
 contact.html:

@@ -37,8 +37,7 @@
 .first-copy p { font-size: 21px; line-height: 1.43; max-width: 455px; color: var(--muted); margin: 26px 0 27px; }
 .first-copy small { display: block; margin-top: 13px; color: var(--muted); font-size: 16px; line-height: 1.4; }
 .river { position: absolute; right: -2.3%; width: 54%; }
-.river, .setup-guides .day-art { filter: contrast(1.055); }
-.river.night-art { mix-blend-mode: lighten; }
+.river.night-art { filter: contrast(1.055); mix-blend-mode: lighten; }
 .live-help { display: grid; grid-template-columns: 29% 1fr; align-items: center; background: var(--panel); padding: 26px 36px; border-radius: 20px; }
 .live-help .hub-heading { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 10px; }
 .live-help h2 { font-size: 32px; }

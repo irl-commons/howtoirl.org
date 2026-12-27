@@ -54,7 +54,9 @@ test('Every page has complete link preview tags and a current 1200x630 share ima
   assert.equal(one('property','og:image:width'),'1200',name);
   assert.equal(one('property','og:image:height'),'630',name);
   assert.equal(one('name','twitter:card'),'summary_large_image',name);
-  assert.equal(one('name','twitter:image:alt'),one('property','og:image:alt'),name);
+  const alt=one('property','og:image:alt');
+  assert.equal(one('name','twitter:image:alt'),alt,name);
+  assert.doesNotMatch(alt,/[.?!]: /,name);
   const image=one('property','og:image');
   assert.equal(one('name','twitter:image'),image,name);
   const m=new RegExp(`^https://${config.domain.replaceAll('.','\\.')}/(assets/share/[a-z0-9-]+\\.png)\\?v=([0-9a-f]{10})$`).exec(image);
@@ -68,6 +70,33 @@ test('Every page has complete link preview tags and a current 1200x630 share ima
  }
  for(const file of await readdir('dist/assets/share'))assert.ok(used.has(`assets/share/${file}`),`dist/assets/share/${file} is used by no page`);
  await assert.rejects(stat('public/assets/share'),'share images are build output (dist/assets/share/), not files in public/');
+});
+test('The homepage preview keeps its river scene and short line separate from the shared site card',async()=>{
+ const {cards,pages}=JSON.parse(await readFile('.generated/share.json','utf8'));
+ const home=cards[pages['index.html']],site=cards[pages['contact.html']];
+ assert.equal(home.icon,'river');
+ assert.equal(home.line,'Free setup guides and help when you’re live.');
+ assert.equal(site.icon,'mark');
+ assert.notEqual(site.line,home.line);
+});
+test('A link preview changes with its daytime drawing and ignores the night version',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ execFileSync('python3',['-c',`
+import pathlib, sys, tempfile
+sys.path.insert(0, 'scripts')
+import share
+with tempfile.TemporaryDirectory() as tmp:
+    share.ROOT = pathlib.Path(tmp)
+    art = share.ROOT / 'public/assets/art'
+    art.mkdir(parents=True)
+    card = dict(kind='page', page='phone.html', title='Phone', line='', icon='phone', url='', category='guide')
+    (art / 'phone.webp').write_bytes(b'day')
+    first = share.card_hash(card, 'template')
+    (art / 'phone-night.webp').write_bytes(b'night')
+    assert share.card_hash(card, 'template') == first
+    (art / 'phone.webp').write_bytes(b'new drawing')
+    assert share.card_hash(card, 'template') != first
+`]);
 });
 test('Local links and fragments resolve',async()=>{
  for(const [name,text] of docs)for(const match of text.matchAll(/(?:href|src)="([^\"]+)"/g)){
@@ -109,6 +138,20 @@ test('Every icon reference resolves to a symbol in the local sprite',async()=>{
  const symbols=ids(await readFile('dist/assets/icons.svg','utf8'));
  for(const [name,text] of docs){
   for(const [,icon] of text.matchAll(/<use href="\/assets\/icons.svg#([^"]+)"/g))assert.ok(symbols.has(icon),name+' missing '+icon);
+ }
+});
+test('Every illustrated heading or card has matching day and night images',()=>{
+ for(const [name,text] of docs){
+  assert.doesNotMatch(text,/<!--art:|class="(?:sec-ill|ill big)"/,name);
+  const images=[...text.matchAll(/<img\b[^>]*\bclass="[^"]*\b(?:day|night)-art\b[^"]*"[^>]*>/g)].map(m=>m[0]);
+  const day=images.filter(tag=>tag.includes('day-art'));
+  const night=images.filter(tag=>tag.includes('night-art'));
+  for(const tag of day){
+   assert.match(tag,/alt=""/,name);
+   assert.match(tag,/loading="lazy"/,name);
+   assert.match(tag,/width="\d+" height="\d+"/,name);
+  }
+  assert.deepEqual(night,day.map(tag=>tag.replace('day-art','night-art').replace('.webp','-night.webp')),name);
  }
 });
 test('Data entries offer text-field-only edit forms',()=>{

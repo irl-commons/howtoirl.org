@@ -1,7 +1,6 @@
 ---
 // German pages keep the English navigation, marked as such.
 import Marks from './Marks.astro';
-import Illustrations from './Illustrations.astro';
 const {page} = Astro.props;
 const de = page.lang === 'de';
 const en = de ? 'en' : undefined;
@@ -11,7 +10,6 @@ const current = href => href === page.name ? 'page' : href === page.section ? 't
 <a class="skip" href="#main">{de ? 'Zum Inhalt' : 'Skip to content'}</a>
 
 <Marks />
-{page.illustrations && <Illustrations set={page.illustrations} />}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label={de ? 'How to IRL, zur Startseite' : 'How to IRL, home'}>

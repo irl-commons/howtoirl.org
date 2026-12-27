@@ -19,8 +19,7 @@ const style=`body>*:not(.sc){display:none!important}
  .sc[class*=" cat-"]::before{content:"";position:absolute;inset:0 0 auto 0;height:14px;background:var(--c)}
  .sc .cat{font-size:30px;margin:0 0 22px;padding:.3em .66em .3em .52em;border-radius:6px}
  .sc .cat svg{stroke-width:1.6}
- .sc-art{display:flex;align-items:center;justify-content:center}
- .sc-art .ill{width:340px;height:227px;margin:0}
+ .sc-art{align-self:center;width:340px;height:340px;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.055)}
  .sc-text{align-self:center;min-width:0}
  .sc-title{font-size:68px;line-height:1.05;font-weight:700;letter-spacing:-0.02em;margin:0 0 24px;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  .sc-line{font-size:34px;line-height:1.3;margin:0;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -28,6 +27,11 @@ const style=`body>*:not(.sc){display:none!important}
  .sc-brand{display:flex;align-items:center;gap:14px;margin:0;font-size:34px;font-weight:700}
  .sc-brand svg{width:48px;height:48px}
  .sc-url{margin:0;font-family:var(--mono);font-size:28px;color:var(--muted);white-space:nowrap}
+ .sc.first-stream{grid-template-columns:1fr 608px;column-gap:16px;padding-inline:60px 48px}
+ .sc.first-stream .sc-art{grid-column:2;grid-row:1;width:100%;height:auto}
+ .sc.first-stream .sc-title{font-size:63px;overflow:visible}
+ .sc.first-stream .sc-title br{display:none}
+ .sc.first-stream .sc-line{text-wrap:balance;color:var(--muted)}
  .sc.site{grid-template-columns:1fr;text-align:center;padding-top:72px}
  .sc.site .sc-text{justify-self:center;max-width:960px}
  .sc.site .sc-mark{width:150px;height:150px;display:block;margin:0 auto 20px}
@@ -44,25 +48,26 @@ try{
  const context=await browser.newContext({viewport:{width,height},colorScheme:'light',reducedMotion:'reduce',bypassCSP:true});
  const page=await context.newPage();
  for(const [image,card] of Object.entries(cards)){
-  // The card's own page, unless its drawing is only in the home page's set.
-  for(const at of [card.page,'index.html']){
-   await page.goto(`${server.origin}/${at}`,{waitUntil:'load'});
-   if(!card.icon||await page.evaluate(id=>!!document.getElementById(id),card.icon))break;
-   if(at==='index.html')throw new Error(`${image}: no drawing #${card.icon} on ${card.page} or index.html`);
-  }
-  await page.evaluate(()=>document.fonts.ready.then(()=>true));
-  const cut=await page.evaluate(({card,style})=>{
+  await page.goto(`${server.origin}/${card.page}`,{waitUntil:'load'});
+  const cut=await page.evaluate(async({card,style})=>{
    const el=document.createElement('div');
    const art=card.kind==='page'&&card.icon;
    el.className=`sc ${card.kind}${art?'':' no-art'}${card.category?` cat-${card.category}`:''}`;
-   el.innerHTML=(art?`<div class="sc-art"><svg class="ill" aria-hidden="true"><use href="#${card.icon}"/></svg></div>`:'')
+   el.innerHTML=(art?`<img class="sc-art" src="/assets/art/${card.icon}.webp" alt="">`:'')
     +`<div class="sc-text">${card.kind==='site'?'<svg class="sc-mark" aria-hidden="true"><use href="#mark"/></svg>':''}${card.badge}<p class="sc-title"></p><p class="sc-line"></p></div>
     <div class="sc-foot"><p class="sc-brand"><svg aria-hidden="true"><use href="#mark"/></svg>How to IRL</p><p class="sc-url"></p></div>`;
-   el.querySelector('.sc-title').textContent=card.title;
+   if(art&&card.page==='index.html'){
+    const heading=document.querySelector('.first-stream h1');
+    el.classList.add('first-stream');
+    heading.classList.add('sc-title');
+    el.querySelector('.sc-title').replaceWith(heading);
+   }else el.querySelector('.sc-title').textContent=card.title;
    el.querySelector('.sc-line').textContent=card.line;
    el.querySelector('.sc-url').textContent=card.url;
    const s=document.createElement('style');s.textContent=style;
    document.head.appendChild(s);document.body.appendChild(el);
+   if(art)await el.querySelector('.sc-art').decode();
+   await document.fonts.ready;
    // Glyphs reach a little below the last line box; a cut line is a whole line more.
    const over=e=>e.scrollHeight>e.clientHeight+parseFloat(getComputedStyle(e).lineHeight)/2||e.scrollWidth>e.clientWidth+1;
    const box=e=>e.getBoundingClientRect();

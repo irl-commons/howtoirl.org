@@ -63,15 +63,24 @@ page of either site is written without `.html`, and every link and asset starts 
 addresses, and `npm test` fails if a page links an old address. `npm run serve` serves and redirects the same way as
 the host, and the deploy check fetches each page at its clean address and its redirect from the old one.
 
+## Guide illustrations
+
+Keep the day and night drawings together in `public/assets/art/` with the same framing and dimensions.
+For example, `<!--art:tower-->` at the start of a guide section's h2 inserts `tower.webp` and
+`tower-night.webp`. In `content/setup.yaml`, use the same name without the extension for an answer's
+`icon` or a featured guide's `art`. Keep labels, figures and instructions in the page itself.
+
 ## Link previews
 
 `src/components/Head.astro` writes the Open Graph and X card tags of every page from its metadata
-and `.generated/share.json`, which `scripts/share.py` builds. Each page gets a share image of its
-own: its category badge, h1, the first sentence of its lede or summary, and its drawing from the home page cards.
-Pages with `share: site` in `src/pages.yaml` (contact and legal pages) share one site card;
-`share_icon` and `share_line` choose the drawing and line where a page has none or its own is
-too long. The images are build output, not files in Git: the last step of `npm run build`
-(`scripts/share-images.mjs`) draws them into `dist/assets/share/` with the site's own stylesheet and fonts in the
+and `.generated/share.json`, which `scripts/share.py` builds. A page's share image shows its category
+badge, h1, the first sentence of its lede or summary and a daytime illustration. Chat apps show the same
+image in both themes. The page's `share_icon` or the home card's `icon` names a WebP in `public/assets/art/`
+without its extension. Use `share_line` for a shorter summary. Contact and legal pages use `share: site`
+in `src/pages.yaml` to share one card with the site mark.
+
+The last step of `npm run build` (`scripts/share-images.mjs`) renders the cards into `dist/assets/share/`.
+Keep these generated PNGs out of Git. The renderer uses the site's own stylesheet and fonts in the
 Chromium build `playwright-core` is pinned to (`npx playwright-core install chromium-headless-shell` once). The image
 address carries a hash of what the card is made from, so chat apps fetch a changed card again. `npm test` fails when
 a page lacks a tag or its image, when an image is not 1200 by 630 pixels or no longer matches

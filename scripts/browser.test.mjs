@@ -268,19 +268,21 @@ test('A saved theme applies before first paint even when the script is slow',asy
  }finally{await browser.close();await server.close();}
 });
 
-test('Switching themes keeps the same illustrations in place on the homepage and phone guide',async()=>{
+test('Switching themes keeps the same illustrations in place on cards and guide headings',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{
   const page=await browser.newPage({colorScheme:'light',reducedMotion:'reduce'});
   const art=()=>page.locator('main img:visible').evaluateAll(async images=>{
    await document.fonts.ready;
    return Promise.all(images.map(async img=>{
+    // Include lazy drawings in sections beyond the viewport.
+    img.loading='eager';
     await img.decode();
     const {x,y,width,height}=img.getBoundingClientRect();
     return {src:img.getAttribute('src'),x,y,width,height};
    }));
   });
-  for(const [path,count] of [['/',5],['/one-phone',1]]){
+  for(const [path,count] of [['/',5],['/one-phone',1],['/second-network',1],['/more',3],['/data-plans',10]]){
    await page.goto(server.origin+path);
    const day=await art();
    assert.equal(day.length,count,path);
