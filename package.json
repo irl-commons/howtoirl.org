@@ -14,7 +14,7 @@
     "serve": "node scripts/serve.mjs"
   },
   "dependencies": {
-    "@irl-commons/data": "0.3.0",
+    "@irl-commons/data": "0.4.0",
     "astro": "7.4.12",
     "yaml": "2.9.1"
   },
