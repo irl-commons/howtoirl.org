@@ -206,7 +206,11 @@ test('Desktop and IRL: one opening, five numbered steps, the home/cloud chooser 
  assert.deepEqual([...h.matchAll(/<li class="opt">\s*<h3>([^<]+)/g)].map(m=>m[1]),['On your PC at home','In the cloud']);
  assert.ok(h.includes('href="#hybrid-home"')&&h.includes('id="hybrid-home"')&&h.includes('href="#hybrid-cloud"')&&h.includes('id="hybrid-cloud"'));
  const remote=h.slice(h.indexOf('Switch scenes while you are away'),h.indexOf('During the stream'));
- assert.deepEqual([...remote.matchAll(/<li><a href="[^"]+">([^<]+)<\/a>/g)].map(m=>m[1]),['IRL+ Chat','IRLwhatever','Moblin','NOALBS','NOALBS Cloud','OBS Blade','Streamer.bot']);
+ // The list follows the data, so a release may add or drop an app.
+ const tagged=JSON.parse(readFileSync('node_modules/@irl-commons/data/data/services.json','utf8')).services.filter(s=>s.tags.includes('scene-control')).map(s=>s.name).sort();
+ const listed=[...remote.matchAll(/<li><a href="[^"]+">([^<]+)<\/a>/g)].map(m=>m[1]);
+ assert.deepEqual([...listed].sort(),tagged);
+ for(const name of ['Moblin','NOALBS','OBS Blade']) assert.ok(listed.includes(name),name);
  assert.ok(!h.includes('SimpleStreamer')&&!h.includes('NoDrop')&&!/two starts/i.test(h));
  for(const w of ['hub','scene','brb','relay','cloud-obs','drop-protection']) assert.ok(h.includes(`class="gl" href="/glossary#${w}"`),w);
 });
@@ -373,7 +377,7 @@ test('Round 4: titles, summaries, steps, lead lines and side lines of the nine a
 });
 
 test('Site copy says receiver; relay is only another name in the glossary and part of product names', ()=>{
- const ok=[/IRLrelays/g,/Moblink relays/g,/self-hosted relay workflows/g,/relay ID/g,/BELABOX Cloud Relay/g];
+ const ok=[/IRLrelays/g,/Moblink relays/g,/self-hosted relay workflows/g,/relay ID/g,/BELABOX Cloud Relay/g,/OpenIRL Relay/g,/Swae Relay/g];
  for(const [f,t] of docs){
   let txt=plain(t.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<(?:[^>"]|"[^"]*")*>/g,' '));
   for(const r of ok) txt=txt.replace(r,'');
