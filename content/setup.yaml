@@ -238,7 +238,7 @@ answers:
           ceralive: 'in pre-release. Its maker calls it "a live-streaming system you build yourself".'
           irlbox: free to download, in open beta, for Orange Pi and Radxa boards, with a control page in your browser.
         after:
-          - "For the technical people: BELABOX's control page (belaUI) is GPL-3.0. CeraLive publishes its control panel, sender and receivers on GitHub, not its streaming engine. IRLbox runs on Ubuntu, sends SRT, RTMP or RIST, and publishes no source code or licence."
+          - "For the technical people: BELABOX's control page (belaUI) is GPL-3.0. CeraLive publishes its streaming engine, control panel, sender and receivers on GitHub. IRLbox runs on Ubuntu, sends SRT, RTMP or RIST, and publishes no source code or licence."
       - title: What you need
         open: true
         before:
@@ -309,7 +309,7 @@ answers:
           moblin: 'on iPad, works with USB-C cameras. On iPhone, a camera that streams over Wi-Fi can send to Moblin''s <a class="gl" href="glossary.html#local-ingest">local ingest</a>.'
           irlplus-cast: for Android, in open testing, works with USB and network cameras.
           lifestreamer: "for Android, with USB video in. With {mediasrvr}, an action camera can send its picture to the phone."
-          irlwhatever: for Android, in open beta, works with USB cameras.
+          irlwhatever: for Android, in open testing, works with DJI, USB and RTMP cameras.
         after: [An HDMI camera needs an HDMI-to-USB capture adapter to plug into a phone. A camera with a USB webcam mode plugs in without one., 'For a DJI, GoPro or similar camera, see <a href="action-camera.html">Use an action camera in your stream</a>.']
       - title: In a backpack
         small: build or buy
@@ -346,7 +346,7 @@ answers:
         select: [{class: phone-app, tags: multi-camera}]
         notes:
           moblin: "for iPhone, shows several of the phone's cameras at once, picture-in-picture. Can also add streams from other phones and cameras to a scene."
-          irlwhatever: for Android, in open beta, phone and USB cameras in scenes with picture-in-picture.
+          irlwhatever: for Android, in open testing, shows two cameras as picture-in-picture or side by side.
       - title: In OBS, at home or anywhere
         count: [tool, tools]
         pre: When you mix on a computer, at home or on a server.
@@ -363,9 +363,9 @@ answers:
           irlhosting: cloud OBS servers for IRL streamers, with a receiver for bonded streams, and drop protection.
           irltoolkit: cloud OBS with overlays and drop protection. The Advanced plan ($179/month) offers more than one input on request.
       - title: In the backpack
-        count: [add-on, add-ons]
+        count: [option, options]
         pre: When you mix while you're out.
-        select: [{class: parts, tags: multi-camera}]
+        select: [{class: [parts, hardware], tags: multi-camera}]
     after:
       - "! The feeds can arrive at different times. Before going live, compare them where you mix and add delay to the feeds that arrive early."
       - "! Each feed brings its own sound. Take the audio from one and mute the others, or viewers hear echoes."
@@ -468,7 +468,6 @@ answers:
         select: [{tags: scene-control}]
         notes:
           irlplus-chat: an Android chat manager with OBS control.
-          irlwhatever: OBS scene switching from the app you stream with, and a browser remote.
           moblin: changes OBS scenes, starts and stops the stream and mutes inputs, from the app you stream with.
           noalbs-tool: switches to your BRB scene by itself when the signal drops, and back. Works with chat commands.
           noalbs-cloud: the hosted NOALBS, with a phone dashboard and chat commands.
