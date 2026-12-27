@@ -1,5 +1,5 @@
 """What kind of page a page is: a fix, a guide or a tip. Its badge shows above the page's h1, on its share card and
-in lists that mix kinds. Colours are the --cat-* custom properties in public/assets/style.css.
+in lists that mix kinds. Colours are the --cat-* custom properties in src/styles/site.css.
 
   fix    a problem page, fix/<id>.html
   tip    one tip per page, tips/<id>.html
@@ -41,12 +41,6 @@ def table(pages: list[dict]) -> dict[str, str]:
 def badge(cat: str) -> str:
     return (f'<span class="cat cat-{cat}"><svg viewBox="0 0 16 16" aria-hidden="true">{GLYPHS[cat]}</svg>'
             f'{html.escape(LABELS[cat])}</span>')
-
-
-def common(names: list[str], cats: dict[str, str]) -> str | None:
-    """The one category every page in a list shares, or None when they mix or one has none."""
-    found = {cats.get(n) for n in names}
-    return found.pop() if len(found) == 1 else None
 
 
 def head(body: str, cat: str | None) -> str:

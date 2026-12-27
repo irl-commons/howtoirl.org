@@ -268,6 +268,71 @@ test('A saved theme applies before first paint even when the script is slow',asy
  }finally{await browser.close();await server.close();}
 });
 
+test('Switching themes keeps the same illustrations in place on the homepage and phone guide',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({colorScheme:'light',reducedMotion:'reduce'});
+  const art=()=>page.locator('main img:visible').evaluateAll(async images=>{
+   await document.fonts.ready;
+   return Promise.all(images.map(async img=>{
+    await img.decode();
+    const {x,y,width,height}=img.getBoundingClientRect();
+    return {src:img.getAttribute('src'),x,y,width,height};
+   }));
+  });
+  for(const [path,count] of [['/',5],['/one-phone',1]]){
+   await page.goto(server.origin+path);
+   const day=await art();
+   assert.equal(day.length,count,path);
+   await page.getByRole('button',{name:'Switch to dark theme'}).click();
+   assert.deepEqual(await art(),day.map(image=>({...image,src:image.src.replace('.webp','-night.webp')})),path);
+   await page.getByRole('button',{name:'Switch to light theme'}).click();
+  }
+ }finally{await browser.close();await server.close();}
+});
+
+test('Fix search works by keyboard, dismisses results and opens the selected guide',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:phone.width,height:phone.height}});
+  page.setDefaultTimeout(5000);
+  await page.goto(server.origin+'/fix');
+  const input=page.getByRole('searchbox');
+  const results=page.locator('#guide-results');
+  await page.keyboard.press('/');
+  assert.equal(await input.evaluate(el=>document.activeElement===el),true);
+  await input.fill('audio');
+  await input.press('ArrowDown');
+  assert.equal(await results.locator('a:focus').getAttribute('href'),'/fix/no-sound-or-alerts');
+  await page.keyboard.press('Escape');
+  assert.equal(await results.isVisible(),false);
+  assert.equal(await input.evaluate(el=>document.activeElement===el),true);
+  await input.fill('zzzzzz');
+  assert.match(await results.innerText(),/No matches/);
+  await input.fill('frozen');
+  await input.press('Enter');
+  await page.waitForURL(server.origin+'/fix/picture-frozen');
+ }finally{await browser.close();await server.close();}
+});
+
+test('On a phone, the home checklist link opens the list above the setup steps',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:phone.width,height:phone.height}});
+  page.setDefaultTimeout(5000);
+  const list=page.locator('#one-phone-before-you-go-live');
+  await page.goto(server.origin+'/one-phone');
+  assert.equal(await list.evaluate(el=>el.open),false);
+  await page.goto(server.origin);
+  await page.locator('a[href="/one-phone#one-phone-before-you-go-live"]').click();
+  await list.getByRole('checkbox').first().check();
+  assert.equal(await list.evaluate(el=>el.open),true);
+  assert.equal(await list.getByRole('progressbar').evaluate(el=>el.value),1);
+  await list.locator('summary').click();
+  assert.equal(await list.evaluate(el=>el.open),false);
+ }finally{await browser.close();await server.close();}
+});
+
 test('Go-live ticks persist per answer, then clear from the existing storage key',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{

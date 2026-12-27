@@ -1,5 +1,5 @@
 // Page weight: bytes of each page's HTML, and of the HTML with the stylesheets,
-// scripts and images it loads; plus each stylesheet, script and font in
+// scripts and images it loads (including external SVG symbols); plus each stylesheet, script and font in
 // dist/assets (images count with the pages that show them). Fingerprints are
 // omitted from budget keys so a content edit keeps the existing limit.
 // page-budget.json
@@ -24,7 +24,7 @@ export async function measure(root='dist'){
  for(const name of config.pages){
   const html=await readFile(path.join(root,name),'utf8');
   const refs=new Set();
-  for(const m of html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>|<script\b[^>]*\bsrc="[^"]+"[^>]*>|<img\b[^>]*\bsrc="[^"]+"[^>]*>/g)){
+  for(const m of html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>|<script\b[^>]*\bsrc="[^"]+"[^>]*>|<img\b[^>]*\bsrc="[^"]+"[^>]*>|<use\b[^>]*\bhref="[^#"][^"]*"[^>]*>/g)){
    const url=/(?:href|src)="([^"]+)"/.exec(m[0])[1];
    if(!/^(https?:)?\/\//.test(url))refs.add(url.replace(/^\//,'').split(/[?#]/)[0]);
   }

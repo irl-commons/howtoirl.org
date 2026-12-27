@@ -1,14 +1,17 @@
 import { hashId } from "./addresses.ts";
 
-// The phone nav scrolls sideways. Browsers leave a half-visible focused link where it is, so
-// bring it fully in, clear of the fade (the row's scroll-padding sets that room).
+// Improve is an anchor on the homepage. Reflect it even on Back and Forward.
 export function initNav() {
-  const row = document.querySelector(".site-nav ul");
-  if (!row) return;
-  row.addEventListener("focusin", function (ev) {
-    if (row.scrollWidth > row.clientWidth && ev.target instanceof Element)
-      ev.target.scrollIntoView({ block: "nearest", inline: "nearest" });
-  });
+  const start = document.querySelector('.site-nav a[aria-current="page"][data-label="Start"]');
+  const improve = document.querySelector('.site-nav a[data-label="Improve"]');
+  if (!start || !improve) return;
+  const update = () => {
+    const onImprove = window.location.hash === "#improve";
+    (onImprove ? start : improve).removeAttribute("aria-current");
+    (onImprove ? improve : start).setAttribute("aria-current", onImprove ? "location" : "page");
+  };
+  window.addEventListener("hashchange", update);
+  update();
 }
 
 export function initBeta() {
@@ -25,7 +28,7 @@ export function initBeta() {
   const place = () => {
     if (window.CSS && CSS.supports && CSS.supports("anchor-name: --beta")) return;
     const r = badge.getBoundingClientRect();
-    tip.style.top = Math.round(r.bottom + 6) + "px";
+    tip.style.top = Math.max(8, Math.round(r.top - tip.offsetHeight - 6)) + "px";
     tip.style.left =
       Math.max(16, Math.min(Math.round(r.left), window.innerWidth - tip.offsetWidth - 16)) + "px";
   };

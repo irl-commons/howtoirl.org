@@ -9,10 +9,6 @@ sys.path.insert(0, str(ROOT / 'shared'))
 import render as r
 from addresses import address
 sys.path.insert(0, str(ROOT / 'scripts'))
-import category  # noqa: E402
-
-# Each page's category (scripts/category.py), by file name. Filled by scripts/prepare.py before rendering.
-CATEGORY: dict[str, str] = {}
 
 KEYS = ('id', 'class', 'kind', 'role', 'hosting', 'part', 'platforms', 'tags')
 LIST_FIELDS = {'part', 'platforms', 'tags'}
@@ -84,6 +80,9 @@ def problems(setup: dict, services: list[dict], allowed: dict[str, set]) -> list
         for c in g['cards']:
             if 'to' in c and c['to'] not in ids:
                 out.append(f'card "{c["title"]}": no answer #{c["to"]}')
+    issues = [c.get('to') for g in setup['groups'] if g['id'] == 'fix' for c in g['cards']]
+    if sorted(issues) != sorted(a['id'] for a in setup['answers'] if a.get('dir') == 'fix'):
+        out.append('The Fix group needs exactly one link for each problem')
     for a in setup['answers']:
         back = a.get('back')
         if isinstance(back, dict) and not back.get('href') and back.get('to') not in ids:
@@ -99,8 +98,11 @@ def problems(setup: dict, services: list[dict], allowed: dict[str, set]) -> list
                 out.append(f'#{a["id"]}: a source needs a label and an https:// url')
         if a.get('dir') is not None and not re.fullmatch(r'[a-z0-9-]+', str(a['dir'])):
             out.append(f'#{a["id"]}: dir "{a["dir"]}" (a folder name: lowercase letters, digits and dashes)')
-        if a.get('layout') not in (None, 'steps'):
-            out.append(f'#{a["id"]}: layout "{a["layout"]}" (use steps, or leave it out)')
+        if a.get('layout') == 'branches':
+            if a.get('dir') != 'fix' or len(a.get('blocks', [])) != 2:
+                out.append(f'#{a["id"]}: branches needs a fix with two alternatives')
+        elif a.get('layout') not in (None, 'steps'):
+            out.append(f'#{a["id"]}: layout "{a["layout"]}" (use steps, branches for a fix, or leave it out)')
         for b in a.get('blocks', []):
             where = f'#{a["id"]} "{b["title"]}"'
             if b.get('ordered'):
@@ -127,6 +129,11 @@ def problems(setup: dict, services: list[dict], allowed: dict[str, set]) -> list
                             out.append(f'{where}: {k} "{x}" is not in IRL Commons')
             picked = selected(b, services)
             picked_ids = {s['id'] for s in picked}
+            for platform, sid in b.get('examples', {}).items():
+                if platform not in b.get('split', []) or sid not in picked_ids or platform not in by_id[sid]['platforms']:
+                    out.append(f'{where}: example "{sid}" is not in the {platform} list')
+                if not b.get('notes', {}).get(sid):
+                    out.append(f'{where}: example "{sid}" needs a short note')
             for sid in b.get('notes', {}):
                 if sid not in picked_ids:
                     out.append(f'{where}: note for "{sid}", which this block no longer selects')
@@ -207,30 +214,6 @@ def page(aid: str) -> str:
     return f'{DIRS[aid]}/{aid}.html' if aid in DIRS else f'{aid}.html'
 
 
-def card_category(cards: list[dict]) -> str | None:
-    """The category all of a group's cards share: shown once, as a badge in the group's heading, and as a coloured edge
-    on each card. A group whose cards mix categories shows none."""
-    return category.common([c.get('href') or page(c['to']) for c in cards], CATEGORY)
-
-
-def home_html(setup: dict) -> str:
-    parts = []
-    for i, g in enumerate(setup['groups']):
-        gid = g.get('id') or 'grp-' + re.sub('[^a-z0-9]+', '-', g['title'].lower()).strip('-')
-        cat = card_category(g['cards'])
-        cls = 'choices' + {'learn': ' learn', 'symptoms': ' symptoms'}.get(g.get('style'), '') + (f' cat-{cat}' if cat else '')
-        hcls = 'grp' + (' has-cat' if cat else ' live' if g.get('style') == 'symptoms' else '')
-        badge = category.badge(cat) if cat else ''
-        cards = '\n          '.join(card(c) for c in g['cards'])
-        anchor = f' id="{g["anchor"]}"' if g.get('anchor') else ''
-        more = (f'\n        <p class="grp-more"><a href="{g["more"]["href"]}">{esc(g["more"]["label"])}</a></p>'
-                if g.get('more') else '')
-        parts.append(f'<h2 class="{hcls}" id="{gid}" data-permalink="no">{badge}{esc(g["title"])}</h2>\n'
-                     f'        <ul class="{cls}"{anchor} aria-labelledby="{gid}">\n          {cards}\n        </ul>{more}')
-    return ('<section class="step start" id="start" tabindex="-1" aria-label="Choose your starting point">\n        '
-            + '\n        '.join(parts) + '\n      </section>')
-
-
 def back_link(a: dict) -> str:
     """The one way back from an answer, at the top, named after where it goes.
 
@@ -244,6 +227,17 @@ def back_link(a: dict) -> str:
     else:
         href, label, extra = 'index.html', 'All starting points', ''
     return f'<p class="go-back"><a href="{href}"{extra}><span aria-hidden="true">←</span>{esc(label)}</a></p>'
+
+
+def answer_toolbar(a: dict) -> str:
+    """Keep the share address available even without clipboard access."""
+    back = a['back']
+    href = page(a['id'])
+    return (f'<div class="answer-toolbar">'
+            f'<a href="{back["href"]}">{ui_icon("arrow-left")}{esc(back["label"])}</a>'
+            f'<button type="button" class="copy-link" data-copy="{SITE}{address(href)}" hidden>'
+            f'{ui_icon("link-2")}<span>Copy link</span></button>'
+            f'<a class="send-link" href="{href}">Link to send</a></div>')
 
 
 def line(s: dict, note: str | None, by_id: dict) -> str:
@@ -315,13 +309,23 @@ def split_html(a: dict, b: dict, picked: list[dict], by_id: dict, mix: bool) -> 
     a two-button switch that starts on the visitor's own platform. Apps for both platforms are in both lists."""
     plats = b['split']
     group = f'{a["id"]}-platform'
-    buttons = ''.join(f'<button type="button" data-platform="{p}" aria-pressed="false">{PLATFORM_NAMES[p]}</button>' for p in plats)
+    buttons = ''.join(f'<button type="button" data-platform="{p}" aria-pressed="false">{ui_icon("check")}{PLATFORM_NAMES[p]}</button>' for p in plats)
     lists = []
     for p in plats:
         mine = [s for s in picked if p in s['platforms']]
-        lis = block_items({**b, 'before': [], 'after': []}, mine, by_id)
-        lists.append(f'<div class="plat" data-platform="{p}">\n          <h4 id="{a["id"]}-{p}">{PLATFORM_NAMES[p]}</h4>\n          '
-                     f'{item_list(lis, mix=mix)}\n          </div>')
+        example = b.get('examples', {}).get(p)
+        others = [s for s in mine if s['id'] != example]
+        apps = item_list(block_items({**b, 'before': [], 'after': []}, others, by_id), mix=mix)
+        if example:
+            service = by_id[example]
+            name, url = esc(service['name']), html.escape(service['url'])
+            if apps:
+                apps = (f'<details class="other-apps"><summary>Other {PLATFORM_NAMES[p]} apps {ui_icon("chevron-down")}</summary>'
+                        f'{apps}</details>')
+            apps = (f'<p><strong>{name}</strong> {link_services(b["notes"][example], by_id)}</p>'
+                    f'<div class="app-links"><a class="app-site" href="{url}">{name} website {ui_icon("arrow-up-right")}</a>{apps}</div>')
+        lists.append(f'<div class="plat" data-platform="{p}">\n          <h4 id="{a["id"]}-{p}" data-permalink="no">{PLATFORM_NAMES[p]}</h4>\n          '
+                     f'{apps}\n          </div>')
     seg = f'<div class="seg" role="group" aria-label="Phone" hidden>{buttons}</div>'
     return f'<div class="plats" id="{group}">\n          {seg}\n          ' + '\n          '.join(lists) + '\n          </div>'
 
@@ -392,14 +396,15 @@ def steps_html(a: dict, services: list[dict], by_id: dict) -> str:
 SIMS = '<p class="sims-ref"><strong>Picking SIMs?</strong> See <a href="data-plans.html">Data plans and SIMs</a>: upload speed, how much data you need, and the limits behind "unlimited".</p>'
 
 
-def side_html(a: dict) -> str:
+def side_html(a: dict, *, share: bool = True) -> str:
     out = []
     for item in a.get('side', []):
         (k, v), = item.items()
         out.append(SIMS if k == 'sims' else f'<p class="{k}">{v}</p>')
-    url = SITE + address(page(a['id']))
-    out.append(f'<div class="send"><p>Link to send: <a href="{page(a["id"])}">howtoirl.org/<wbr>{address(page(a["id"]))}</a></p>'
-               f'<button type="button" class="copy-link" data-copy="{url}" hidden>Copy link for chat</button></div>')
+    if share:
+        url = SITE + address(page(a['id']))
+        out.append(f'<div class="send"><p>Link to send: <a href="{page(a["id"])}">howtoirl.org/<wbr>{address(page(a["id"]))}</a></p>'
+                   f'<button type="button" class="copy-link" data-copy="{url}" hidden>Copy link for chat</button></div>')
     return '\n            '.join(out)
 
 
@@ -436,16 +441,96 @@ def checklist_html(a: dict, by_id: dict) -> str:
     aid = a['id']
     items = '\n            '.join(f'<li><label><input type="checkbox" value="{i}" data-nojs-ok> {link_services(t, by_id)}</label></li>'
                                   for i, t in enumerate(a['checklist']))
+    body = (f'<ul class="golive-list">\n            {items}\n          </ul>\n'
+            f'          <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>')
+    if aid == 'one-phone':
+        return (f'<details class="golive" id="{aid}-before-you-go-live" data-checklist="{aid}" open>\n'
+                f'          <summary id="{aid}-go-h">{ui_icon("list-checks")}Before you go live'
+                f'<span class="golive-count" hidden></span>{ui_icon("chevron-down")}</summary>\n'
+                f'          <progress aria-label="Pre-stream checklist" hidden></progress>\n'
+                f'          {body}\n        </details>')
     return (f'<div class="golive" id="{aid}-before-you-go-live" role="group" aria-labelledby="{aid}-go-h" data-checklist="{aid}">\n'
             f'          <h3 id="{aid}-go-h">Before you go live</h3>\n'
             f'          <p class="golive-count" hidden></p>\n'
-            f'          <ul class="golive-list">\n            {items}\n          </ul>\n'
-            f'          <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>\n'
-            f'        </div>')
+            f'          {body}\n        </div>')
+
+
+def gear_art(name: str, size: int) -> str:
+    """Keep the same space for the drawing in both themes."""
+    attrs = f'width="{size}" height="{size}" loading="lazy" alt=""'
+    return (f'<img src="assets/art/{name}.webp" class="day-art" {attrs}>'
+            f'<img src="assets/art/{name}-night.webp" class="night-art" {attrs}>')
+
+
+def phone_html(a: dict, services: list[dict], by_id: dict) -> str:
+    """Keep the phone checklist next to the instructions, or above them on small screens."""
+    stamp = stamp_html(a['checked']) if a.get('checked') else ''
+    return (f'<section class="step result steps" id="one-phone" tabindex="-1" aria-labelledby="one-phone-h">\n'
+            f'        {answer_toolbar(a)}\n'
+            f'        <div class="result-head">\n'
+            f'          <div><h2 id="one-phone-h">{esc(a["title"])}</h2><p class="sum">{a["summary"]}</p></div>\n'
+            f'          {gear_art("phone", 156)}\n'
+            f'        </div>\n'
+            f'        <div class="phone-body">\n'
+            f'          {checklist_html(a, by_id)}\n'
+            f'          <div class="phone-steps">{steps_html(a, services, by_id)}\n'
+            f'            {sources_html(a)}\n            {stamp}\n          </div>\n'
+            f'          <div class="phone-links">{ui_icon("signal")}{side_html(a, share=False)}</div>\n'
+            f'        </div>\n      </section>')
+
+
+def fix_branches(a: dict, by_id: dict) -> str:
+    """A single check splits the diagnosis. Both paths are visible without interaction."""
+    cards = []
+    for b in a['blocks']:
+        go = b['go']
+        actions = ''.join(f'<p>{link_services(t, by_id)}</p>' for t in b['before'])
+        cards.append(f'<div class="fix-branch">'
+                     f'<h3><span>{ui_icon(b["icon"])}</span>{esc(b["title"])}</h3>'
+                     f'<p>{link_services(b["pre"], by_id)}</p>'
+                     f'<h4>{esc(b["prompt"])}</h4>{actions}'
+                     f'<a class="fix-next" href="{go["href"]}">{esc(go["label"])}{ui_icon("arrow-right")}</a></div>')
+    return '<div class="fix-branches">' + '\n'.join(cards) + '</div>'
+
+
+def fix_detail_html(a: dict, services: list[dict], by_id: dict) -> str:
+    aid = a['id']
+    checks = (fix_branches(a, by_id) if a.get('layout') == 'branches'
+              else f'<div class="fix-checks">{steps_html(a, services, by_id)}</div>')
+    notes = item_list([item(t, by_id) for t in a.get('after', [])], mix=True)
+    return f'''<section class="step fix" id="{aid}" tabindex="-1" aria-labelledby="{aid}-h">
+        {answer_toolbar(a)}
+        <div class="fix-intro">
+          <h2 id="{aid}-h">{esc(a["title"])}</h2>
+          <p class="sum">{a["summary"]}</p>
+          <div class="fix-phone" aria-hidden="true">
+            <div class="fix-screen">
+              <img src="assets/art/night.webp" width="312" height="104" alt="">
+              <span>LIVE</span>{ui_icon(a["preview"])}
+            </div>
+            <svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 24 11 4 M16 29 32 17 M21 41 39 40"/></svg>
+          </div>
+        </div>
+        {checks}
+        <div class="fix-follow">
+          <h3>Still stuck?</h3>
+          <div>
+            <p>Follow the stream from camera to viewers, one step at a time.</p>
+            <a class="fix-next" href="something-wrong.html">Find where the stream stopped{ui_icon("arrow-right")}</a>
+          </div>
+        </div>
+        {notes}
+        <p class="fix-support">{ui_icon("message-circle")}Asking for help? Include your app and its version, phone, network and when the problem started. Hide your stream key in screenshots.</p>
+        {sources_html(a)}
+      </section>'''
 
 
 def answer_html(a: dict, services: list[dict], by_id: dict) -> str:
+    if a.get('dir') == 'fix':
+        return fix_detail_html(a, services, by_id)
     aid = a['id']
+    if aid == 'one-phone':
+        return phone_html(a, services, by_id)
     head = (f'<div class="result-head">\n          <svg class="ill big" aria-hidden="true"><use href="#{a["icon"]}"/></svg>\n          <div>\n'
             f'            <h2 id="{aid}-h">{esc(a["title"])}</h2>\n            <p class="sum">{a["summary"]}</p>'
             + (f'\n            {stamp_html(a["checked"])}' if a.get('checked') else '') + '\n          </div>\n        </div>')
@@ -527,38 +612,64 @@ def plain_text(t: str) -> str:
     return html.unescape(re.sub(r'<[^>]+>', '', t))
 
 
-def fill(body: str, setup: dict, services: list[dict]) -> str:
-    services = shown(setup, services)
-    by_id = {s['id']: s for s in services}
-    if '<!--setup:start-->' in body:
-        body = body.replace('<!--setup:start-->', home_html(setup))
-    if '<!--setup:answers-->' in body:
-        body = body.replace('<!--setup:answers-->', moved_html(setup))
-    if '<!--setup:fix-->' in body:
-        body = body.replace('<!--setup:fix-->', fix_html(setup))
-    return body
+def ui_icon(name: str) -> str:
+    return f'<svg class="ui-icon ui-{name}" aria-hidden="true"><use href="/assets/icons.svg#ui-{name}"/></svg>'
 
 
-def fix_html(setup: dict) -> str:
-    """The /fix page: every problem answer (`dir: fix`) with its link to send, then Improve's cards for a problem that
-    comes back every time."""
+def phone_links() -> str:
+    return (f'<a class="phone-cta" href="one-phone.html">Set up your phone {ui_icon("arrow-right")}</a>'
+            f'<a class="check-link" href="one-phone.html#one-phone-before-you-go-live">{ui_icon("list-checks")}'
+            '<span><span class="check-prefix">Pre-stream </span>checklist</span></a>')
+
+
+def symptoms_html(cards: list[dict], share: bool) -> str:
     rows = []
-    for a in (x for x in setup['answers'] if x.get('dir') == 'fix'):
-        url = SITE + address(page(a['id']))
-        first = re.split(r'(?<=[.!?])\s', plain_text(a['summary']).strip())[0]
-        rows.append(f'<li><a class="fix-t" href="{page(a["id"])}">{esc(a["title"])}</a>'
-                    f'<span class="fix-s">{esc(first)}</span>'
-                    f'<button type="button" class="copy-link" data-copy="{url}" aria-label="Copy link for chat: {esc(a["title"])}" hidden>'
-                    f'Copy link for chat</button></li>')
-    improve = next(g for g in setup['groups'] if g.get('id') == 'improve')
-    cards = '\n          '.join(card(c) for c in improve['cards'])
-    cat = card_category(improve['cards'])
-    return (f'<ul class="fix-list" aria-label="Problems">\n        ' + '\n        '.join(rows) + '\n      </ul>\n'
-            f'      <section class="fix-band" aria-labelledby="every-time-h">\n'
-            f'        <h2 id="every-time-h"{" class=\"has-cat\"" if cat else ""}>{category.badge(cat) if cat else ""}Happens every time?</h2>\n'
-            f'        <p>Then the problem is in your setup, not just in this stream.</p>\n'
-            f'        <ul class="choices{f" cat-{cat}" if cat else ""}" aria-labelledby="every-time-h">\n          {cards}\n        </ul>\n'
-            f'      </section>')
+    for c in cards:
+        href = page(c['to'])
+        copy = ''
+        if share:
+            label = html.escape('Copy link for ' + c['title'])
+            copy = (f'<button type="button" class="copy-link" data-copy="{SITE}{address(href)}" '
+                    f'aria-label="{label}" title="Copy link" hidden>{ui_icon("link-2")}<span>Copy</span></button>')
+        rows.append(f'<li><a href="{href}">{ui_icon(c["glyph"])}{esc(c["title"])}'
+                    f'{ui_icon("chevron-right")}</a>{copy}</li>')
+    return '<ul class="symptoms">' + '\n'.join(rows) + '</ul>'
+
+
+def improve_html(group: dict, home: bool) -> str:
+    cards = []
+    for c in group['cards']:
+        art = gear_art(c['art'], 112) if home else ui_icon(c['glyph'])
+        cards.append(f'<li><a href="{page(c["to"])}">{art}<span><strong>{esc(c["title"])}{ui_icon("arrow-right")}</strong>'
+                     f'{esc(c["text"])}</span></a></li>')
+    return (f'<section class="improve" aria-labelledby="improve">\n'
+            f'  <div class="hub-heading"><h2 id="improve" data-permalink="no">{esc(group["title"])}</h2>'
+            f'<a class="hub-link" href="help.html#guides">All guides {ui_icon("arrow-right")}</a></div>\n'
+            f'  <ul class="setup-guides">{"".join(cards)}</ul>\n</section>')
+
+
+def learn_html(cards: list[dict]) -> str:
+    rows = []
+    for c in cards:
+        href = c.get('href') or page(c['to'])
+        rows.append(f'<li><a href="{href}">{esc(c["title"])}{ui_icon("arrow-right")}</a></li>')
+    # Preserve the old SIMs bookmark.
+    return '<ul id="sims">' + '\n'.join(rows) + '</ul>'
+
+
+def fill(body: str, setup: dict, *, home: bool) -> str:
+    if '<!--setup:' not in body:
+        return body
+    groups = {g['id']: g for g in setup['groups']}
+    slots = {
+        'phone-links': phone_links,
+        'symptoms': lambda: symptoms_html(groups['fix']['cards'], share=not home),
+        'improve': lambda: improve_html(groups['improve'], home),
+        'learn': lambda: learn_html(groups['learn']['cards']),
+        'answers': lambda: moved_html(setup),
+    }
+    return re.sub(r'<!--setup:([a-z-]+)-->', lambda m: slots[m[1]](), body)
+
 
 # The site's own pages in Help's Guides tab, in this order, each with the part colour of its topic.
 HELP_PAGES = {'one-phone': 'sender', 'second-network': 'connections', 'hybrid': 'tools', 'better-picture': 'sender',
@@ -614,7 +725,8 @@ def answer_meta(setup: dict) -> list[dict]:
     """What each answer page's head needs (src/components/Head.astro): its own title and description. scripts/share.py
     adds its share image. The rest of the page around it is Home's."""
     return [{'name': page(a['id']), 'title': f'{a["title"]} · How to IRL',
-             'description': plain_text(a['summary']).strip(), 'illustrations': 'home',
+             'description': plain_text(a['summary']).strip(), 'illustrations': 'home', 'share_icon': a['icon'],
              'category': 'fix' if a.get('dir') == 'fix' else 'guide',
-             **({'section': f'{a["dir"]}.html'} if a.get('dir') else {})}
+             'section': f'{a["dir"]}.html' if a.get('dir') else (
+                 'index.html' if a['id'] == 'one-phone' else 'index.html#improve')}
             for a in setup['answers']]

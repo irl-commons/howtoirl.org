@@ -7,8 +7,6 @@ import {countText,fuzzy,guidesHash,parseHash} from '../src/scripts/help-query.ts
 import path from 'node:path';
 import {HtmlValidate} from 'html-validate';
 import {pngSize,readCard} from './share-card.mjs';
-// A page's text without its category badges (scripts/category.py), for tests about what is around them.
-const noBadge=t=>t.replace(/<span class="cat cat-[a-z]+"><svg[\s\S]*?<\/svg>[A-Za-z]+<\/span>\s*/g,'');
 const root=path.resolve('dist');
 const config=JSON.parse(await readFile('site.json','utf8'));
 const docs=new Map(await Promise.all(config.pages.map(async name=>[name,await readFile(path.join(root,name),'utf8')])));
@@ -19,7 +17,7 @@ const decode=s=>s.replaceAll('&amp;','&');
 const addr=name=>name==='index.html'?'':name.replace(/\.html$/,'');
 const link=name=>'/'+addr(name);
 // Answers in a folder: the problem answers are at fix/<id>.
-const FIX=['live-not-on-platform','picture-frozen','no-sound-or-alerts','second-link-idle'];
+const FIX=['picture-frozen','no-sound-or-alerts','live-not-on-platform','second-link-idle'];
 const answerFile=id=>FIX.includes(id)?`fix/${id}.html`:`${id}.html`;
 const fileOf=value=>{const p=value.replace(/^\.?\//,'');return !p?'index.html':/\.[a-z0-9]+$/.test(p)?p:`${p}.html`;};
 test('Every page has its canonical URL, metadata, one h1 and unique ids',()=>{
@@ -99,12 +97,18 @@ test('Strict CSP: one first-party script, no inline executable code or third-par
  assert.equal(scripts.size,1);
  assert.ok((await readFile('public/_headers','utf8')).includes("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"));
 });
-test('The app platform filters load after the site stylesheet and only on Apps and services',()=>{
+test('Page styles load after the shared stylesheet and only where needed',()=>{
+ const extra={'links.html':'links-filters','index.html':'hubs','fix.html':'hubs','one-phone.html':'phone'};
  for(const [name,text] of docs){
   const styles=[...text.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match=>match[1]);
-  assert.match(styles[0],/^\/assets\/site\.[\w-]{8}\.css$/);
-  if(name==='links.html')assert.match(styles[1],/^\/assets\/links-filters\.[\w-]{8}\.css$/);
-  assert.equal(styles.length,name==='links.html'?2:1,name);
+  const sheet=name.startsWith('fix/')?'fix-detail':extra[name];
+  assert.deepEqual(styles.map(file=>/^\/assets\/([\w-]+)\.[\w-]{8}\.css$/.exec(file)?.[1]),sheet?['site',sheet]:['site'],name);
+ }
+});
+test('Every icon reference resolves to a symbol in the local sprite',async()=>{
+ const symbols=ids(await readFile('dist/assets/icons.svg','utf8'));
+ for(const [name,text] of docs){
+  for(const [,icon] of text.matchAll(/<use href="\/assets\/icons.svg#([^"]+)"/g))assert.ok(symbols.has(icon),name+' missing '+icon);
  }
 });
 test('Data entries offer text-field-only edit forms',()=>{
@@ -157,32 +161,41 @@ assert r.add_permalinks(out) == out
 `],{stdio:'pipe'});
 });
 
-test('Home: visible h1, no lede, steps bar, SIMs note or pager, the four groups with the agreed card texts', async()=>{
- const text=docs.get('index.html');
- assert.ok(/<header class="page-head">\s*<h1>How to IRL<\/h1>\s*<\/header>/.test(text));
- assert.ok(!text.includes('sims-note')&&!text.includes('How to pick data plans and SIMs')&&!text.includes('class="pager'));
- assert.ok(/<ul class="choices learn" id="sims"/.test(text),'#sims still lands on the Learn section');
- assert.ok(!text.includes('class="lede"')&&!text.includes('Where does your stream stand today?')&&!text.includes("It doesn't break"));
- const start=text.slice(text.indexOf('id="start"'),text.indexOf('</section>',text.indexOf('id="start"')));
- assert.ok(!start.includes('class="steps"'));
- const cards=[...start.matchAll(/<strong>([^<]+)<\/strong>(?:<span>([^<]+)<\/span>)?<\/a>/g)].map(m=>(m[2]?`${m[1]} — ${m[2]}`:m[1]).replaceAll('&#39;',"'").replaceAll('&quot;','"'));
- assert.deepEqual(cards,[
-  'Not started yet — Start with one phone','Desk and away — Hybrid streaming',
-  'A better picture — A DSLR or other camera','Several cameras — Mixed in one scene',
-  'The signal drops — Crowds, trains, weak spots','The phone gives up — Heat or an empty battery',
-  'My home setup fails — PC, power or internet','No signal at all — Far from cell towers',
-  'Phone says live, nobody sees it','Picture frozen','No sound or alerts','Second phone or SIM idle',
-  'Glossary — IRL terms explained','Help — Guides and app support',
-  'Data plans and SIMs — Upload speed and data use','Why more than one network? — A second one covers the gaps',
-  "Find what broke while you're live — Trace the stream step by step","RTMP, SRT or SRTLA? — Which one fits your connection","Power, and taking power banks on a flight — Power banks, cables, flights",
-  "How to IRL stream with your phone — Set up, then test each connection",
-  "Use an action camera in your stream — USB or Wi-Fi"]);
- assert.deepEqual([...noBadge(start).matchAll(/<h2 class="grp[^"]*"[^>]*>([^<]+)</g)].map(m=>m[1]),['Start or add something','Improve your setup',"Trying to stream, but something's not working?",'Learn more']);
+test('Home leads to the phone setup and checklist, followed by fixes, upgrades and further reading',()=>{
+ const home=docs.get('index.html').split('<main')[1].split('</main>')[0];
+ assert.equal(plain(home.match(/<h1>[\s\S]*?<\/h1>/)[0]),'Start streaming IRL with one phone.');
+ assert.deepEqual([...home.matchAll(/<h2 id="([^"]+)"[^>]*>([^<]+)/g)].map(m=>[m[1],m[2]]),
+  [['fix','Live and stuck?'],['improve','Improve your setup'],['learn','Learn more']]);
+ assert.ok(home.includes('id="start"')&&home.includes('id="grp-start-or-add-something"'));
+ assert.ok(!home.includes('class="pager')&&!home.includes('class="steps"'));
+ assert.match(home,/<img class="river day-art" src="\/assets\/art\/river\.webp" width="\d+" height="\d+" alt=""/);
+ assert.equal([...home.matchAll(/<img src="\/assets\/art\/[^"]+" class="day-art" [^>]+loading="lazy" alt=""/g)].length,4);
+ const learn=home.split('<ul id="sims">')[1].split('</ul>')[0];
+ assert.deepEqual([...learn.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),
+  ['/cloud','/satellite','/several-cameras','/glossary','/help','/data-plans','/why-bonding','/something-wrong','/protocols','/power','/phone-setup','/action-camera']);
+});
+
+test('The homepage and app directory explain what is free before listing products',()=>{
+ const home=docs.get('index.html').split('<main')[1].split('</main>')[0];
+ const apps=docs.get('links.html').split('<main')[1].split('</main>')[0];
+ assert.ok(home.split('<ul class="setup-guides">')[0].includes('Our guides are free. We don’t sell anything.'));
+ assert.ok(apps.split('id="apps"')[0].includes('We don’t sell anything. Some apps and services listed here cost money.'));
+});
+
+test('Each page explains sales once and links to the open data and source code in the footer',()=>{
+ for(const [name,text] of docs){
+  const de=text.includes('<html lang="de"');
+  const foot=text.slice(text.indexOf('<footer'),text.indexOf('</footer>'));
+  assert.equal(text.split(de?'Wir verkaufen nichts':'We don’t sell anything').length-1,1,name);
+  assert.match(foot,de?/unabhängig.*keine Affiliate-Links/:/independent.*affiliate links/,name);
+  assert.ok(foot.includes('href="https://irlcommons.org/data"'),name);
+  assert.ok(foot.includes('href="https://github.com/irl-commons/howtoirl.org"'),name);
+ }
 });
 
 test('Answer blocks are collapsible, with the first one open; step-by-step answers have no folds', ()=>{
  const text=allAnswers();
- const open={'one-phone':[true,true,true],'better-picture':[true,false,false,false],'build':[true,true],'receiver':[true,true]};
+ const open={'better-picture':[true,false,false,false],'build':[true,true],'receiver':[true,true]};
  for(const m of text.matchAll(/<section class="step result" id="([^"]+)"[\s\S]*?<\/section>/g)){
   const blocks=[...m[0].matchAll(/<details class="block"( open)?>/g)];
   assert.ok(blocks.length>0,m[1]);
@@ -240,12 +253,19 @@ test('Watch-out marks: a visually hidden "Watch out:" on every marked line, in a
 
 test('One phone: first stream steps, an iPhone/Android switch that works without script, and the data line', ()=>{
  const h=answerHtml(docs.get('index.html'),'one-phone');
- assert.ok(/<div class="seg" role="group" aria-label="Phone" hidden><button type="button" data-platform="ios" aria-pressed="false">iPhone<\/button><button type="button" data-platform="android" aria-pressed="false">Android<\/button><\/div>/.test(h));
- const list=(p)=>[...h.slice(h.indexOf(`<div class="plat" data-platform="${p}">`)).split('</div>')[0].matchAll(/<li><a href="[^"]+">([^<]+)/g)].map(m=>m[1]);
+ const switcher=h.match(/<div class="seg" role="group" aria-label="Phone" hidden>([\s\S]*?)<\/div>/)[1];
+ assert.deepEqual([...switcher.matchAll(/<button type="button" data-platform="([^"]+)" aria-pressed="false">(.*?)<\/button>/g)].map(m=>[m[1],plain(m[2])]),[['ios','iPhone'],['android','Android']]);
+ const platform=p=>h.slice(h.indexOf(`<div class="plat" data-platform="${p}">`)).split('</div>')[0];
+ const list=p=>[...platform(p).matchAll(/<li><a href="[^"]+">([^<]+)/g)].map(m=>m[1]);
  for(const both of ['Larix Broadcaster','TVU Go']) assert.ok(list('ios').includes(both)&&list('android').includes(both),both);
- assert.ok(list('ios').includes('Moblin')&&!list('android').includes('Moblin'));
+ for(const [p,example] of [['ios','Moblin'],['android','IRL Pro']]){
+  assert.ok(platform(p).includes('class="app-site" href="https://')&&platform(p).includes('>'+example+' website '));
+  assert.ok(platform(p).includes('<details class="other-apps">')&&!list(p).includes(example));
+ }
+ assert.ok(!platform('android').includes('Moblin website')&&!platform('ios').includes('IRL Pro website'));
  assert.ok(!/<div class="plat"[^>]* hidden/.test(h),'both lists show without script');
- assert.ok(plain(h).includes('Check your data plan. An hour at 6 Mbit/s uses about 2.7 GB: Data plans and SIMs.'));
+ assert.ok(plain(h).includes('At 6 Mbit/s, an hour of streaming uses about 2.7 GB.')&&h.includes('href="/data-plans#calculator"'));
+ assert.ok(h.includes('href="/phone-setup#private-test"'));
  assert.ok(!h.includes("platforms' own apps")&&!h.includes('carry nothing extra'));
 });
 
@@ -287,8 +307,9 @@ def run(change):
 def block(s, aid, title):
     return next(b for a in s['answers'] if a['id'] == aid for b in a['blocks'] if b['title'] == title)
 assert 'tags "dslr" is not in IRL Commons' in run(lambda s, sv: block(s, 'better-picture', 'Into your phone')['select'][0].update(tags='dslr'))
-assert 'class "phones" is not in IRL Commons' in run(lambda s, sv: block(s, 'one-phone', 'Streaming apps')['select'][0].update({'class': 'phones'}))
-assert 'unknown field "colour"' in run(lambda s, sv: block(s, 'one-phone', 'Streaming apps')['select'][0].update(colour='red'))
+apps = lambda s: block(s, 'one-phone', 'Pick a streaming app')
+assert 'class "phones" is not in IRL Commons' in run(lambda s, sv: apps(s)['select'][0].update({'class': 'phones'}))
+assert 'unknown field "colour"' in run(lambda s, sv: apps(s)['select'][0].update(colour='red'))
 assert 'is tagged camera-in, but no block' in run(lambda s, sv: next(x for x in sv if x['id'] == 'speedify')['tags'].append('camera-in'))
 assert 'note for "irlplus-cast", which this block no longer selects' in run(lambda s, sv: next(x for x in sv if x['id'] == 'irlplus-cast')['tags'].remove('camera-in'))
 assert 'no such service' in run(lambda s, sv: block(s, 'better-picture', 'In a backpack').update(pre='{no-such-app}'))
@@ -296,9 +317,13 @@ answer = lambda s, aid: next(a for a in s['answers'] if a['id'] == aid)
 assert 'back link to #nowhere, which is no answer' in run(lambda s, sv: answer(s, 'build').update(back={'to': 'nowhere', 'label': 'Nowhere'}))
 assert 'back is "#more"' in run(lambda s, sv: answer(s, 'build').update(back='#more'))
 assert 'jumps to #nowhere' in run(lambda s, sv: block(s, 'hybrid', 'Pick where the hub runs')['choose'][0]['go'].update(href='#nowhere'))
-assert 'split by "windows"' in run(lambda s, sv: block(s, 'one-phone', 'Streaming apps').update(split=['ios', 'windows']))
-assert 'starts with a watch-out' in run(lambda s, sv: block(s, 'one-phone', 'Your first stream')['before'].insert(0, '! Careful.'))
-assert 'an ordered block lists steps only' in run(lambda s, sv: block(s, 'one-phone', 'Your first stream').update(select=[{'id': 'moblin'}]))
+assert 'split by "windows"' in run(lambda s, sv: apps(s).update(split=['ios', 'windows']))
+assert 'not in the android list' in run(lambda s, sv: apps(s)['examples'].update(android='moblin'))
+assert 'needs a short note' in run(lambda s, sv: apps(s)['notes'].pop('moblin'))
+assert 'starts with a watch-out' in run(lambda s, sv: block(s, 'one-phone', 'Connect your channel').update(ordered=True))
+assert 'an ordered block lists steps only' in run(lambda s, sv: apps(s).update(ordered=True))
+ordered = st.steps_list(['One', '! Careful.', 'Two'], {})
+assert '<ol class="picks steps">' in ordered and ordered.count('<li>') == 2 and '</ul></li>' in ordered
 assert 'a lead line without services' in run(lambda s, sv: block(s, 'build', 'What you need').update(lead='These:'))
 assert 'hold_back: "no-such-app" is no service' in run(lambda s, sv: s.update(hold_back={'no-such-app': 'Gone.'}))
 assert 'needs the reason it is held back' in run(lambda s, sv: s.update(hold_back={'moblin': ''}))
@@ -315,29 +340,27 @@ test('Answers: exactly one back link at the top that names where it goes, no ste
  const text=allAnswers();
  assert.ok(!/class="(?:steps|step-bar|step-nav|back-to)"/.test(text)&&!text.includes('Back to:'));
  const want={'more':['/','All starting points'],'build':['/more','Build or buy'],'ready-made':['/more','Build or buy'],
-  'receiver':['/','Back'],'into-obs':['/','Back'],...Object.fromEntries(FIX.map(id=>[id,['/fix','All problems']]))};
- const found=[...text.matchAll(/<section class="step (?:result|question)(?: steps)?" id="([^"]+)"[\s\S]*?<\/section>/g)];
- assert.ok(found.length>=10);
+  'receiver':['/','Back'],'into-obs':['/','Back'],'one-phone':['/help#guides','All guides'],...Object.fromEntries(FIX.map(id=>[id,['/fix','All fixes']]))};
+ const found=[...text.matchAll(/<section class="step [a-z ]+" id="([^"]+)"[\s\S]*?<\/section>/g)];
+ assert.equal(found.length,answerPages().length);
  for(const m of found){
-  const links=[...m[0].matchAll(/<p class="go-back"><a href="([^"]+)"( data-back="history")?><span aria-hidden="true">←<\/span>([^<]+)<\/a><\/p>/g)];
+  const links=[...m[0].matchAll(/<(?:p class="go-back"|div class="answer-toolbar")>\s*<a href="([^"]+)"( data-back="history")?>([\s\S]*?)<\/a>/g)];
   assert.equal(links.length,1,m[1]);
-  assert.ok(m[0].indexOf('class="go-back"')<m[0].indexOf('class="result-head"'),m[1]);
+  assert.ok(links[0].index<m[0].indexOf('<h1 '),m[1]);
   const [href,label]=want[m[1]]||['/','All starting points'];
-  assert.deepEqual([links[0][1],links[0][3]],[href,label],m[1]);
+  assert.deepEqual([links[0][1],plain(links[0][3]).replace(/^←\s*/,'')],[href,label],m[1]);
   assert.equal(!!links[0][2],label==='Back',m[1]);
   assert.ok(m[0].includes('Link to send')||m[1]==='more',m[1]);
  }
 });
 
 
-test('Numbered steps keep their numbers; watch-outs sit under a step without one', ()=>{
+test('Phone setup keeps both warnings in the channel step before testing', ()=>{
  const h=answerHtml(docs.get('index.html'),'one-phone');
- const ol=h.match(/<ol class="picks steps">([\s\S]*?)<\/ol>/)[1];
- const steps=ol.split(/\n            <li>/).slice(1);
- assert.equal(steps.length,2);
- assert.ok(steps[0].startsWith('Install a streaming app')&&steps[1].startsWith('Test at home with Wi-Fi off'));
- const nested=steps[0].match(/<ul class="picks mix">([\s\S]*?)<\/ul>/)[1];
- assert.deepEqual([...nested.matchAll(/<li class="w"><span class="vh">Watch out: <\/span>([^.]+)/g)].map(m=>m[1]),['Keep the stream key secret','On YouTube, switch on live streaming a day early']);
+ assert.deepEqual([...h.matchAll(/<span class="vh">Step (\d): <\/span>([^<]+)/g)].map(m=>m[1]+' '+m[2]),
+   ['1 Pick a streaming app','2 Connect your channel','3 Run a private test']);
+ const channel=h.slice(h.indexOf('Connect your channel'),h.indexOf('Run a private test'));
+ assert.ok(plain(channel).includes('! Keep the stream key secret.')&&plain(channel).includes('! On YouTube, switch on live streaming a day early.'));
  assert.ok(!/<ol class="picks mix/.test(allAnswers()),'an ordered list never drops its numbers');
  const css=readFileSync('src/styles/site.css','utf8');
  assert.ok(/ol\.picks\.steps[^{]*\{[^}]*list-style: decimal/.test(css));
@@ -499,23 +522,33 @@ test('Every answer has its own page, title, description and share image; old hom
   const title=plain(text.match(/<h1 id="[^"]+">[\s\S]*?<\/h1>/)[0]);
   assert.ok(text.includes(`<title>${title.replaceAll("'",'&#39;')} · How to IRL</title>`)||text.includes(`<title>${title} · How to IRL</title>`),name);
   assert.ok(text.includes(`<meta property="og:image" content="https://howtoirl.org/assets/share/${flat}.png?v=`),name);
-  assert.ok(text.includes(`<div class="send"><p>Link to send: <a href="/${id}">howtoirl.org/<wbr>${id}</a></p><button type="button" class="copy-link" data-copy="https://howtoirl.org/${id}" hidden>Copy link for chat</button></div>`),name);
+  assert.equal((text.match(/class="copy-link"/g)||[]).length,1,name);
+  assert.ok(text.includes(`class="copy-link" data-copy="https://howtoirl.org/${id}" hidden>`),name);
+  const fallback=id==='one-phone'||id.startsWith('fix/')?
+   `<a class="send-link" href="/${id}">Link to send</a>`:
+   `Link to send: <a href="/${id}">howtoirl.org/<wbr>${id}</a>`;
+  assert.ok(text.includes(fallback),name);
   assert.ok(!/href="#(?:one-phone|second-network|hybrid|more|receiver|into-obs|build|ready-made|cloud|satellite)"/.test(text),name);
  }
  const home=docs.get('index.html');
  assert.ok(!home.includes('class="step result')&&home.includes('<p class="moved" id="second-network">This answer has its own page now: <a href="/second-network">Add a second network</a></p>'));
  assert.ok(home.includes('<p class="moved" id="hybrid-home">This answer has its own page now: <a href="/hybrid#hybrid-home">'));
- assert.ok(/<a href="\/second-network"><svg class="ill"/.test(home),'home cards link to the answer pages');
+ assert.ok(/<a href="\/second-network"><img src="\/assets\/art\/hotspot.webp"/.test(home),'home cards link to the answer pages');
 });
 
-test("Trying to stream, but something's not working?: four symptom cards, each with checks, sources and a still-stuck line", ()=>{
+test('Each live problem has checks, sources and a way to get more help', ()=>{
  const home=docs.get('index.html');
- assert.ok(/<h2 class="grp has-cat" id="fix"[^>]*>Trying to stream, but something's not working\?<\/h2>\s*<ul class="choices symptoms cat-fix"/.test(noBadge(home)));
- for(const id of ['live-not-on-platform','picture-frozen','no-sound-or-alerts','second-link-idle']){
+ for(const id of FIX){
   const h=answerHtml(home,id);
   assert.ok(h.includes('<details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://'),id);
-  assert.ok(plain(h).includes('Still stuck? Before you ask for help, note your app and its version'),id);
-  assert.ok((h.match(/<h2 class="num"/g)||[]).length>=2,id);
+  assert.ok(h.includes('Still stuck?')&&h.includes('href="/something-wrong"')&&h.includes('Hide your stream key'),id);
+  if(id==='picture-frozen'){
+   assert.ok(h.includes('Is the picture still moving in the preview on your phone?'));
+   const branches=h.split('<div class="fix-branch">').slice(1);
+   assert.equal(branches.length,2);
+   assert.ok(branches[0].includes('Wi-Fi camera')&&branches[0].includes('href="/action-camera#wifi"'));
+   assert.ok(branches[1].includes('!fix')&&branches[1].includes('href="/into-obs"'));
+  }else assert.ok((h.match(/<h2 class="num"/g)||[]).length>=2,id);
  }
 });
 
@@ -559,13 +592,16 @@ test('Before you go live: a checklist on every answer but the symptom checks, th
  assert.equal(pages.length,16);
  for(const [name,text] of pages){
   const id=name.replace(/\.html$/,'').split('/').pop();
-  const box=text.match(/<div class="golive" id="[^"]+" role="group" aria-labelledby="[^"]+" data-checklist="([^"]+)">[\s\S]*?<\/ul>[\s\S]*?<\/div>/);
+  const box=id==='one-phone'
+   ? text.match(/<details class="golive" id="one-phone-before-you-go-live" data-checklist="([^"]+)" open>[\s\S]*?<\/details>/)
+   : text.match(/<div class="golive" id="[^"]+" role="group" aria-labelledby="[^"]+" data-checklist="([^"]+)">[\s\S]*?<\/ul>[\s\S]*?<\/div>/);
   if(symptoms.includes(id)){assert.ok(!box,id);continue;}
   assert.ok(box&&box[1]===id,id);
   const items=[...box[0].matchAll(/<li><label><input type="checkbox" value="(\d+)" data-nojs-ok> /g)];
   assert.ok(items.length>=3&&items.length<=7,id);
   assert.deepEqual(items.map(m=>m[1]),items.map((_,i)=>String(i)),id);
-  assert.ok(/<p class="golive-count" hidden><\/p>/.test(box[0])&&/<p class="golive-note" hidden>/.test(box[0]),'count and storage note only with script');
+  assert.ok(/<(p|span) class="golive-count" hidden><\/\1>/.test(box[0])&&/<p class="golive-note" hidden>/.test(box[0]),'count and storage note only with script');
+  if(id==='one-phone')assert.ok(box[0].includes('<progress aria-label="Pre-stream checklist" hidden>'));
  }
 });
 
@@ -612,16 +648,17 @@ print(clean_links('<a href="https://example.com/a.html">f</a> <a href="assets/x.
   '<a href="https://example.com/a.html">f</a> <a href="/assets/x.css">g</a> <a href="https://howtoirl.org/assets/share/a.png">h</a>']);
 });
 
-test('Top navigation: Start, Improve, Fix and Help; Improve goes to its group on Home, Fix to /fix; no jump-link lines between the groups', ()=>{
- const nav=name=>{const t=docs.get(name);const i=t.indexOf('<nav class="site-nav"');return t.slice(i,t.indexOf('</nav>',i));};
+test('Top navigation marks Start, Improve, Fix and App help and includes the glossary',()=>{
+ const nav=name=>docs.get(name).split('<nav class="site-nav"')[1].split('</nav>')[0];
  assert.deepEqual([...nav('index.html').matchAll(/<a href="([^"]+)" data-label="([^"]+)"[^>]*>([^<]+)</g)].map(m=>[m[1],m[2],m[3]]),
-  [['/','Start','Start'],['/#improve','Improve','Improve'],['/fix','Fix','Fix'],['/help','Help','Help']]);
- assert.ok(/<a href="\/" data-label="Start" aria-current="page">/.test(nav('index.html')),'Start is the current item on Home');
- assert.ok(/<a href="\/help" data-label="Help" aria-current="page">/.test(nav('help.html')),'Help is the current item on Help');
- assert.ok(/<a href="\/help" data-label="Help" aria-current="true">/.test(nav('data-plans.html')),'a page under Help marks Help');
+  [['/','Start','Start'],['/#improve','Improve','Improve'],['/fix','Fix','Fix'],['/help','App help','App help']]);
+ assert.ok(nav('index.html').includes('<a href="/" data-label="Start" aria-current="page">'));
+ assert.ok(nav('one-phone.html').includes('<a href="/" data-label="Start" aria-current="true">'));
+ assert.ok(nav('second-network.html').includes('<a href="/#improve" data-label="Improve" aria-current="true">'));
+ assert.ok(nav('help.html').includes('<a href="/help" data-label="App help" aria-current="page">'));
+ assert.ok(nav('data-plans.html').includes('<a href="/help" data-label="App help" aria-current="true">'));
  const home=docs.get('index.html');
- assert.ok(/<h2 class="grp has-cat" id="improve"[^>]*>Improve your setup<\/h2>/.test(noBadge(home))&&/<h2 class="grp has-cat" id="fix"/.test(home));
- assert.ok(!home.includes('grp-note')&&!/href="#(?:fix|improve)"/.test(home),'no jump-link lines on Home');
+ assert.ok(home.split('</header>')[0].includes('class="glossary-link" href="/glossary"'));
  assert.ok(/<footer[\s\S]*<a href="\/glossary"/.test(home),'Glossary stays in the footer');
 });
 
@@ -642,18 +679,29 @@ test('Pages in folders work at any depth: links, assets, canonical, share card, 
  for(const name of FIX.map(answerFile))assert.ok(nav(name).includes('<a href="/fix" data-label="Fix" aria-current="true">'),`${name} marks Fix`);
 });
 
-test('/fix: the problems with a link to send each, Improve for what happens every time, and the guide; Home and the footer link it', ()=>{
+test('Home and Fix share four symptoms, setup guides and phone shortcuts. Fix adds a copy button per problem',()=>{
+ for(const name of ['index.html','fix.html']){
+  const text=docs.get(name);
+  const links=section=>[...section.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  const symptoms=text.split('<ul class="symptoms">')[1].split('</ul>')[0];
+  const targets=FIX.map(id=>'/fix/'+id);
+  const labels=['Picture frozen','No sound or alerts','Nobody sees my stream','Second connection idle'];
+  assert.deepEqual(links(symptoms).map(m=>m[1]),targets);
+  assert.deepEqual(links(symptoms).map(m=>plain(m[2])),labels);
+  const buttons=[...symptoms.matchAll(/<button [^>]*class="copy-link" data-copy="([^"]+)" aria-label="([^"]+)"[^>]* hidden>/g)];
+  assert.deepEqual(buttons.map(m=>[m[1],m[2]]),name==='fix.html'?targets.map((href,i)=>['https://howtoirl.org'+href,'Copy link for '+labels[i]]):[]);
+  const setup=text.split('<ul class="setup-guides">')[1].split('</ul>')[0];
+  assert.deepEqual(links(setup).map(m=>m[1]),['/second-network','/more','/better-picture','/hybrid']);
+  const phone=text.split('<div class="first-actions">')[1].split('</div>')[0];
+  assert.deepEqual(links(phone).map(m=>m[1]),['/one-phone','/one-phone#one-phone-before-you-go-live']);
+ }
  const fix=docs.get('fix.html');
- const rows=[...fix.matchAll(/<li><a class="fix-t" href="([^"]+)">[^<]+<\/a><span class="fix-s">[^<]+<\/span><button type="button" class="copy-link" data-copy="([^"]+)" aria-label="Copy link for chat: [^"]+" hidden>Copy link for chat<\/button><\/li>/g)];
- assert.deepEqual(rows.map(m=>[m[1],m[2]]),FIX.map(id=>[`/fix/${id}`,`https://howtoirl.org/fix/${id}`]));
- const band=fix.slice(fix.indexOf('<section class="fix-band"'),fix.indexOf('</section>',fix.indexOf('<section class="fix-band"')));
- assert.ok(/<h2 id="every-time-h" class="has-cat">Happens every time\?/.test(noBadge(band)));
- assert.deepEqual([...band.matchAll(/<li><a href="([^"]+)">/g)].map(m=>m[1]),['/second-network','/more','/cloud','/satellite']);
- assert.ok(fix.includes('<a href="/something-wrong">Find what broke while you&#39;re live</a>')||fix.includes('<a href="/something-wrong">Find what broke while you\'re live</a>'));
+ assert.ok(fix.includes('id="every-time-h"')&&fix.includes('id="not-listed-h"'));
+ assert.match(fix,/<a href="\/something-wrong">Find what broke while you(?:&#39;|')re live<\/a>/);
  const home=docs.get('index.html');
- assert.ok(!home.includes('class="grp-more"'),'Home: no extra link rows under the groups');
+ assert.ok(home.includes('<a class="hub-link" href="/fix">All fixes'));
  const foot=home.slice(home.indexOf('<footer'));
- assert.ok(foot.includes('<a href="/fix">Something not working?</a>')&&foot.includes('<a href="/tips">Tips</a>'),'footer links /fix and /tips');
+ assert.ok(foot.includes('<a href="/fix">Something not working?</a>')&&foot.includes('<a href="/tips">Tips</a>'));
 });
 
 test('/tips lists every tip; each tip has its answer, three steps, a check, its scope, its guide, sources and a Checked date', ()=>{
@@ -679,7 +727,7 @@ test('/tips lists every tip; each tip has its answer, three steps, a check, its 
  assert.ok(/<li>If the picture looks hazy or lights have halos, gently wipe the lens/.test(docs.get('phone-setup.html'))&&docs.get('phone-setup.html').includes('href="https://support.apple.com/en-us/102514"'),'Phone setup: the sourced lens line');
 });
 
-test('Fix, guide and tip badges: above each h1, on Home groups and the /fix band, on Help\'s own guides, and on the share cards', async()=>{
+test('Fix, guide and tip badges identify individual pages, Help listings and share cards', async()=>{
  const share=JSON.parse(await readFile('.generated/share.json','utf8'));
  const want=name=>name.startsWith('fix/')?'fix':name.startsWith('tips/')?'tip':
   ['index.html','help.html','glossary.html','links.html','fix.html','tips.html','contact.html','legal-notice.html','impressum.html','privacy.html','datenschutz.html'].includes(name)?null:'guide';
@@ -692,10 +740,7 @@ test('Fix, guide and tip badges: above each h1, on Home groups and the /fix band
   const card=share.cards[share.pages[name]];
   assert.equal(card.category,c,`${name}: share card category`);
  }
- const home=docs.get('index.html');
- for(const [id,c] of [['improve','guide'],['fix','fix']])assert.ok(new RegExp(`<h2 class="grp has-cat" id="${id}"[^>]*><span class="cat cat-${c}">`).test(home),`Home ${id}: ${c} badge in the heading`);
- assert.ok(/<ul class="choices learn"/.test(home),'Learn more mixes kinds: no badge, no edge');
- assert.ok(!home.includes('grp live'),'the red dot gave way to the Fix badge');
+ for(const name of ['index.html','fix.html'])assert.ok(!docs.get(name).includes('<span class="cat cat-'),name);
  const help=docs.get('help.html');
  assert.ok(/<span class="tx"><span class="cat cat-fix">[\s\S]*?<\/span><a class="tt" href="\/fix\/picture-frozen">/.test(help),'Help: fix rows carry the Fix badge');
  assert.ok(/<span class="tx"><span class="cat cat-guide">[\s\S]*?<\/span><a class="tt" href="\/protocols">/.test(help),'Help: guide rows carry the Guide badge');

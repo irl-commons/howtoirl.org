@@ -27,7 +27,18 @@ export function initPlatforms() {
     });
     box.classList.add("is-switch");
     seg.hidden = false;
-    pick(pickPlatform(navigator.userAgent, offered));
+    const linkedPlatform = () => {
+      const target = document.getElementById(hashId(window.location.hash));
+      return lists.find((list) => list.contains(target));
+    };
+    pick(linkedPlatform()?.dataset.platform ?? pickPlatform(navigator.userAgent, offered));
+    window.addEventListener("hashchange", () => {
+      const linked = linkedPlatform();
+      if (linked?.hidden) {
+        pick(linked.dataset.platform ?? null);
+        linked.scrollIntoView({ block: "start" });
+      }
+    });
   });
 }
 
@@ -76,28 +87,31 @@ export function initCopy() {
   Array.from(document.querySelectorAll<HTMLElement>("button.copy-link[data-copy]")).forEach(
     function (b) {
       if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-      const label = b.textContent;
+      const caption = b.querySelector("span") ?? b;
+      const label = caption.textContent;
       let timer: number | undefined;
       const said = document.createElement("span");
       said.className = "vh";
       said.setAttribute("role", "status");
       b.after(said);
       b.hidden = false;
-      b.addEventListener("click", function () {
-        navigator.clipboard.writeText(b.getAttribute("data-copy") ?? "").then(
-          function () {
-            b.textContent = "Copied. Paste it in chat.";
-            said.textContent = "Link copied.";
-            b.classList.add("is-copied");
-            clearTimeout(timer);
-            timer = setTimeout(function () {
-              b.textContent = label;
-              said.textContent = "";
-              b.classList.remove("is-copied");
-            }, 4000);
-          },
-          function () {},
-        );
+      b.addEventListener("click", async function () {
+        try {
+          await navigator.clipboard.writeText(b.getAttribute("data-copy") ?? "");
+          caption.textContent = caption === b ? "Copied. Paste it in chat." : "Copied";
+          said.textContent = "Link copied.";
+          b.classList.add("is-copied");
+        } catch {
+          caption.textContent = "Copy failed";
+          said.textContent = "Could not copy the link.";
+          b.classList.remove("is-copied");
+        }
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          caption.textContent = label;
+          said.textContent = "";
+          b.classList.remove("is-copied");
+        }, 4000);
       });
     },
   );
@@ -129,6 +143,16 @@ export function initChecklists() {
     const count = list.querySelector<HTMLElement>(".golive-count");
     const note = list.querySelector<HTMLElement>(".golive-note");
     if (!count || !note) return;
+    const progress = list.querySelector("progress");
+    if (progress) {
+      progress.max = boxes.length;
+      progress.hidden = false;
+    }
+    // A linked checklist should be open on arrival, including on a phone.
+    if (list instanceof HTMLDetailsElement && window.matchMedia("(max-width: 935px)").matches) {
+      const target = document.getElementById(hashId(window.location.hash));
+      list.open = list.contains(target);
+    }
     const stored = saved[id];
     const mine: readonly unknown[] = Array.isArray(stored) ? stored : [];
     boxes.forEach(function (b) {
@@ -143,6 +167,7 @@ export function initChecklists() {
           return b.value;
         });
       count.textContent = on.length + " of " + boxes.length + " ready";
+      if (progress) progress.value = on.length;
       list.classList.toggle("is-done", on.length === boxes.length);
       if (persist) {
         if (on.length) saved[id] = on;

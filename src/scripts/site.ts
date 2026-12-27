@@ -5,6 +5,7 @@ import { initClear, initWords } from "./search.ts";
 import { initBack, initChecklists, initCopy, initMoved, initPlatforms } from "./answers.ts";
 import { initCalc } from "./data-calculator.ts";
 import { initHelp } from "./help.ts";
+import { initGuideSearch } from "./guide-search.ts";
 
 const root = document.documentElement;
 const movedTo = movedUrl(root.getAttribute("data-moved"), window.location.hash);
@@ -33,6 +34,7 @@ function start() {
     initBeta();
     initWords();
     initClear();
+    initGuideSearch();
     initPermalinks();
     initCalc();
     landTarget();

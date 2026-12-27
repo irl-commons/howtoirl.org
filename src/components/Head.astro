@@ -3,9 +3,17 @@
 // scripts/share.py picks it and hashes it into .generated/share.json, scripts/share-images.mjs draws it.
 import site from '../../site.json';
 import siteStyles from '../styles/site.css?url';
+import hubStyles from '../styles/hubs.css?url';
+import phoneStyles from '../styles/phone.css?url';
+import fixStyles from '../styles/fix-detail.css?url';
 import linksStyles from '../../.generated/links-filters.css?url';
 import share from '../../.generated/share.json';
 const {page} = Astro.props;
+const sectionStyles = page.stylesheet ? linksStyles
+  : ['index.html', 'fix.html'].includes(page.name) ? hubStyles
+  : page.name === 'one-phone.html' ? phoneStyles
+  : page.name.startsWith('fix/') ? fixStyles
+  : null;
 const url = `https://${site.domain}/${page.name === 'index.html' ? '' : page.name}`;
 const file = share.pages[page.name];
 const image = `https://${site.domain}/${file}?v=${share.images[file].v}`;
@@ -36,4 +44,4 @@ const other = {en: 'de', de: 'en'}[page.lang];
 <link rel="alternate" hreflang={other} href={page.alternate}></Fragment>}
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href={siteStyles}>
-{page.stylesheet && <link rel="stylesheet" href={linksStyles}>}
+{sectionStyles && <link rel="stylesheet" href={sectionStyles}>}
