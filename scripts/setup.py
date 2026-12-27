@@ -210,7 +210,7 @@ def esc(t: str) -> str:
 def card(c: dict) -> str:
     href = c.get('href') or page(c['to'])
     sub = f'<span>{esc(c["text"])}</span>' if c.get('text') else ''
-    ill = f'<svg class="ill" aria-hidden="true"><use href="#{c["icon"]}"/></svg>' if c.get('icon') else ''
+    ill = illustration(c['icon'], 112) if c.get('icon') else ''
     return (f'<li><a href="{href}">{ill}'
             f'<strong>{esc(c["title"])}</strong>{sub}</a></li>')
 
@@ -474,7 +474,7 @@ def checklist_html(a: dict, by_id: dict) -> str:
             f'          {body}\n        </div>')
 
 
-def gear_art(name: str, size: int) -> str:
+def illustration(name: str, size: int) -> str:
     """Keep the same space for the drawing in both themes."""
     attrs = f'width="{size}" height="{size}" loading="lazy" alt=""'
     return (f'<img src="assets/art/{name}.webp" class="day-art" {attrs}>'
@@ -488,7 +488,7 @@ def phone_html(a: dict, services: list[dict], by_id: dict) -> str:
             f'        {answer_toolbar(a)}\n'
             f'        <div class="result-head">\n'
             f'          <div><h2 id="one-phone-h">{esc(a["title"])}</h2><p class="sum">{a["summary"]}</p></div>\n'
-            f'          {gear_art("phone", 156)}\n'
+            f'          {illustration(a["icon"], 156)}\n'
             f'        </div>\n'
             f'        <div class="phone-body">\n'
             f'          {checklist_html(a, by_id)}\n'
@@ -565,7 +565,7 @@ def answer_html(a: dict, services: list[dict], by_id: dict) -> str:
     aid = a['id']
     if aid == 'one-phone':
         return phone_html(a, services, by_id)
-    head = (f'<div class="result-head">\n          <svg class="ill big" aria-hidden="true"><use href="#{a["icon"]}"/></svg>\n          <div>\n'
+    head = (f'<div class="result-head">\n          {illustration(a["icon"], 176)}\n          <div>\n'
             f'            <h2 id="{aid}-h">{esc(a["title"])}</h2>\n            <p class="sum">{a["summary"]}</p>'
             + (f'\n            {stamp_html(a["checked"])}' if a.get('checked') else '') + '\n          </div>\n        </div>')
     if a.get('question'):
@@ -673,7 +673,7 @@ def symptoms_html(cards: list[dict], share: bool) -> str:
 def improve_html(group: dict, home: bool) -> str:
     cards = []
     for c in group['cards']:
-        art = gear_art(c['art'], 112) if home else ui_icon(c['glyph'])
+        art = illustration(c['art'], 112) if home else ui_icon(c['glyph'])
         cards.append(f'<li><a href="{page(c["to"])}">{art}<span><strong>{esc(c["title"])}{ui_icon("arrow-right")}</strong>'
                      f'{esc(c["text"])}</span></a></li>')
     return (f'<section class="improve" aria-labelledby="improve">\n'
@@ -692,6 +692,7 @@ def learn_html(cards: list[dict]) -> str:
 
 
 def fill(body: str, setup: dict, *, home: bool) -> str:
+    body = re.sub(r'<!--art:([a-z0-9-]+)-->', lambda m: illustration(m[1], 84), body)
     if '<!--setup:' not in body:
         return body
     groups = {g['id']: g for g in setup['groups']}
@@ -759,7 +760,7 @@ def answer_meta(setup: dict) -> list[dict]:
     """What each answer page's head needs (src/components/Head.astro): its own title and description. scripts/share.py
     adds its share image. The rest of the page around it is Home's."""
     return [{'name': page(a['id']), 'title': f'{a["title"]} · How to IRL',
-             'description': plain_text(a['summary']).strip(), 'illustrations': 'home', 'share_icon': a['icon'],
+             'description': plain_text(a['summary']).strip(), 'share_icon': a['icon'],
              'category': 'fix' if a.get('dir') == 'fix' else 'guide',
              'section': f'{a["dir"]}.html' if a.get('dir') else (
                  'index.html' if a['id'] == 'one-phone' else 'index.html#improve')}

@@ -43,8 +43,8 @@
 # label: ...}` goes to a page that is no answer.
 # `back: history` says "Back" and returns to the answer the visitor came from, or to the cards.
 #
-# Home and Fix share the symptoms and featured setup guides. The icon field is for
-# link previews, glyph names a symbol in assets/icons.svg, and art selects a WebP illustration.
+# Home and Fix share the symptoms and featured setup guides. A glyph selects a symbol in assets/icons.svg.
+# The art and icon fields name illustrations in assets/art. Answers also use icon for link previews.
 # hold_back keeps a catalogue service out of every block on these pages, with the reason. Use it when
 # the site can't point to a public page for what the catalogue says, and take it out once it can.
 
@@ -70,21 +70,21 @@ groups:
       - {to: cloud, title: Home setup fails, text: "PC, power or internet"}
       - {to: satellite, title: No mobile coverage, text: Far from cell towers}
       - {to: several-cameras, title: Several cameras, text: Mixed in one scene}
-      - {href: glossary.html, icon: i-book, title: Glossary, text: IRL terms explained}
-      - {href: help.html, icon: i-help, title: Help, text: Guides and app support}
-      - {href: data-plans.html, icon: i-network, title: Data plans and SIMs, text: Upload speed and data use}
-      - {href: why-bonding.html, icon: i-between, title: "Why more than one network?", text: A second one covers the gaps}
-      - {href: something-wrong.html, icon: i-q, title: "Find what broke while you're live", text: Trace the stream step by step}
-      - {href: protocols.html, icon: a-chain, title: "RTMP, SRT or SRTLA?", text: Which one fits your connection}
-      - {href: power.html, icon: s-hot, title: "Power, and taking power banks on a flight", text: "Power banks, cables, flights"}
-      - {href: phone-setup.html, icon: i-phone, title: How to IRL stream with your phone, text: "Set up, then test each connection"}
-      - {href: action-camera.html, icon: s-camera, title: Use an action camera in your stream, text: USB or Wi-Fi}
+      - {href: glossary.html, icon: book, title: Glossary, text: IRL terms explained}
+      - {href: help.html, icon: tools, title: Help, text: Guides and app support}
+      - {href: data-plans.html, icon: sim, title: Data plans and SIMs, text: Upload speed and data use}
+      - {href: why-bonding.html, icon: network, title: "Why more than one network?", text: A second one covers the gaps}
+      - {href: something-wrong.html, icon: tools, title: "Find what broke while you're live", text: Trace the stream step by step}
+      - {href: protocols.html, icon: receiver, title: "RTMP, SRT or SRTLA?", text: Which one fits your connection}
+      - {href: power.html, icon: battery, title: "Power, and taking power banks on a flight", text: "Power banks, cables, flights"}
+      - {href: phone-setup.html, icon: phone, title: How to IRL stream with your phone, text: "Set up, then test each connection"}
+      - {href: action-camera.html, icon: action, title: Use an action camera in your stream, text: USB or Wi-Fi}
 
 answers:
   - id: more
     checked: 2026-11-21
     question: true
-    icon: s-hot
+    icon: heat
     title: Keep the phone going
     summary: When heat or an empty battery ends your stream, try these first.
     checklist:
@@ -117,15 +117,15 @@ answers:
     ask: Still too hot or too short?
     ask_text: A backpack carries a small streaming computer, mobile modems and a battery, so the phone no longer does that work. Do you want to build and look after one yourself?
     choices:
-      - {to: build, icon: a-build, title: "Yes, I'll build it", text: "A small board, modems and a camera."}
-      - {to: ready-made, icon: a-ready, title: "No, I'll buy one", text: "Ready to use, with support."}
+      - {to: build, icon: kit, title: "Yes, I'll build it", text: "A small board, modems and a camera."}
+      - {to: ready-made, icon: backpack, title: "No, I'll buy one", text: "Ready to use, with support."}
     side:
       - else: '<strong>Choose something else when</strong> the stream only drops in crowds: <a href="#second-network">a second network</a> is the smaller step.'
       - next: '<strong>How long will it run?</strong> <a href="power.html">Power, and taking power banks on a flight</a>.'
 
   - id: one-phone
     checked: 2026-11-21
-    icon: i-phone
+    icon: phone
     back: {href: help.html#guides, label: All guides}
     title: Set up your phone
     summary: Your phone has a camera, mic and mobile data. Add a streaming app to go live.
@@ -176,7 +176,7 @@ answers:
 
   - id: second-network
     checked: 2026-11-21
-    icon: i-network
+    icon: network
     title: Add a second network
     summary: 'Add a second internet connection on a different mobile network, and let your streaming app use both at once. That''s called <a class="gl" href="glossary.html#bonding">bonding</a>. If one network has a bad moment, your stream can keep going over the other.'
     checklist:
@@ -217,7 +217,7 @@ answers:
   - id: build
     checked: 2026-11-21
     back: {to: more, label: Build or buy}
-    icon: a-build
+    icon: kit
     title: Build your own backpack
     summary: You put the backpack together from parts and run one of these systems on it. You set it up and fix it yourself.
     checklist:
@@ -252,7 +252,7 @@ answers:
   - id: ready-made
     checked: 2026-11-21
     back: {to: more, label: Build or buy}
-    icon: a-ready
+    icon: backpack
     title: A ready-made backpack, with support
     summary: Ready to use when it arrives. Some fit in a backpack, others mount on the camera. Rentals and warranties depend on the package.
     checklist:
@@ -276,7 +276,7 @@ answers:
 
   - id: better-picture
     checked: 2026-11-21
-    icon: s-camera
+    icon: camera
     title: A standalone camera
     summary: "A mirrorless camera or DSLR gives a cleaner picture in low light, optical zoom and a soft background. An action camera is small, wide and steady. Either hands its picture over HDMI, USB or Wi-Fi to something that streams it: your phone, a backpack, or a box on the camera."
     checklist:
@@ -328,7 +328,7 @@ answers:
 
   - id: several-cameras
     checked: 2026-11-21
-    icon: s-multicam
+    icon: multicam
     title: Several cameras in one scene
     summary: "Something has to put the pictures together: an app on the phone, OBS on a PC or server, a hub in the cloud, or a box in your backpack."
     checklist:
@@ -374,7 +374,7 @@ answers:
 
   - id: cloud
     checked: 2026-11-21
-    icon: a-cloud
+    icon: cloud
     title: Move the hub to the cloud
     summary: With the hub on a rented server, your away stream keeps running even if the PC, power or internet at home fails. The hub is OBS on that server, or a hosted service.
     checklist:
@@ -403,7 +403,7 @@ answers:
 
   - id: hybrid
     checked: 2026-11-21
-    icon: a-hybrid
+    icon: desktop
     title: Desktop and IRL in one stream
     summary: 'To switch between desktop and IRL without ending your stream, send both to a <strong><a class="gl" href="glossary.html#hub">hub</a></strong>: a server or an OBS instance that lets you switch between different sources. Only the hub goes live on Twitch, YouTube or Kick.'
     checklist:
@@ -491,7 +491,7 @@ answers:
   - id: receiver
     checked: 2026-11-21
     back: history
-    icon: i-receiver
+    icon: receiver
     title: A receiver for your bonded stream
     summary: Bonding splits your stream over several connections. A receiver is the server that joins it back together before OBS or the platform. Some apps and cloud hubs include one. If yours doesn't, pick one here.
     checklist:
@@ -528,7 +528,7 @@ answers:
   - id: into-obs
     checked: 2026-11-21
     back: history
-    icon: a-chain
+    icon: studio
     title: Into OBS
     summary: Your app or backpack sends the stream to a receiver. OBS gets it from there. You go live when you press Start Streaming in OBS.
     checklist:
@@ -562,7 +562,7 @@ answers:
 
   - id: satellite
     checked: 2026-11-21
-    icon: i-satellite
+    icon: satellite
     title: Add a satellite dish
     summary: Satellite internet works far from cell towers. Use it on its own where there's no mobile signal, or as one more connection where mobile networks are busy.
     checklist:
@@ -587,7 +587,7 @@ answers:
   - id: live-not-on-platform
     dir: fix
     back: {href: fix.html, label: All fixes}
-    icon: a-chain
+    icon: studio
     preview: eye-off
     title: Nobody sees my stream
     summary: 'Your app can be sending to a <a class="gl" href="glossary.html#hub">hub</a> like OBS while the channel is offline. Check where the picture stops before you start another output.'
@@ -636,7 +636,7 @@ answers:
   - id: picture-frozen
     dir: fix
     back: {href: fix.html, label: All fixes}
-    icon: s-camera
+    icon: camera
     preview: pause
     title: Picture frozen
     summary: Is the picture still moving in the preview on your phone?
@@ -698,7 +698,7 @@ answers:
   - id: no-sound-or-alerts
     dir: fix
     back: {href: fix.html, label: All fixes}
-    icon: s-silent
+    icon: microphone
     preview: volume-x
     title: No sound or alerts
     summary: 'Can viewers hear your voice? If only alerts are missing, go straight to the alerts check.'
@@ -745,7 +745,7 @@ answers:
   - id: second-link-idle
     dir: fix
     back: {href: fix.html, label: All fixes}
-    icon: i-network
+    icon: network
     preview: wifi-off
     title: Second connection idle
     summary: "Leave the working connection on while live. Check whether the second link is missing or just carrying less traffic."

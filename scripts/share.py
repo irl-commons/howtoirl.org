@@ -5,9 +5,8 @@ unless src/pages.yaml says `share: site` for it; those pages share the site card
 the drawing and line where a page has none of its own or its own is too long. The manifest goes to
 .generated/share.json: src/components/Head.astro writes the Open Graph and X card tags from it, and
 scripts/share-images.mjs renders its cards into dist/assets/share/ at the end of every build; the images are not in Git.
-The image address carries a hash of what the card is made from (its text, drawing, category, the card template and the
-site's stylesheet and drawings), so a changed card gets a new address and chat apps fetch it again instead of showing
-their cached copy."""
+The image address includes a hash of the card's text, illustration, category, template, stylesheet and site mark.
+When the card changes, chat apps fetch the new image."""
 import hashlib, html, json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'shared'))
@@ -21,8 +20,7 @@ SITE_CARD = 'assets/share/site.png'
 LONG = 120
 # What every card's look depends on besides its own text: a change to any of these gives every card a new address.
 # The stylesheet counts under this one name wherever it lives (STYLESHEET), so moving it alone keeps every address.
-TEMPLATE = ['scripts/share-images.mjs', 'scripts/category.py', 'public/assets/style.css', 'src/components/Illustrations.astro',
-            'src/components/Marks.astro']
+TEMPLATE = ['scripts/share-images.mjs', 'scripts/category.py', 'public/assets/style.css', 'src/components/Marks.astro']
 # Where the stylesheet may be: copied as is from public/, or bundled from src/styles/ with font addresses from the
 # site root. Font addresses are hashed in the public/ form.
 STYLESHEET = ['src/styles/site.css', 'public/assets/style.css']
@@ -55,8 +53,9 @@ def card(name: str, meta: dict, body: str, cards: dict, domain: str) -> dict:
     lede = re.search(r'<p class="(?:lede|sum)"[^>]*>([\s\S]*?)</p>', head)
     line = meta.get('share_line') or (first_sentence(plain(lede[1])) if lede else plain(home.get('text', ''))
                                        or first_sentence(meta['description']))
-    drawn = re.search(r'^<div class="result-head">\s*<svg class="ill[^"]*"[^>]*><use href="#([a-z0-9-]+)"', head)
-    icon = meta.get('share_icon') or (drawn[1] if drawn else home.get('icon', ''))
+    icon = meta.get('share_icon') or home.get('icon', '')
+    if icon and not re.fullmatch(r'[a-z0-9-]+', icon):
+        sys.exit(f'{name}: invalid illustration name {icon!r}')
     url = f'{domain}/' + address(name)
     return {'kind': 'page', 'page': name, 'title': plain(h1[1]), 'line': line, 'icon': icon, 'url': url,
             'category': category.of(name, meta)}
@@ -65,7 +64,7 @@ def card(name: str, meta: dict, body: str, cards: dict, domain: str) -> dict:
 def site_card(home: dict, domain: str, name: str) -> dict:
     """The card the contact and legal pages share: the site's name and Home's description."""
     return {'kind': 'site', 'page': 'index.html', 'title': name,
-            'line': home.get('share_line') or first_sentence(home['description']), 'icon': 'mark', 'url': domain,
+            'line': first_sentence(home['description']), 'icon': 'mark', 'url': domain,
             'category': None}
 
 
@@ -93,7 +92,14 @@ def card_hash(card: dict, template: str) -> str:
     """The card's version: its address carries the first 10 characters, the PNG keeps all 16 (scripts/share-card.mjs),
     so the tests can tell a stale image from a current one."""
     fields = [card[k] for k in ('kind', 'title', 'line', 'icon', 'url', 'category')]
-    return hashlib.sha256(json.dumps([fields, template], ensure_ascii=False).encode()).hexdigest()[:16]
+    h = hashlib.sha256(json.dumps([fields, template], ensure_ascii=False).encode())
+    if card['kind'] == 'page' and card['icon']:
+        h.update((ROOT / 'public/assets/art' / f'{card["icon"]}.webp').read_bytes())
+        if card['page'] == 'index.html':
+            # The homepage card reuses the hero heading and its underline.
+            h.update((ROOT / 'content/index.html').read_bytes())
+            h.update((ROOT / 'src/styles/hubs.css').read_bytes())
+    return h.hexdigest()[:16]
 
 
 def manifest(pages: list[dict], rendered: dict, setup: dict, cfg: dict) -> dict:
