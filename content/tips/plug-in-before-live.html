@@ -1,12 +1,34 @@
 <div class="wrap page guide-page tip-page">
   <header class="page-head">
     <h1>Plug everything in before you go live</h1>
-    <p class="lede">Some multiport power banks cut power for a moment when you plug in or unplug a second device. Plug everything in first, then go live.</p>
+    <p class="lede">Some power banks briefly cut power to other ports when you add or remove a cable. Check what shares the bank before changing anything while live.</p>
   </header>
 
   <div class="parts">
+    <section class="part" id="check-first" aria-labelledby="check-first-h">
+      <h2 id="check-first-h">Can I add a power cable?</h2>
+      <div class="read">
+        <details class="more fold" id="power-no-battery" name="setup">
+          <summary>A camera, box or modem relies on this bank</summary>
+          <p><strong>Leave those cables in place.</strong> Even a brief cut can restart the device. Use a separate bank for the new device or wait until you’re off air.</p>
+        </details>
+        <details class="more fold" id="power-own-battery" name="setup">
+          <summary>Only my phone is plugged in</summary>
+          <p>A charged phone can keep running through a brief cut. Check its battery first and make sure it’s still charging afterwards.</p>
+        </details>
+        <details class="more fold" id="power-separate-bank" name="setup">
+          <summary>No other device uses this bank</summary>
+          <p>You can plug in without disturbing another port. Check that the device starts charging.</p>
+        </details>
+        <details class="more fold" id="power-unsure" name="setup">
+          <summary>I’m not sure what uses this bank</summary>
+          <p>Use a separate bank or wait until you’re off air to trace the cables.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="part" id="how" aria-labelledby="how-h" data-checked="2026-11-22">
-      <h2 id="how-h">How</h2>
+      <h2 id="how-h">Test the power bank before your stream</h2>
       <div class="read">
         <ol class="checklist">
           <li>Keep the stream off. Plug in your first device as usual.</li>
@@ -15,7 +37,8 @@
         </ol>
         <p><strong>Check:</strong> is everything plugged in and running again? Then go live.</p>
         <ul class="bul">
-          <li>Only some multiport banks do this. A phone with its own battery may ride through it, and the cut can be too quick to see, so plug in first anyway.</li>
+          <li class="w"><span class="vh">Watch out: </span>A device without its own battery, such as a camera on a dummy battery or a small board, can restart on a brief cut.</li>
+          <li>Only some multiport banks and USB PD chargers do this. A phone with its own battery may ride through it, and the cut can be too quick to see, so plug in first anyway.</li>
         </ul>
         <p>More in <a href="power.html#cables">the power guide</a>.</p>
         <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Anker: <a href="https://service.anker.com/article-description/Anker-737-Power-Bank-Special-Issues-Troubleshooting-FAQs">Anker 737 FAQ</a>, question 9 ("Every time the connected devices change, the power bank will disconnect first, resend the PDO to redistribute the power, and then continue to work").</p></details>

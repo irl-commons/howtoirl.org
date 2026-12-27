@@ -49,7 +49,7 @@
     <section class="part" id="private-test" aria-labelledby="private-test-h" data-checked="2026-11-22">
       <h2 id="private-test-h"><svg class="sec-ill" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><path class="il-ground" d="M10 72h100"/><rect class="il" x="14" y="16" width="56" height="38" rx="4"/><path class="il" d="M42 54v10M30 66h24"/><rect class="il" x="84" y="26" width="22" height="40" rx="4"/><path class="il-thin" d="M36 28l12 7-12 7z"/></svg>A private five-minute test</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> stream where only you can watch, with Wi-Fi off, and look at the result on a second device.</p>
+        <p class="short-answer"><strong>In short:</strong> stream where only you can watch, off your home Wi-Fi, and look at the result on a second device.</p>
 
         <h3 id="test-where">Where to send the test</h3>
         <ul class="bul">
@@ -63,7 +63,7 @@
 
         <h3 id="test-what">What to look at</h3>
         <ul class="bul">
-          <li>Turn Wi-Fi off in the phone's Settings, so the test uses mobile data like the real stream. The Wi-Fi button in Control Center only disconnects from the current network.</li>
+          <li>Use the connections you’ll take outside. On mobile data alone, <a href="tips/wifi-off-test.html">turn Wi-Fi off before the test</a>. Keep it on for a Wi-Fi camera, hotspot or spare phone.</li>
           <li>The picture moves, and it's sharp enough. Mute the second device while you look, or you'll hear yourself twice.</li>
           <li>If the picture looks hazy or lights have halos, gently wipe the lens of the camera you stream with, using a clean lens cloth. Then look at the same view again.</li>
           <li>The sound: put headphones on the second device, then clap once. Picture and sound should match.</li>
@@ -206,6 +206,7 @@
         </div>
         <h3 id="test-setup">Before you start</h3>
         <ul class="bul">
+          <li class="w"><span class="vh">Watch out: </span>Run steps 2 and 3 only during a private test, never on a public stream. If one link isn't carrying video, switching the other off drops the stream.</li>
           <li>Watch on a device whose connection you won't switch off, for example a computer on your home internet.</li>
           <li>Watch the picture where it ends up: your hub's preview, or a Private YouTube stream. Twitch Inspector shows the bitrate, not the picture.</li>
           <li>Wave at the camera now and then, or film a clock. Then you can tell fresh video from a frozen picture.</li>
@@ -225,17 +226,18 @@
 
         <h3 id="second-alone">Step 2: the second connection on its own</h3>
         <ol class="checklist">
-          <li>In Moblin, open Settings, Streams, your stream, SRT(LA), then Connection priorities. SRT(LA) shows when "Show all settings" is on. This works while you're live, without leaving the app.</li>
+          <li>In Moblin, open Settings, Streams, your stream, SRT(LA), then Connection priorities. SRT(LA) shows when "Show all settings" is on. This works during your test stream, without leaving the app.</li>
           <li>Turn on Enabled, then switch off Cellular. If you use a spare phone, switch off WiFi in this list too, so the stream goes only through the spare phone. The spare phone is in the list under its name. Your streaming phone stays on the Wi-Fi that connects it to the spare phone. Moblin sends none of the stream over a switched-off connection, only small keep-alive messages. Leave at least one on: with all of them off, Moblin uses every connection again.</li>
           <li>Wait until the bonding status lists only WiFi, or the spare phone's name.</li>
           <li>Watch the second device for a minute. Your waves should keep arriving, after the usual delay.</li>
           <li>Switch Cellular, and WiFi if you turned it off, back on.</li>
         </ol>
         <ul class="bul">
-          <li>You can also switch off mobile data in the iPhone's Settings, under Cellular. That takes you out of Moblin, though. Turn on Background streaming in the stream's settings first: it's off by default. Keep Show PiP on under it, its default: without it, the camera picture can freeze while Moblin is in the background.</li>
+          <li>During a private test, you can also switch off mobile data in the iPhone's Settings, under Cellular. That takes you out of Moblin, though. Turn on Background streaming in the stream's settings first: it's off by default. Keep Show PiP on under it, its default: without it, the camera picture can freeze while Moblin is in the background.</li>
         </ul>
 
         <h3 id="mobile-alone">Step 3: the phone's own mobile data on its own</h3>
+        <p>Only do this in private. If your <a href="action-camera.html#usb-or-wifi">camera sends video over Wi-Fi</a>, skip this step. Disconnecting Wi-Fi would cut the picture too.</p>
         <ol class="checklist">
           <li>On the streaming iPhone, tap the Wi-Fi button in Control Center. It disconnects from the Wi-Fi network right away. With a spare phone, that also cuts the Wi-Fi to it.</li>
           <li>Moblin stops using a connection when iOS reports its network gone. Wait until the bonding status lists only Cellular: a spare phone can take a few seconds longer to drop out.</li>
@@ -277,7 +279,7 @@
           <p class="golive-count" hidden></p>
           <ul class="golive-list">
             <li><label><input type="checkbox" value="0" data-nojs-ok> Streaming app set up, with your stream address and key.</label></li>
-            <li><label><input type="checkbox" value="1" data-nojs-ok> Private test with Wi-Fi off, watched on a second device: picture, sound, delay.</label></li>
+            <li><label><input type="checkbox" value="outdoors" data-nojs-ok> Picture, sound and delay checked on another device in a private test off home Wi-Fi.</label></li>
             <li><label><input type="checkbox" value="2" data-nojs-ok> For bonding: a second connection on another network, and an SRTLA address to your receiver.</label></li>
             <li><label><input type="checkbox" value="3" data-nojs-ok> Fresh video came through on each connection alone during the private test.</label></li>
             <li><label><input type="checkbox" value="4" data-nojs-ok> All connections switched back on in Moblin's Connection priorities.</label></li>

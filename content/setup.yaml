@@ -30,7 +30,8 @@
 # `checked: YYYY-MM-DD` shows "Checked <date> · Report a mistake" under the summary. Set it only when every claim
 # on the answer was read against its source that day and no finding is open; a guide page section takes
 # data-checked="YYYY-MM-DD" on its <section> for the same line under its h2.
-# `checklist`: "Before you go live", lines to tick that only restate the answer's own steps.
+# `checklist`: "Before you go live". Old items use their position as the saved value.
+# Give new or changed checks a stable {id, text} so old ticks never confirm a new check.
 #
 # Each answer is a page of its own at <id>.html: list it in site.json pages and run npm run share-images.
 # `dir: fix` puts an answer in a folder instead: fix/<id>.html, served at /fix/<id>. The /fix page lists every answer in fix.
@@ -129,7 +130,7 @@ answers:
     checklist:
       - Connect the app to your channel.
       - If you use YouTube, turn on live streaming a day ahead.
-      - Test with Wi-Fi off and watch on another device.
+      - {id: outdoors, text: "Test on the connection you’ll use outside. Watch on another device."}
       - Charge your phone and power bank.
       - Check your remaining mobile data.
       - Make sure the phone still charges with the mic plugged in.
@@ -151,13 +152,13 @@ answers:
           - "! <strong>Keep the stream key secret.</strong> Anyone who has it can go live on your channel."
           - "! On YouTube, switch on live streaming a day early. The first time can take up to 24 hours."
       - title: Run a private test
-        pre: Turn Wi-Fi off so your phone uses mobile data. Watch the test on a second device and check the picture and sound.
+        pre: 'Using just your phone? <a href="tips/wifi-off-test.html">Test on mobile data</a>. Keep Wi-Fi on if a camera or spare phone needs it. Check picture and sound on a second device.'
         after:
           - '<a href="phone-setup.html#private-test">How to test in private</a>'
       - title: Good to have
         sub: true
         before:
-          - A power bank, in case your phone runs empty.
+          - 'A power bank, in case your phone runs empty. <a href="tips/plug-in-before-live.html">Plug everything in before you go live</a>.'
           - "! Unplug it when the phone gets hot: charging adds heat."
           - "Try clipping a wireless mic close to your mouth if your voice gets lost in crowd noise. Use a wind cover outdoors."
           - "! If the mic receiver plugs into your phone's charging port, check that it can pass power through to the phone while you stream."
@@ -405,11 +406,11 @@ answers:
     summary: 'To switch between desktop and IRL without ending your stream, send both to a <strong><a class="gl" href="glossary.html#hub">hub</a></strong>: a server or an OBS instance that lets you switch between different sources. Only the hub goes live on Twitch, YouTube or Kick.'
     checklist:
       - "Hub set up: OBS on your PC, or a cloud hub with an input for the desk and one for the phone."
-      - "Three scenes in the hub: desktop, phone and BRB."
+      - {id: break-sound, text: "Desktop, phone and BRB scenes ready. A separate break scene stays put and keeps my mic quiet."}
       - "Phone app or backpack sends to the hub's or receiver's address, not the platform's."
       - "Desk mic only in the desk scenes."
       - "Scene switching from away tested, with a remote app or a chat command."
-      - "Drop protection shows BRB when the phone's signal drops."
+      - {id: restore-sound, text: "In a private test, losing the phone feed shows BRB. Picture and sound both return afterwards."}
     layout: steps
     blocks:
       - title: Pick where the hub runs
@@ -443,12 +444,14 @@ answers:
           obs-studio: " on a server you rent: the OBS you know. You can import your scene collection from home."
         after:
           - "! Going live in your app only feeds the hub. Before your first stream, check how your hub goes live on the platform, and whether its input has to be switched on."
-      - title: Make three scenes in the hub
+      - title: Set up scenes in the hub
         pre: 'A <a class="gl" href="glossary.html#scene">scene</a> is one saved layout of what viewers see. Switching scenes changes the whole picture at once.'
         before:
           - "<strong>Desktop:</strong> your screen or game capture, plus your webcam."
           - "<strong>Phone:</strong> the stream coming in from your phone or backpack."
-          - '<strong><a class="gl" href="glossary.html#brb">BRB</a>:</strong> a picture, for when the phone''s signal drops or you take a break.'
+          - '<strong><a class="gl" href="glossary.html#brb">BRB</a>:</strong> a picture your switcher shows when the phone loses signal. It can switch back as soon as the feed returns.'
+          - '<strong id="break">Taking a break?</strong> Use a separate scene outside the automatic switcher, with no camera or mic. In OBS, a mic under Settings → Audio can still be heard in every scene.'
+          - 'In a private test, say “live”, switch to the break scene and say “break”, then switch back and say “back”. Listen on the same audio track viewers get. You should only hear “live” and “back”. Check that the break scene stays up when the phone feed returns.'
       - title: Send to the hub from where you are
         pre: "In your phone app or backpack, enter the hub's or receiver's address instead of the platform's."
         before:
@@ -471,13 +474,17 @@ answers:
       - title: During the stream
         before:
           - "Leaving the desk: go live in the phone app, check that the hub shows the phone's picture, then switch to the phone scene."
-          - "! Coming back: switch to the desktop scene first, then stop the phone app. The other way round, viewers see a frozen picture or BRB."
+          - "! Coming back: switch to the desktop scene first. Check that viewers see and hear the desk before you stop the phone feed."
+          - '<strong id="ending">Finished streaming?</strong> Stopping the phone feed can leave the hub live. End the broadcast at the hub, then stop the phone feed. If you send directly to the platform, stop in the phone app. Check that the channel is offline and your mic and camera are off before treating the room as private.'
           - '! When the phone''s signal drops, drop protection shows your BRB scene instead of a frozen picture. Set it up once: see <a href="#into-obs">into OBS</a>.'
     side:
       - else: '<strong>Choose something else when</strong> you want desk and phone on screen at the same time: <a href="#several-cameras">several cameras</a>.'
       - next: '<strong>Next:</strong> if your phone uses bonding, it sends to a <a href="#receiver">receiver</a> first, and the hub gets the stream from there. Most hosted hubs include one.'
     sources:
       - {label: "IRLToolkit plans", url: "https://irltoolkit.com/pricing"}
+      - {label: "OBS: global and scene audio", url: "https://obsproject.com/kb/audio-sources"}
+      - {label: "OBS: multiple audio tracks", url: "https://obsproject.com/kb/multiple-audio-track-recording-guide"}
+      - {label: "NOALBS: automatic switching and privacy scenes", url: "https://docs.noalbs.com/guides/switching/"}
 
   - id: receiver
     checked: 2026-11-21
@@ -525,17 +532,17 @@ answers:
     checklist:
       - "OBS source set to the receiver's address, not the phone's."
       - "A source made for IRL, which reconnects on its own."
-      - "A BRB scene."
+      - {id: silent-break, text: "A BRB scene for drops and a separate, silent scene for breaks."}
       - "Scene switcher set to the receiver's stats URL."
       - "One tool in charge of automatic scene changes for this feed."
-      - "Test: cut the feed, see BRB, and see the stream come back."
+      - {id: check-return, text: "Private test: cut the feed, see BRB, then check picture and sound when the feed returns."}
     blocks:
       - title: In OBS
         before:
           - "Add the receiver's address to OBS as a source, not the phone's."
           - "! After a dropout, OBS's own media source can glitch or lose audio sync until you restart it. A source made for IRL, such as {obs-irl-source} or {smooth-media-source} (Windows), reconnects on its own."
           - A scene switcher like {noalbs-tool} shows your BRB scene when the bitrate drops, and switches back when it recovers.
-          - Make a BRB scene, then cut a test feed to check the switch away and back.
+          - 'In a private test, stop the phone feed and start it again. Watch the switch to BRB and back. For breaks, <a href="hybrid.html#break">test a separate scene and check the mic</a>.'
           - '! The switcher reads the receiver''s <a class="gl" href="glossary.html#stats-url">stats URL</a>, which isn''t the address OBS plays.'
           - "! Give one tool control of automatic scene changes for this feed."
       - title: Hosted drop protection
