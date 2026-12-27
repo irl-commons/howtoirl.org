@@ -139,6 +139,8 @@ body {
   overflow-wrap: break-word;
 }
 img, svg { display: block; max-width: 100%; height: auto; }
+.day-art { display: var(--day-art); mix-blend-mode: multiply; }
+.night-art { display: var(--night-art); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; border-radius: 2px; }

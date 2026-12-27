@@ -168,8 +168,8 @@ test('Home leads to the phone setup and checklist, followed by fixes, upgrades a
   [['fix','Live and stuck?'],['improve','Improve your setup'],['learn','Learn more']]);
  assert.ok(home.includes('id="start"')&&home.includes('id="grp-start-or-add-something"'));
  assert.ok(!home.includes('class="pager')&&!home.includes('class="steps"'));
- assert.match(home,/<img class="river" src="\/assets\/art\/river.webp" width="\d+" height="\d+" alt=""/);
- assert.equal([...home.matchAll(/<img src="\/assets\/art\/[^"]+" [^>]+loading="lazy" alt=""/g)].length,4);
+ assert.match(home,/<img class="river day-art" src="\/assets\/art\/river\.webp" width="\d+" height="\d+" alt=""/);
+ assert.equal([...home.matchAll(/<img src="\/assets\/art\/[^"]+" class="day-art" [^>]+loading="lazy" alt=""/g)].length,4);
  const learn=home.split('<ul id="sims">')[1].split('</ul>')[0];
  assert.deepEqual([...learn.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),
   ['/cloud','/satellite','/several-cameras','/glossary','/help','/data-plans','/why-bonding','/something-wrong','/protocols','/power','/phone-setup','/action-camera']);
@@ -180,6 +180,17 @@ test('The homepage and app directory explain what is free before listing product
  const apps=docs.get('links.html').split('<main')[1].split('</main>')[0];
  assert.ok(home.split('<ul class="setup-guides">')[0].includes('Our guides are free. We don’t sell anything.'));
  assert.ok(apps.split('id="apps"')[0].includes('We don’t sell anything. Some apps and services listed here cost money.'));
+});
+
+test('Each page explains sales once and links to the open data and source code in the footer',()=>{
+ for(const [name,text] of docs){
+  const de=text.includes('<html lang="de"');
+  const foot=text.slice(text.indexOf('<footer'),text.indexOf('</footer>'));
+  assert.equal(text.split(de?'Wir verkaufen nichts':'We don’t sell anything').length-1,1,name);
+  assert.match(foot,de?/unabhängig.*keine Affiliate-Links/:/independent.*affiliate links/,name);
+  assert.ok(foot.includes('href="https://irlcommons.org/data"'),name);
+  assert.ok(foot.includes('href="https://github.com/irl-commons/howtoirl.org"'),name);
+ }
 });
 
 test('Answer blocks are collapsible, with the first one open; step-by-step answers have no folds', ()=>{

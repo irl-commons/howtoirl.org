@@ -455,6 +455,13 @@ def checklist_html(a: dict, by_id: dict) -> str:
             f'          {body}\n        </div>')
 
 
+def gear_art(name: str, size: int) -> str:
+    """Keep the same space for the drawing in both themes."""
+    attrs = f'width="{size}" height="{size}" loading="lazy" alt=""'
+    return (f'<img src="assets/art/{name}.webp" class="day-art" {attrs}>'
+            f'<img src="assets/art/{name}-night.webp" class="night-art" {attrs}>')
+
+
 def phone_html(a: dict, services: list[dict], by_id: dict) -> str:
     """Keep the phone checklist next to the instructions, or above them on small screens."""
     stamp = stamp_html(a['checked']) if a.get('checked') else ''
@@ -462,8 +469,7 @@ def phone_html(a: dict, services: list[dict], by_id: dict) -> str:
             f'        {answer_toolbar(a)}\n'
             f'        <div class="result-head">\n'
             f'          <div><h2 id="one-phone-h">{esc(a["title"])}</h2><p class="sum">{a["summary"]}</p></div>\n'
-            f'          <img src="assets/art/phone.webp" alt="" width="156" height="156" loading="lazy">\n'
-            f'          <svg class="ill" aria-hidden="true"><use href="#i-phone"/></svg>\n'
+            f'          {gear_art("phone", 156)}\n'
             f'        </div>\n'
             f'        <div class="phone-body">\n'
             f'          {checklist_html(a, by_id)}\n'
@@ -633,8 +639,7 @@ def symptoms_html(cards: list[dict], share: bool) -> str:
 def improve_html(group: dict, home: bool) -> str:
     cards = []
     for c in group['cards']:
-        art = (f'<img src="assets/art/{c["art"]}.webp" width="112" height="112" loading="lazy" alt="">'
-               if home else '') + ui_icon(c['glyph'])
+        art = gear_art(c['art'], 112) if home else ui_icon(c['glyph'])
         cards.append(f'<li><a href="{page(c["to"])}">{art}<span><strong>{esc(c["title"])}{ui_icon("arrow-right")}</strong>'
                      f'{esc(c["text"])}</span></a></li>')
     return (f'<section class="improve" aria-labelledby="improve">\n'

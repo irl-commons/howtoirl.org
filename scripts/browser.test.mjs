@@ -268,6 +268,29 @@ test('A saved theme applies before first paint even when the script is slow',asy
  }finally{await browser.close();await server.close();}
 });
 
+test('Switching themes keeps the same illustrations in place on the homepage and phone guide',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({colorScheme:'light',reducedMotion:'reduce'});
+  const art=()=>page.locator('main img:visible').evaluateAll(async images=>{
+   await document.fonts.ready;
+   return Promise.all(images.map(async img=>{
+    await img.decode();
+    const {x,y,width,height}=img.getBoundingClientRect();
+    return {src:img.getAttribute('src'),x,y,width,height};
+   }));
+  });
+  for(const [path,count] of [['/',5],['/one-phone',1]]){
+   await page.goto(server.origin+path);
+   const day=await art();
+   assert.equal(day.length,count,path);
+   await page.getByRole('button',{name:'Switch to dark theme'}).click();
+   assert.deepEqual(await art(),day.map(image=>({...image,src:image.src.replace('.webp','-night.webp')})),path);
+   await page.getByRole('button',{name:'Switch to light theme'}).click();
+  }
+ }finally{await browser.close();await server.close();}
+});
+
 test('Fix search works by keyboard, dismisses results and opens the selected guide',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{
