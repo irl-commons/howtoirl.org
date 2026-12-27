@@ -13,7 +13,12 @@ const current = href => href === page.name && href !== 'index.html' ? 'page' : u
 <footer class="foot">
   <div class="wrap">
     <div class="foot-about">
-      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>How to IRL</a>
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>How to IRL</a>
+        <span class="beta"><button type="button" class="beta-badge" popovertarget="beta-tip" aria-describedby="beta-tip">Beta</button><span class="beta-tip" id="beta-tip" popover role="tooltip">{de
+          ? <Fragment>Diese Seite ist neu und noch nicht fertig. <a href="contact.html" hreflang="en">Sagen Sie mir, was nicht stimmt</a></Fragment>
+          : <Fragment>This site is new and not complete. Something wrong? <a href="contact.html">Let us know</a></Fragment>}</span></span>
+      </div>
       <p>{de ? 'Kontakt' : 'Contact'}: <a href="mailto:hello@howtoirl.org">hello@howtoirl.org</a> {de ? 'oder' : 'or'} <a href="https://discord.gg/KChVwU6fjk">Discord</a></p>
       <p class="foot-commons" lang={en}>Data from <a href="https://irlcommons.org/">IRL Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="edit" href={edit} title="Suggest an edit to this page"><svg aria-hidden="true"><use href="#i-edit"/></svg><span class="vh">Suggest an edit to this page</span></a></p>
       <div class="foot-sites" lang={en}>

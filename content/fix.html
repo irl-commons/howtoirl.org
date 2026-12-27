@@ -1,16 +1,37 @@
-<div class="wrap page fix-page">
-  <header class="page-head">
-    <h1>Something not working?</h1>
-    <p class="lede">Pick what you see. Each page has the checks in order: follow them yourself, or send the link to whoever helps you.</p>
-  </header>
-
-  <div class="parts">
-    <div class="read">
-      <!--setup:fix-->
-      <section class="fix-more" aria-labelledby="not-listed-h">
-        <h2 id="not-listed-h">Not on the list?</h2>
-        <p><a href="something-wrong.html">Find what broke while you're live</a> follows the stream from the camera to your viewers, one part at a time.</p>
+<div class="fix-page">
+  <div class="help-banner">
+    <img class="night" src="assets/art/night.webp" width="1584" height="528" alt="">
+    <div class="wrap">
+      <h1>Help with <span>IRL streaming</span></h1>
+      <div id="guide-search" role="search" hidden>
+        <svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#ui-search"/></svg>
+        <input type="search" id="guide-query" aria-label="Search guides, apps and terms" placeholder="Search guides, apps and terms" aria-controls="guide-results" aria-keyshortcuts="/" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+        <p id="guide-status" role="status" class="vh"></p>
+        <ul id="guide-results" hidden><!--guide-search:index--></ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="fix-topics">
+      <section aria-labelledby="fix">
+        <div class="hub-heading">
+          <h2 id="fix" data-permalink="no">Fix a live stream</h2>
+          <a class="hub-link" href="something-wrong.html">Other issues <svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#ui-arrow-right"/></svg></a>
+        </div>
+        <!--setup:symptoms-->
+      </section>
+      <section class="phone-intro" aria-labelledby="first-stream">
+        <span><svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#ui-smartphone"/></svg>First stream</span>
+        <h2 id="first-stream" data-permalink="no">Start with one phone</h2>
+        <p>Choose an app, connect your channel and test your stream in private.</p>
+        <div class="first-actions"><!--setup:phone-links--></div>
       </section>
     </div>
+    <div id="every-time-h"><!--setup:improve--></div>
+    <section class="learn-more" aria-labelledby="not-listed-h">
+      <h2 id="not-listed-h">Still stuck?</h2>
+      <p><a href="something-wrong.html">Find what broke while you're live</a> follows the stream from the camera to your viewers, one part at a time.</p>
+    </section>
   </div>
 </div>

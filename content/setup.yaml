@@ -40,10 +40,8 @@
 # label: ...}` goes to a page that is no answer.
 # `back: history` says "Back" and returns to the answer the visitor came from, or to the cards.
 #
-# A group on Home has a title and cards. `id` sets the heading's id, so links and the top navigation keep
-# working when the title changes; without it the id comes from the title. `more: {href, label}` is one link under
-# the cards.
-#
+# Home and Fix share the symptoms and featured setup guides. The icon field is for
+# link previews, glyph names a symbol in assets/icons.svg, and art selects a WebP illustration.
 # hold_back keeps a catalogue service out of every block on these pages, with the reason. Use it when
 # the site can't point to a public page for what the catalogue says, and take it out once it can.
 
@@ -51,32 +49,24 @@ hold_back:
   belabox-cloud-stream-servers: Its features are only described behind a login; no public BELABOX page lists them yet.
 
 groups:
-  - title: Start or add something
+  - id: fix
     cards:
-      - {to: one-phone, icon: s-new, title: Not started yet, text: Start with one phone}
-      - {to: hybrid, icon: s-hybrid, title: Desk and away, text: Hybrid streaming}
-      - {to: better-picture, icon: s-camera, title: A better picture, text: A DSLR or other camera}
-      - {to: several-cameras, icon: s-multicam, title: Several cameras, text: Mixed in one scene}
-  - title: Improve your setup
-    id: improve
+      - {to: picture-frozen, glyph: monitor-pause, title: Picture frozen}
+      - {to: no-sound-or-alerts, glyph: volume-x, title: No sound or alerts}
+      - {to: live-not-on-platform, glyph: eye-off, title: Nobody sees my stream}
+      - {to: second-link-idle, glyph: wifi-off, title: Second connection idle}
+  - id: improve
+    title: Improve your setup
     cards:
-      - {to: second-network, icon: s-crowd, title: The signal drops, text: "Crowds, trains, weak spots"}
-      - {to: more, icon: s-hot, title: The phone gives up, text: Heat or an empty battery}
-      - {to: cloud, icon: s-home, title: My home setup fails, text: "PC, power or internet"}
-      - {to: satellite, icon: s-far, title: No signal at all, text: Far from cell towers}
-  - title: "Trying to stream, but something's not working?"
-    id: fix
-    style: symptoms
+      - {to: second-network, art: hotspot, glyph: signal, title: Signal drops, text: Add a second network}
+      - {to: more, art: battery, glyph: battery-charging, title: Battery runs out, text: Keep your phone going}
+      - {to: better-picture, art: camera, glyph: camera, title: Better picture, text: Connect a camera}
+      - {to: hybrid, art: desktop, glyph: monitor-smartphone, title: Hybrid streaming, text: Combine phone and desktop}
+  - id: learn
     cards:
-      - {to: live-not-on-platform, title: "Phone says live, nobody sees it"}
-      - {to: picture-frozen, title: Picture frozen}
-      - {to: no-sound-or-alerts, title: No sound or alerts}
-      - {to: second-link-idle, title: Second phone or SIM idle}
-  - title: Learn more
-    id: learn
-    style: learn
-    anchor: sims  # old links to the removed "How to pick data plans and SIMs" note land here
-    cards:
+      - {to: cloud, title: Home setup fails, text: "PC, power or internet"}
+      - {to: satellite, title: No mobile coverage, text: Far from cell towers}
+      - {to: several-cameras, title: Several cameras, text: Mixed in one scene}
       - {href: glossary.html, icon: i-book, title: Glossary, text: IRL terms explained}
       - {href: help.html, icon: i-help, title: Help, text: Guides and app support}
       - {href: data-plans.html, icon: i-network, title: Data plans and SIMs, text: Upload speed and data use}
@@ -133,42 +123,46 @@ answers:
   - id: one-phone
     checked: 2026-11-21
     icon: i-phone
-    title: One phone is enough
-    summary: "A phone with a streaming app has everything a stream needs: camera, mic, mobile data and the app that sends it. Start with it, and add parts only when something stops working."
+    back: {href: help.html#guides, label: All guides}
+    title: Set up your phone
+    summary: Your phone has a camera, mic and mobile data. Add a streaming app to go live.
     checklist:
-      - "Streaming app installed, and logged in to your platform or set up with the stream address and key."
-      - "On YouTube: live streaming switched on at least a day before."
-      - "Test stream at home with Wi-Fi off, watched on a second device."
-      - "Phone charged, and a power bank with you."
-      - "Data left on your plan for the hours you'll stream."
-      - "Mic plugged in, and the phone still charges with it."
+      - Connect the app to your channel.
+      - If you use YouTube, turn on live streaming a day ahead.
+      - Test with Wi-Fi off and watch on another device.
+      - Charge your phone and power bank.
+      - Check your remaining mobile data.
+      - Make sure the phone still charges with the mic plugged in.
+    layout: steps
     blocks:
-      - title: Your first stream
-        ordered: true
-        before:
-          - "Install a streaming app from the list below. Log in to your platform in the app, or copy the stream address and stream key from the platform's creator dashboard."
-          - "! Keep the stream key secret. Anyone who has it can go live on your channel."
-          - "! On YouTube, switch on live streaming a day early. The first time can take up to 24 hours."
-          - Test at home with Wi-Fi off, and watch on a second device.
-      - title: Streaming apps
-        open: true
-        count: [app, apps]
+      - title: Pick a streaming app
         select: [{class: phone-app}]
         split: [ios, android]
+        # Show one example per platform, with the other matches under it.
+        examples: {ios: moblin, android: irl-pro}
         notes:
-          moblin: free, for iPhone and iPad. It can bond several connections into one stream.
-          irl-pro: an Android streaming app that can bond several connections. The maker's product page lists a free bonding service and gives no usage limits for it.
+          moblin: is free for iPhone and iPad. It can use two networks at once.
+          irl-pro: can use two networks at once. Its maker lists a free bonding service.
           lifestreamer: an Android app that works with USB cameras, can bond several connections, and can use spare phones running Moblink.
           tvu-go: one phone app that combines mobile data, Wi-Fi and other phones' connections, by subscription.
+      - title: Connect your channel
+        pre: Sign in to your platform in the app. If it asks for a stream address and key, copy them from your creator dashboard.
+        before:
+          - "! <strong>Keep the stream key secret.</strong> Anyone who has it can go live on your channel."
+          - "! On YouTube, switch on live streaming a day early. The first time can take up to 24 hours."
+      - title: Run a private test
+        pre: Turn Wi-Fi off so your phone uses mobile data. Watch the test on a second device and check the picture and sound.
+        after:
+          - '<a href="phone-setup.html#private-test">How to test in private</a>'
       - title: Good to have
-        open: true
+        sub: true
         before:
           - A power bank, in case your phone runs empty.
           - "! Unplug it when the phone gets hot: charging adds heat."
           - "Try clipping a wireless mic close to your mouth if your voice gets lost in crowd noise. Use a wind cover outdoors."
           - "! If the mic receiver plugs into your phone's charging port, check that it can pass power through to the phone while you stream."
     side:
-      - next: '<strong>Check your data plan.</strong> An hour at 6 Mbit/s uses about 2.7 GB: <a href="data-plans.html">Data plans and SIMs</a>.'
+      - next: '<strong>How much data will I use?</strong> At 6 Mbit/s, an hour of streaming uses about 2.7 GB. <a href="data-plans.html#calculator">Calculate data use</a>'
       - else: '<strong>Choose something else when</strong> crowds, long days or heat end your streams: <a href="#second-network">add a second network</a>, or <a href="#more">think about a backpack</a>.'
       - next: '<strong>Step by step:</strong> <a href="phone-setup.html">How to IRL stream with your phone</a>, with a private test before you go public.'
     sources:
@@ -581,13 +575,14 @@ answers:
     side:
       - else: '<strong>Choose something else when</strong> you only lose signal in crowds or weak spots: <a href="#second-network">a second network</a> is the smaller step.'
 
-  # "Trying to stream, but something's not working?": the four questions asked most, each a few checks in the order worth trying.
+  # Live fixes. Use steps for checks in order, or branches when the preview tells you which check applies.
   - id: live-not-on-platform
     dir: fix
-    back: {href: fix.html, label: All problems}
+    back: {href: fix.html, label: All fixes}
     icon: a-chain
-    title: "Live in the app, but nobody sees it"
-    summary: 'Your app may not send to the platform itself. Often it sends to a <a class="gl" href="glossary.html#hub">hub</a> first: a receiver, a cloud OBS or OBS at home. Then the hub goes live on the platform, with its own start.'
+    preview: eye-off
+    title: Nobody sees my stream
+    summary: 'Your app says it’s live, but your channel is offline. If your app sends to a <a class="gl" href="glossary.html#hub">hub</a> like OBS, the hub needs to go live too.'
     layout: steps
     blocks:
       - title: Find out where your app sends
@@ -603,9 +598,6 @@ answers:
       - title: Watch what arrives
         before:
           - "Run a short test and watch the platform's own dashboard. It shows whether a stream arrives."
-    after:
-      - "Still stuck? Before you ask for help, note your app and its version, your phone, the network and the time it happened. Blank out your stream key in screenshots."
-      - 'To check every part, from the camera to the platform: <a href="something-wrong.html">Find what broke while you''re live</a>.'
     sources:
       - {label: "IRLToolkit: Cloud OBS quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart"}
       - {label: "IRLToolkit: NoDrop quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart"}
@@ -613,34 +605,40 @@ answers:
 
   - id: picture-frozen
     dir: fix
-    back: {href: fix.html, label: All problems}
+    back: {href: fix.html, label: All fixes}
     icon: s-camera
-    title: "The picture froze, but you're still live"
-    summary: "Something between the camera and your viewers stopped while the stream kept going. Find out which part: the camera's link to the phone, or the feed into OBS."
-    layout: steps
+    preview: pause
+    title: Picture frozen
+    summary: Is the picture still moving in the preview on your phone?
+    layout: branches
     blocks:
-      - title: Look at the preview on the phone
+      - title: No, it’s frozen too
+        icon: pause
+        pre: The camera or its link to your phone may have stopped sending video.
+        prompt: Using a Wi-Fi camera?
         before:
-          - "Frozen there too: the camera or its link to the phone stopped. With a Wi-Fi camera, bring it closer to the phone and restart the camera's live mode."
-          - "Moving on the phone: the phone and the camera are fine. Look further along."
-      - title: Look at the feed into OBS
+          - Move it closer to the phone and restart the camera’s live mode.
+        go: {href: action-camera.html#wifi, label: Check the camera connection}
+      - title: Yes, it’s moving
+        icon: play
+        pre: Check the feed into OBS. If the receiver still gets video, the OBS source may be stuck.
+        prompt: Using NOALBS?
         before:
-          - "If your receiver shows the stream arriving, the source in OBS is what's stuck."
-          - 'In NOALBS, press Fix feed or type !fix in chat. It reconnects the media sources in the scene on air. See <a class="gl" href="glossary.html#fix-feed">fix feed</a>.'
-          - "! OBS's own media source can stay stuck after a dropout. A source made for IRL, such as {obs-irl-source} or {smooth-media-source} (Windows), reconnects on its own."
+          - 'Press <a class="gl" href="glossary.html#fix-feed"><strong>Fix feed</strong></a> or type <code>!fix</code> in chat to reconnect the live scene’s media sources.'
+        go: {href: '#into-obs', label: Check the feed into OBS}
     after:
-      - "Still stuck? Before you ask for help, note your app and its version, your phone, the network and the time it happened. Blank out your stream key in screenshots."
-      - 'To check every part, from the camera to the platform: <a href="something-wrong.html">Find what broke while you''re live</a>.'
+      - "! OBS's own media source can stay stuck after a dropout. A source made for IRL, such as {obs-irl-source} or {smooth-media-source} (Windows), reconnects on its own."
     sources:
       - {label: "NOALBS: troubleshooting", url: "https://docs.noalbs.com/guides/troubleshooting/"}
       - {label: "OBS IRL Source README", url: "https://github.com/irlserver/obs-irl-source"}
 
   - id: no-sound-or-alerts
     dir: fix
-    back: {href: fix.html, label: All problems}
+    back: {href: fix.html, label: All fixes}
     icon: s-silent
-    title: "No sound, or the alerts are gone"
-    summary: 'The picture is fine, so follow the sound from where it starts: the mic, then your app, then OBS. Alerts are web pages inside OBS, and they only play while they are loaded.'
+    preview: volume-x
+    title: No sound or alerts
+    summary: 'Follow the sound from your mic to your app, then to OBS. If only alerts are missing, skip to the last check.'
     layout: steps
     blocks:
       - title: Check the mic
@@ -656,9 +654,6 @@ answers:
           - 'Alerts are a <a class="gl" href="glossary.html#browser-source">browser source</a> in OBS. It has to be in the scene that''s live, and visible.'
           - '! With "Shutdown source when not visible" on, OBS unloads the page while the source is hidden or in another scene. It''s off by default.'
           - 'To reload the alerts each time a scene goes live, switch on "Refresh browser source when scene becomes active". It''s off by default too.'
-    after:
-      - "Still stuck? Before you ask for help, note your app and its version, your phone, the network and the time it happened. Blank out your stream key in screenshots."
-      - 'To check every part, from the camera to the platform: <a href="something-wrong.html">Find what broke while you''re live</a>.'
     sources:
       - {label: "Moblin: scene settings (source code)", url: "https://github.com/eerimoq/moblin/blob/main/Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift"}
       - {label: "OBS IRL Source README", url: "https://github.com/irlserver/obs-irl-source"}
@@ -666,9 +661,10 @@ answers:
 
   - id: second-link-idle
     dir: fix
-    back: {href: fix.html, label: All problems}
+    back: {href: fix.html, label: All fixes}
     icon: i-network
-    title: "Nothing is going out over the second connection"
+    preview: wifi-off
+    title: Second connection idle
     summary: "A connection can be on and still send none of your stream. Either your app isn't bonding over that connection, or your receiver can't be reached over it."
     layout: steps
     blocks:
@@ -683,9 +679,6 @@ answers:
           - "! Your app can stop using a connection when the receiver stops answering on it. BELABOX waits about 4 to 5 seconds; other apps can wait a different time."
           - 'A hotspot from an Android phone: in Moblin, turn off <a class="gl" href="glossary.html#big-packets">Big packets</a> in the stream''s SRT settings. Moblin notes that some Android hotspots don''t work with them.'
           - "A spare phone with Moblink: turn off energy saving on that phone, and allow Moblink's notifications."
-    after:
-      - "Still stuck? Before you ask for help, note your app and its version, your phone, the network and the time it happened. Blank out your stream key in screenshots."
-      - 'To check every part, from the camera to the platform: <a href="something-wrong.html">Find what broke while you''re live</a>.'
     sources:
       - {label: "SRTLA sender (source code)", url: "https://github.com/BELABOX/srtla/blob/main/srtla_send.c"}
       - {label: "Moblin: SRT settings (source code)", url: "https://github.com/eerimoq/moblin/blob/main/Moblin/View/Settings/Streams/Stream/Srt/StreamSrtSettingsView.swift"}

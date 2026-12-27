@@ -8,6 +8,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 import setup as setup_answers
 import share
 import category
+import guide_search
 pkg=ROOT/'node_modules/@irl-commons/data'
 data={k:json.loads((pkg/'data'/f'{k}.json').read_text())[k] for k in ['words','services','guides','standards']}
 cfg=json.loads((ROOT/'site.json').read_text())
@@ -22,11 +23,11 @@ setup,found=setup_answers.check(pkg)
 r.HELP_OWN[:]=setup_answers.help_pages(setup)
 if found:
  sys.exit('content/setup.yaml does not match IRL Commons:\n  '+'\n  '.join(found))
-# Each page's category (fix, guide or tip; scripts/category.py), for its badge, Home's groups and Help's Guides tab.
+# Each page's category (fix, guide or tip; scripts/category.py), for its badge and Help's Guides tab.
 authored_meta=setup_answers.load_yaml(ROOT/'src/pages.yaml')
 answer_meta=setup_answers.answer_meta(setup)
-cats=category.table([{'name':n,**m} for n,m in authored_meta.items()]+answer_meta)
-setup_answers.CATEGORY.update(cats)
+authored=[{'name':n,**m} for n,m in authored_meta.items()]
+cats=category.table(authored+answer_meta)
 def help_badges(body):
  # Help's Guides tab mixes guides and fixes, so each of the site's own rows shows its badge.
  return re.sub(r'<span class="tx"><a class="tt" href="([^"]+)">',lambda m: m[0].replace('<span class="tx">','<span class="tx">'+category.badge(cats[m[1]])) if m[1] in cats else m[0],body)
@@ -61,13 +62,15 @@ for src in sorted((ROOT/'content').rglob('*.html')):
  body=src.read_text()
  if '<!--tips-->' in body:
   body=body.replace('<!--tips-->',tips_html())
- body=setup_answers.fill(body,setup,data['services'])
+ body=setup_answers.fill(body,setup,home=src==ROOT/'content/index.html')
  body=r.fill_words(body,glossary_words)
  body=r.fill_standards(body,data['standards'],data['services'],data['words'])
  body=r.fill_services(body,data['services'])
  body=r.fill_calc(body,r.datause.load_model())
  body=setup_answers.stamp_sections(body)
  name=src.relative_to(ROOT/'content').as_posix()
+ if name=='fix.html':
+  body=body.replace('<!--guide-search:index-->',guide_search.index(authored+answer_meta,glossary_words,data['services']))
  if name=='help.html':
   body=help_badges(body)
  rendered[name]=category.head(finish(body),cats.get(name))
@@ -82,7 +85,6 @@ for name,body in answer_pages.items():
 (ROOT/'.generated/answer-pages.json').write_text(json.dumps(answer_meta,ensure_ascii=False))
 # Every page gets its link preview tags and share image (scripts/share.py, src/components/Head.astro,
 # scripts/share-images.mjs).
-authored=[{'name':n,**m} for n,m in authored_meta.items()]
 (ROOT/'.generated/share.json').write_text(json.dumps(share.manifest(authored+answer_meta,rendered,setup,cfg),ensure_ascii=False,indent=1))
 # The sitemap lists every page in site.json.
 (ROOT/'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

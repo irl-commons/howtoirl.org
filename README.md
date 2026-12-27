@@ -81,9 +81,13 @@ its page, or when an image is used by no page, and the build stops when text wou
 
 Each page is a fix (`fix/`), a tip (`tips/`) or a guide (an answer page, or a page under Help), or none of them
 (`scripts/category.py`; `category:` in `src/pages.yaml` overrides). Its badge shows above the h1 and on its share
-card. A Home group whose cards share a category shows the badge once in its heading and the colour as an edge on its
-cards; Help's Guides tab shows it on each of the site's own rows. The colours are the `--cat-*` custom properties in
-`public/assets/style.css`, in light and dark, and always come with the label and glyph.
+card. The phone setup and individual fixes keep the page badge available to screen readers.
+The Guides tab on Help shows the badge on each of the site's own rows. The colours are the `--cat-*`
+custom properties in `src/styles/site.css` for both light and dark themes.
+
+Home and Fix share their list of live problems and setup guides from `content/setup.yaml`.
+The Fix search index comes from page metadata, apps with support links and the published glossary
+(`scripts/guide_search.py`). Search runs in the browser. The guide links work without JavaScript.
 
 Edit prose in `content/` and each page's title, description, language and pager
 link in `src/pages.yaml`. The head, header with the site navigation, drawings,

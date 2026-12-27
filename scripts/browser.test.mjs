@@ -268,6 +268,48 @@ test('A saved theme applies before first paint even when the script is slow',asy
  }finally{await browser.close();await server.close();}
 });
 
+test('Fix search works by keyboard, dismisses results and opens the selected guide',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:phone.width,height:phone.height}});
+  page.setDefaultTimeout(5000);
+  await page.goto(server.origin+'/fix');
+  const input=page.getByRole('searchbox');
+  const results=page.locator('#guide-results');
+  await page.keyboard.press('/');
+  assert.equal(await input.evaluate(el=>document.activeElement===el),true);
+  await input.fill('audio');
+  await input.press('ArrowDown');
+  assert.equal(await results.locator('a:focus').getAttribute('href'),'/fix/no-sound-or-alerts');
+  await page.keyboard.press('Escape');
+  assert.equal(await results.isVisible(),false);
+  assert.equal(await input.evaluate(el=>document.activeElement===el),true);
+  await input.fill('zzzzzz');
+  assert.match(await results.innerText(),/No matches/);
+  await input.fill('frozen');
+  await input.press('Enter');
+  await page.waitForURL(server.origin+'/fix/picture-frozen');
+ }finally{await browser.close();await server.close();}
+});
+
+test('On a phone, the home checklist link opens the list above the setup steps',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:phone.width,height:phone.height}});
+  page.setDefaultTimeout(5000);
+  const list=page.locator('#one-phone-before-you-go-live');
+  await page.goto(server.origin+'/one-phone');
+  assert.equal(await list.evaluate(el=>el.open),false);
+  await page.goto(server.origin);
+  await page.locator('a[href="/one-phone#one-phone-before-you-go-live"]').click();
+  await list.getByRole('checkbox').first().check();
+  assert.equal(await list.evaluate(el=>el.open),true);
+  assert.equal(await list.getByRole('progressbar').evaluate(el=>el.value),1);
+  await list.locator('summary').click();
+  assert.equal(await list.evaluate(el=>el.open),false);
+ }finally{await browser.close();await server.close();}
+});
+
 test('Go-live ticks persist per answer, then clear from the existing storage key',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{
