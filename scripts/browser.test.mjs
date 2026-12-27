@@ -326,6 +326,21 @@ test('Help ranks matching tips and guides, supports app filters and restores edi
  }finally{await browser.close();await server.close();}
 });
 
+test('On desktop, guide search stays level with the Help tabs when results run out',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:desktop.width,height:desktop.height}});
+  page.setDefaultTimeout(4000);
+  await page.goto(server.origin+'/help');
+  await page.locator('#t-guides').click();
+  await page.locator('#gq').fill('zzzzzz');
+  assert.ok(await page.locator('#gnone').isVisible());
+  const tabs=await page.locator('.help-rail .tabs').boundingBox();
+  const search=await page.locator('#gq').boundingBox();
+  assert.equal(search.y,tabs.y);
+ }finally{await browser.close();await server.close();}
+});
+
 test('Fix search works by keyboard, dismisses results and opens the selected guide',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{
