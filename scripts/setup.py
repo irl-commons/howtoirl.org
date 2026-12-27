@@ -158,7 +158,14 @@ def problems(setup: dict, services: list[dict], allowed: dict[str, set]) -> list
 
 
 def texts(setup: dict):
+    def check_texts(check):
+        yield check['text']
+        for child in check.get('choices', {}).values():
+            yield from check_texts(child)
+
     for a in setup['answers']:
+        if 'check' in a:
+            yield from check_texts(a['check'])
         yield from a.get('before', [])
         yield from a.get('after', [])
         for b in a.get('blocks', []):
@@ -493,6 +500,20 @@ def fix_branches(a: dict, by_id: dict) -> str:
     return '<div class="fix-branches">' + '\n'.join(cards) + '</div>'
 
 
+def guided_check(check: dict, by_id: dict, key: str = 'check', group: str = '') -> str:
+    """Native disclosures keep one answer open per question, even without script.
+    Stable ids let a helper link to a specific answer via the site's normal fold handling."""
+    if not re.fullmatch(r'[a-z][a-z0-9-]*', key) or (group and not check.get('label')):
+        raise ValueError(f'Invalid guided check id or label: {key}')
+    name = f' name="{group}"' if group else ''
+    body = link_services(check['text'], by_id)
+    children = ''.join(guided_check(child, by_id, child_id, key)
+                       for child_id, child in check.get('choices', {}).items())
+    return (f'<details class="more fold" id="{key}"{name}>'
+            f'<summary>{esc(check.get("label", "Check one step at a time"))}</summary>'
+            f'<p>{body}</p>{children}</details>')
+
+
 def fix_detail_html(a: dict, services: list[dict], by_id: dict) -> str:
     aid = a['id']
     checks = (fix_branches(a, by_id) if a.get('layout') == 'branches'
@@ -511,6 +532,7 @@ def fix_detail_html(a: dict, services: list[dict], by_id: dict) -> str:
             <svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 24 11 4 M16 29 32 17 M21 41 39 40"/></svg>
           </div>
         </div>
+        <div class="fix-checks">{guided_check(a["check"], by_id)}</div>
         {checks}
         <div class="fix-follow">
           <h3>Still stuck?</h3>

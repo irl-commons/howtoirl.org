@@ -314,6 +314,7 @@ assert 'is tagged camera-in, but no block' in run(lambda s, sv: next(x for x in 
 assert 'note for "irlplus-cast", which this block no longer selects' in run(lambda s, sv: next(x for x in sv if x['id'] == 'irlplus-cast')['tags'].remove('camera-in'))
 assert 'no such service' in run(lambda s, sv: block(s, 'better-picture', 'In a backpack').update(pre='{no-such-app}'))
 answer = lambda s, aid: next(a for a in s['answers'] if a['id'] == aid)
+assert 'no such service' in run(lambda s, sv: answer(s, 'picture-frozen')['check']['choices']['moving'].update(text='{no-such-app}'))
 assert 'back link to #nowhere, which is no answer' in run(lambda s, sv: answer(s, 'build').update(back={'to': 'nowhere', 'label': 'Nowhere'}))
 assert 'back is "#more"' in run(lambda s, sv: answer(s, 'build').update(back='#more'))
 assert 'jumps to #nowhere' in run(lambda s, sv: block(s, 'hybrid', 'Pick where the hub runs')['choose'][0]['go'].update(href='#nowhere'))
@@ -512,6 +513,15 @@ test('The glossary publishes exactly the selected words, independently of packag
  const links=[...text.matchAll(/<li data-for="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual([...entries].sort(),[...config.glossaryWords].sort());
  assert.deepEqual([...links].sort(),[...config.glossaryWords].sort());
+});
+
+test('Each fix gives a guided route and keeps the full checks in the page',()=>{
+ for(const id of FIX) {
+  const page=docs.get('fix/'+id+'.html');
+  assert.match(page,/<details class="more fold" id="check"><summary>Check one step at a time<\/summary>/);
+  assert.ok(page.match(/name="check"/g).length>=2,id);
+  assert.ok(page.includes('Still stuck?'),id);
+ }
 });
 
 test('Every answer has its own page, title, description and share image; old home links still land', async()=>{

@@ -315,6 +315,40 @@ test('Fix search works by keyboard, dismisses results and opens the selected gui
  }finally{await browser.close();await server.close();}
 });
 
+test('Guided fixes work with and without script on a small phone',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try {
+  for (const javaScriptEnabled of [true,false]) {
+   const page=await browser.newPage({javaScriptEnabled, viewport:{width:320,height:640}});
+   page.setDefaultTimeout(4000);
+   const scenarios=[
+    ['fix/picture-frozen',['check','moving','via-hub','hub-frozen'],/bitrate alone/],
+    ['fix/no-sound-or-alerts',['check','voice','silent-meter'],/USB webcam/],
+    ['fix/live-not-on-platform',['check','missing','direct'],/test mode/],
+    ['fix/second-link-idle',['check','listed','zero'],/private test/],
+   ];
+   for (const [path,ids,expected] of scenarios) {
+    await page.goto(server.origin+'/'+path);
+    for(const id of ids) await page.locator('#'+id+' > summary').click();
+    const result=page.locator('#'+ids.at(-1)+' > p');
+    assert.ok(await result.isVisible(),path);
+    assert.match(await result.innerText(),expected);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=320),path);
+    if(path==='fix/picture-frozen'){
+     await page.locator('#direct > summary').click();
+     assert.equal(await result.isVisible(),false);
+     assert.match(await page.locator('#direct > p').innerText(),/platform preview/);
+    }
+   }
+   if(javaScriptEnabled){
+    await page.goto(server.origin+'/fix/picture-frozen#hub-moving');
+    assert.ok(await page.locator('#hub-moving > p').isVisible());
+   }
+   await page.close();
+  }
+ }finally{await browser.close();await server.close();}
+});
+
 test('On a phone, the home checklist link opens the list above the setup steps',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{

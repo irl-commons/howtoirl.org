@@ -8,6 +8,8 @@
 #   notes:  optional, one line per service id, used instead of the catalogue description
 #           in this block only. A note starting with "'s" follows the name directly.
 #           {service-id} in any text becomes a link to that service.
+#   check: a question with choices for live troubleshooting. Each choice has a stable
+#          fragment id, a label, text and optional follow-up choices.
 #   before / after: plain lines above or below the services.
 # The build fails on a key or value IRL Commons doesn't know, on a tagged service that no
 # block with that tag picks up, and on a note for a service the block no longer selects.
@@ -581,22 +583,44 @@ answers:
     icon: a-chain
     preview: eye-off
     title: Nobody sees my stream
-    summary: 'Your app says it’s live, but your channel is offline. If your app sends to a <a class="gl" href="glossary.html#hub">hub</a> like OBS, the hub needs to go live too.'
+    summary: 'Your app can be sending to a <a class="gl" href="glossary.html#hub">hub</a> like OBS while the channel is offline. Check where the picture stops before you start another output.'
+    check:
+      text: Does your platform’s dashboard show fresh video on the right channel?
+      choices:
+        arriving:
+          label: Yes, the picture moves
+          text: 'Check the audience setting. A private stream or a preview can receive video without showing it publicly. Keep it private if you’re testing. Ready to broadcast? Check the scene and sound before you go live.'
+        missing:
+          label: No video arrives
+          text: Where does your phone send the video?
+          choices:
+            direct:
+              label: Straight to the platform
+              text: 'Check the channel and the upload rate in the app. On Twitch, check for <a href="tips/twitch-test-mode.html">bandwidth test mode</a>. Keep the key off screen. Only leave test mode when you mean to broadcast.'
+            via-hub:
+              label: Through OBS or a cloud hub
+              text: 'Look for motion in the hub. No picture there? <a href="something-wrong.html#where-to-look">Trace the incoming feed</a>. If it moves, check whether the hub is sending to the intended channel. Starting its output can put you on air.'
+            destination:
+              label: I’m not sure
+              text: 'Check the <a href="phone-setup.html#where-it-sends">destination in the app</a> privately. Ask your helper which device sends to the platform. Keep the address and key to yourself.'
+        viewer:
+          label: I can only see the public channel
+          text: 'Ask a second viewer to open the channel in a fresh player. If neither sees you, ask whoever runs the stream to check where the picture stops.'
     layout: steps
     blocks:
       - title: Find out where your app sends
         before:
-          - "Look at the address in your app's stream settings. Is it your platform's, or your hub's?"
+          - "Keep settings off camera and out of screen shares. Is the destination your platform or a hub?"
           - "Straight to the platform: compare the server address and stream key with the ones in the platform's dashboard."
           - "! Keep the stream key secret, also in screenshots you send for help."
-      - title: Start the hub
+      - title: If you use a hub, check its output
         before:
-          - "OBS, at home or on a server: press Start Streaming."
+          - "Only start the output when you want to go public. Check the scene, mic and channel first. In OBS, use Start Streaming."
           - "A cloud service: start its output too. IRLToolkit's Cloud OBS has a Start button, and NoDrop starts with the /startstream command."
           - "! A cloud destination switches itself off after the platform refuses it, for example after you changed your stream key. Fix the key, then switch the destination back on."
       - title: Watch what arrives
         before:
-          - "Run a short test and watch the platform's own dashboard. It shows whether a stream arrives."
+          - "Check the dashboard, then ask a viewer to confirm they see fresh video and hear you on the channel."
     sources:
       - {label: "IRLToolkit: Cloud OBS quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart"}
       - {label: "IRLToolkit: NoDrop quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart"}
@@ -609,6 +633,39 @@ answers:
     preview: pause
     title: Picture frozen
     summary: Is the picture still moving in the preview on your phone?
+    check:
+      text: Wave at the camera. After the usual delay, where does the wave stop?
+      choices:
+        preview:
+          label: I can’t see it on my phone
+          text: Which camera are you using?
+          choices:
+            phone-camera:
+              label: The phone camera
+              text: 'Check the selected camera. If the phone is hot, <a href="#more">move it into shade</a>. Restarting the app interrupts the feed.'
+            external-camera:
+              label: A separate camera
+              text: 'Check the camera’s screen and power. Keep cables and Wi-Fi connected until you know <a href="action-camera.html#usb-or-wifi">which link carries the picture</a>.'
+        moving:
+          label: I see it on my phone, but viewers don’t
+          text: Where does the picture go next?
+          choices:
+            direct:
+              label: Straight to the platform
+              text: 'Check the upload rate and platform preview. If the wave arrives, ask another viewer to check. If the rate drops, <a href="something-wrong.html#drops">check the connection</a>.'
+            via-hub:
+              label: Through a receiver or OBS
+              text: 'Does the wave reach the hub preview?'
+              choices:
+                hub-moving:
+                  label: Yes, the wave arrives
+                  text: 'Does the scene on air move too? If so, check the hub output and platform dashboard. Ask a viewer to confirm a new wave.'
+                hub-frozen:
+                  label: No, or I only have statistics
+                  text: 'A bitrate alone can’t confirm motion. <a href="something-wrong.html#where-to-look">Compare upload and receiver readings</a> at the same time. Ask a helper to watch the preview.'
+            unknown-route:
+              label: I’m not sure
+              text: 'Ask someone to check the dashboard while you <a href="phone-setup.html#where-it-sends">identify the destination</a>. Keep the address and key private.'
     layout: branches
     blocks:
       - title: No, it’s frozen too
@@ -616,14 +673,14 @@ answers:
         pre: The camera or its link to your phone may have stopped sending video.
         prompt: Using a Wi-Fi camera?
         before:
-          - Move it closer to the phone and restart the camera’s live mode.
+          - Keep Wi-Fi on. Check power and move the camera closer. Restarting interrupts the feed, so wait for a break.
         go: {href: action-camera.html#wifi, label: Check the camera connection}
       - title: Yes, it’s moving
         icon: play
-        pre: Check the feed into OBS. If the receiver still gets video, the OBS source may be stuck.
+        pre: Streaming directly? Check the platform preview. In OBS, compare the feed with the scene on air.
         prompt: Using NOALBS?
         before:
-          - 'Press <a class="gl" href="glossary.html#fix-feed"><strong>Fix feed</strong></a> or type <code>!fix</code> in chat to reconnect the live scene’s media sources.'
+          - 'At a break, press <a class="gl" href="glossary.html#fix-feed"><strong>Fix feed</strong></a> or type <code>!fix</code> in chat to reconnect the live scene’s media sources.'
         go: {href: '#into-obs', label: Check the feed into OBS}
     after:
       - "! OBS's own media source can stay stuck after a dropout. A source made for IRL, such as {obs-irl-source} or {smooth-media-source} (Windows), reconnects on its own."
@@ -637,22 +694,42 @@ answers:
     icon: s-silent
     preview: volume-x
     title: No sound or alerts
-    summary: 'Follow the sound from your mic to your app, then to OBS. If only alerts are missing, skip to the last check.'
+    summary: 'Can viewers hear your voice? If only alerts are missing, go straight to the alerts check.'
+    check:
+      text: What can’t viewers hear?
+      choices:
+        voice:
+          label: My voice, or all sound
+          text: 'Say a short sentence. Does the <a href="tips/watch-the-mic-meter.html">mic meter</a> move with your words?'
+          choices:
+            silent-meter:
+              label: No, it stays still
+              text: 'Check mute and the mic selected in this scene. Using a GoPro as a USB webcam? <a href="action-camera.html#usb-or-wifi">Check which device provides the sound</a>.'
+            active-meter:
+              label: Yes, it moves
+              text: 'Streaming directly? Have a helper listen on the channel with headphones. With OBS, check the source meter and mute button in the live scene first. Speak again and have the helper repeat what they heard.'
+        alerts:
+          label: Only alerts are missing
+          text: 'Can you see the alert? If it appears silently, check its audio in the mixer. If it never appears, check that the alert source is visible in the current scene. Save test alerts for a private rehearsal.'
+        one-viewer:
+          label: Only one viewer reports a problem
+          text: 'Ask another viewer to listen. If they hear you, have the first viewer check the player mute button, device volume and connected headphones before changing anything on stream.'
     layout: steps
     blocks:
       - title: Check the mic
         before:
-          - "Check that the mic is plugged in and picked as the input in your app, and that its level moves when you speak."
+          - 'Hearing an echo? Mute the player on your second device. If viewers still hear two copies, check whether <a href="#several-cameras">two feeds carry the same sound</a>.'
+          - "Speak into the mic. Check that the right input is selected and its level moves with your words."
           - '! A scene can switch to another mic. In Moblin that''s a scene''s Override setting (a <a class="gl" href="glossary.html#mic-override">mic override</a>). Check the mic of the scene you''re in.'
-      - title: Check OBS
+      - title: If you use OBS, check the mixer
         before:
           - "In the audio mixer, check that the source with your stream isn't muted."
-          - "! After a dropout, OBS's own media source can lose the sound until you restart it. A source made for IRL, such as {obs-irl-source}, recovers on its own."
-      - title: Check the alerts
+          - "! After a dropout, OBS's own media source can lose sound. Restarting it interrupts the feed, so wait for a break. A source made for IRL, such as {obs-irl-source}, recovers on its own."
+      - title: Check the alerts in OBS
         before:
-          - 'Alerts are a <a class="gl" href="glossary.html#browser-source">browser source</a> in OBS. It has to be in the scene that''s live, and visible.'
+          - 'If your alerts use a <a class="gl" href="glossary.html#browser-source">browser source</a> in OBS, it has to be in the scene that''s live, and visible.'
           - '! With "Shutdown source when not visible" on, OBS unloads the page while the source is hidden or in another scene. It''s off by default.'
-          - 'To reload the alerts each time a scene goes live, switch on "Refresh browser source when scene becomes active". It''s off by default too.'
+          - 'In a private test, try "Refresh browser source when scene becomes active". It''s off by default too.'
     sources:
       - {label: "Moblin: scene settings (source code)", url: "https://github.com/eerimoq/moblin/blob/main/Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift"}
       - {label: "OBS IRL Source README", url: "https://github.com/irlserver/obs-irl-source"}
@@ -664,18 +741,37 @@ answers:
     icon: i-network
     preview: wifi-off
     title: Second connection idle
-    summary: "A connection can be on and still send none of your stream. Either your app isn't bonding over that connection, or your receiver can't be reached over it."
+    summary: "Leave the working connection on while live. Check whether the second link is missing or just carrying less traffic."
+    check:
+      text: 'Keep the working connection on. Does your app list the second connection under bonding?'
+      choices:
+        absent:
+          label: No, it’s missing
+          text: 'Check that your spare phone or hotspot has signal and mobile data, and that your streaming phone is still connected to it. <a href="phone-setup.html#what-counts">Check what counts as a second connection</a>.'
+        listed:
+          label: Yes, both are listed
+          text: 'Watch <a href="phone-setup.html#see-shares">each connection’s share</a> for a minute. Does any traffic go over the second link?'
+          choices:
+            some-traffic:
+              label: Yes, the share changes
+              text: 'The links can carry different amounts. If viewers still see fresh video, leave the setup alone. Test each link privately later to see if it can carry the stream by itself.'
+            zero:
+              label: It stays at zero
+              text: 'Keep the working link on while live. Later, in a <a href="phone-setup.html#link-test">private test</a>, check each link separately and watch for fresh motion on another device. Keep any camera connection intact.'
+        unsure:
+          label: I can’t see those numbers
+          text: 'Ask your helper to check the receiver statistics. If you only have a combined bitrate, it can’t tell you which link is working. Plan a <a href="phone-setup.html#link-test">private test</a>.'
     layout: steps
     blocks:
       - title: Check that your app bonds
         before:
           - 'Bonding has to be on in your app, and the app should list every connection. A hotspot on its own adds a network, not bonding: see <a href="#second-network">Add a second network</a>.'
-          - "During a test stream, look at each connection's traffic. Zero on one means it isn't helping yet."
+          - "Keep the working link on while live. A brief zero can be temporary. Watch the share over time."
           - 'Where Moblin shows each connection''s share: <a href="phone-setup.html#see-shares">How to IRL stream with your phone</a>.'
-      - title: Check the connection itself
+      - title: Test the second link in private
         before:
-          - "Turn off any VPN on the phone that gives the connection. Your receiver has to be reachable over it."
-          - "! Your app can stop using a connection when the receiver stops answering on it. BELABOX waits about 4 to 5 seconds; other apps can wait a different time."
+          - "Check whether the spare phone can reach the receiver on mobile data. A VPN may change how it connects."
+          - "! Your app can stop using a connection when the receiver stops answering on it. How long that takes varies by app."
           - 'A hotspot from an Android phone: in Moblin, turn off <a class="gl" href="glossary.html#big-packets">Big packets</a> in the stream''s SRT settings. Moblin notes that some Android hotspots don''t work with them.'
           - "A spare phone with Moblink: turn off energy saving on that phone, and allow Moblink's notifications."
     sources:
