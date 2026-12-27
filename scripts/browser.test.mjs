@@ -367,6 +367,26 @@ test('Fix search works by keyboard, dismisses results and opens the selected gui
  }finally{await browser.close();await server.close();}
 });
 
+test('The frozen picture question sits with its answers before the optional walkthrough',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage();
+  for(const viewport of [{width:320,height:640},{width:1280,height:800}]){
+   await page.setViewportSize(viewport);
+   await page.goto(server.origin+'/fix/picture-frozen');
+   await page.evaluate(()=>document.fonts.ready.then(()=>true));
+   const title=await page.locator('.fix-intro h1').boundingBox();
+   const question=await page.locator('.fix-branches > h2').boundingBox();
+   const first=await page.locator('.fix-branch').first().boundingBox();
+   const second=await page.locator('.fix-branch h3').last().boundingBox();
+   const guided=await page.locator('#check').boundingBox();
+   assert.ok(first.y-question.y-question.height < question.y-title.y-title.height);
+   assert.ok(second.y+second.height<=viewport.height);
+   assert.ok(guided.y>=second.y+second.height);
+  }
+ }finally{await browser.close();await server.close();}
+});
+
 test('Guided fixes work with and without script on a small phone',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try {

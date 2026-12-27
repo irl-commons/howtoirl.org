@@ -505,11 +505,11 @@ def fix_branches(a: dict, by_id: dict) -> str:
         go = b['go']
         actions = ''.join(f'<p>{link_services(t, by_id)}</p>' for t in b['before'])
         cards.append(f'<div class="fix-branch">'
-                     f'<h3><span>{ui_icon(b["icon"])}</span>{esc(b["title"])}</h3>'
+                     f'<h4><span>{ui_icon(b["icon"])}</span>{esc(b["title"])}</h4>'
                      f'<p>{link_services(b["pre"], by_id)}</p>'
-                     f'<h4>{esc(b["prompt"])}</h4>{actions}'
+                     f'<h5>{esc(b["prompt"])}</h5>{actions}'
                      f'<a class="fix-next" href="{go["href"]}">{esc(go["label"])}{ui_icon("arrow-right")}</a></div>')
-    return '<div class="fix-branches">' + '\n'.join(cards) + '</div>'
+    return f'<div class="fix-branches"><h3>{a["summary"]}</h3>\n' + '\n'.join(cards) + '</div>'
 
 
 def guided_check(check: dict, by_id: dict, key: str = 'check', group: str = '') -> str:
@@ -528,14 +528,20 @@ def guided_check(check: dict, by_id: dict, key: str = 'check', group: str = '') 
 
 def fix_detail_html(a: dict, services: list[dict], by_id: dict) -> str:
     aid = a['id']
-    checks = (fix_branches(a, by_id) if a.get('layout') == 'branches'
-              else f'<div class="fix-checks">{steps_html(a, services, by_id)}</div>')
+    guided = f'<div class="fix-checks">{guided_check(a["check"], by_id)}</div>'
+    if a.get('layout') == 'branches':
+        # The summary is the question both cards answer. Keep them together.
+        summary = ''
+        checks = f'{fix_branches(a, by_id)}\n        {guided}'
+    else:
+        summary = f'<p class="sum">{a["summary"]}</p>'
+        checks = f'{guided}\n        <div class="fix-checks">{steps_html(a, services, by_id)}</div>'
     notes = item_list([item(t, by_id) for t in a.get('after', [])], mix=True)
     return f'''<section class="step fix" id="{aid}" tabindex="-1" aria-labelledby="{aid}-h">
         {answer_toolbar(a)}
         <div class="fix-intro">
           <h2 id="{aid}-h">{esc(a["title"])}</h2>
-          <p class="sum">{a["summary"]}</p>
+          {summary}
           <div class="fix-phone" aria-hidden="true">
             <div class="fix-screen">
               <img src="assets/art/night.webp" width="312" height="104" alt="">
@@ -544,7 +550,6 @@ def fix_detail_html(a: dict, services: list[dict], by_id: dict) -> str:
             <svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 24 11 4 M16 29 32 17 M21 41 39 40"/></svg>
           </div>
         </div>
-        <div class="fix-checks">{guided_check(a["check"], by_id)}</div>
         {checks}
         <div class="fix-follow">
           <h3>Still stuck?</h3>

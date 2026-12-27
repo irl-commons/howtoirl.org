@@ -73,7 +73,7 @@ def topics(pages: list[dict], groups: list[dict], rendered: dict, services: list
         for anchor in SECTIONS.get(name, {}):
             if f'id="{anchor}"' not in rendered[name]:
                 raise ValueError(f'Search target {name}#{anchor} is missing')
-        headings = re.findall(r'<h[23]\b[^>]*>(.*?)</h[23]>', rendered[name], re.S)
+        headings = re.findall(r'<h[234]\b[^>]*>(.*?)</h[234]>', rendered[name], re.S)
         text = html.unescape(re.sub('<[^>]*>', ' ', ' '.join(h for h in headings if h != 'Still stuck?')))
         terms = ' '.join([p['description'], labels.get(name.removeprefix('fix/'), ''),
                           HINTS.get(name, ''), *SECTIONS.get(name, {}).values(), *(apps[key] for key in APPS.get(name, [])), text])

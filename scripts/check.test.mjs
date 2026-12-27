@@ -611,7 +611,8 @@ test('Each live problem has checks, sources and a way to get more help', ()=>{
   assert.ok(h.includes('<details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://'),id);
   assert.ok(h.includes('Still stuck?')&&h.includes('href="/something-wrong"')&&h.includes('Hide your stream key'),id);
   if(id==='picture-frozen'){
-   assert.ok(h.includes('Is the picture still moving in the preview on your phone?'));
+   assert.match(h,/<div class="fix-branches"><h2>Is the picture still moving in the preview on your phone\?<\/h2>/);
+   assert.match(docs.get('fix.html'),/data-search="[^"]*wi-fi camera[^"]*noalbs[^"]*"><a href="\/fix\/picture-frozen"/);
    const branches=h.split('<div class="fix-branch">').slice(1);
    assert.equal(branches.length,2);
    assert.ok(branches[0].includes('Wi-Fi camera')&&branches[0].includes('href="/action-camera#wifi"'));
