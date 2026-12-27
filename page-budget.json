@@ -63,7 +63,7 @@
   },
   "fix/picture-frozen.html": {
    "html": 29696,
-   "total": 241664
+   "total": 278528
   },
   "fix/no-sound-or-alerts.html": {
    "html": 30720,
@@ -71,10 +71,10 @@
   },
   "fix/second-link-idle.html": {
    "html": 30720,
-   "total": 241664
+   "total": 278528
   },
   "help.html": {
-   "html": 107520,
+   "html": 132096,
    "total": 332800
   },
   "glossary.html": {

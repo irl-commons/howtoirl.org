@@ -291,6 +291,39 @@ test('Switching themes keeps the same illustrations in place on the homepage and
  }finally{await browser.close();await server.close();}
 });
 
+test('Help ranks matching tips and guides, supports app filters and restores editorial order',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  page.setDefaultTimeout(4000);
+  await page.goto(server.origin+'/help#guides');
+  const input=page.locator('#gq');
+  const first=page.locator('#g-own + ul .gi:visible a.tt').first();
+  await input.fill('Can chat hear me on BRB?');
+  assert.equal(await first.getAttribute('href'),'/hybrid#break');
+  await input.fill('I stopped my phone. Am I still live?');
+  assert.equal(await first.getAttribute('href'),'/hybrid#ending');
+  await input.fill('bitra');
+  assert.ok(await page.locator('#h-phone-setup').isVisible());
+  await input.fill('mobl');
+  assert.ok(await page.locator('#h-phone-setup').isVisible());
+  await input.fill('Twitch test');
+  assert.equal(await first.getAttribute('href'),'/tips/twitch-test-mode');
+  await input.fill('no audio');
+  assert.equal(await first.getAttribute('href'),'/fix/no-sound-or-alerts');
+  await input.fill('zzzzzz');
+  assert.ok(await page.locator('#gnone').isVisible());
+  await input.fill('');
+  assert.equal(await first.getAttribute('href'),'/one-phone');
+  await page.selectOption('#f-prod','moblin');
+  assert.ok(await page.locator('#h-phone-setup').isVisible());
+  assert.equal(await page.locator('#h-hybrid').isVisible(),false);
+  await page.reload();
+  assert.ok(await page.locator('#h-phone-setup').isVisible());
+  assert.equal(await page.locator('#f-prod').inputValue(),'moblin');
+ }finally{await browser.close();await server.close();}
+});
+
 test('Fix search works by keyboard, dismisses results and opens the selected guide',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{
@@ -301,6 +334,8 @@ test('Fix search works by keyboard, dismisses results and opens the selected gui
   const results=page.locator('#guide-results');
   await page.keyboard.press('/');
   assert.equal(await input.evaluate(el=>document.activeElement===el),true);
+  await input.fill('GoPro has video but no audio');
+  assert.equal(await results.locator('a').first().getAttribute('href'),'/action-camera#usb-or-wifi');
   await input.fill('audio');
   await input.press('ArrowDown');
   assert.equal(await results.locator('a:focus').getAttribute('href'),'/fix/no-sound-or-alerts');

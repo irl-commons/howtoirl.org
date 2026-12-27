@@ -28,6 +28,10 @@ authored_meta=setup_answers.load_yaml(ROOT/'src/pages.yaml')
 answer_meta=setup_answers.answer_meta(setup)
 authored=[{'name':n,**m} for n,m in authored_meta.items()]
 cats=category.table(authored+answer_meta)
+for name,meta in authored_meta.items():
+ if name.startswith('tips/'):
+  r.HELP_OWN.append({'id':name.removesuffix('.html').replace('/','-'),'step':meta['part'],'href':name,
+                     'title':meta['title'].removesuffix(' · How to IRL'),'sub':meta['description']})
 def help_badges(body):
  # Help's Guides tab mixes guides and fixes, so each of the site's own rows shows its badge.
  return re.sub(r'<span class="tx"><a class="tt" href="([^"]+)">',lambda m: m[0].replace('<span class="tx">','<span class="tx">'+category.badge(cats[m[1]])) if m[1] in cats else m[0],body)
@@ -69,10 +73,6 @@ for src in sorted((ROOT/'content').rglob('*.html')):
  body=r.fill_calc(body,r.datause.load_model())
  body=setup_answers.stamp_sections(body)
  name=src.relative_to(ROOT/'content').as_posix()
- if name=='fix.html':
-  body=body.replace('<!--guide-search:index-->',guide_search.index(authored+answer_meta,glossary_words,data['services']))
- if name=='help.html':
-  body=help_badges(body)
  rendered[name]=category.head(finish(body),cats.get(name))
 # Each answer is a page of its own, with its own title, description and share image.
 answer_pages=setup_answers.answer_pages(setup,data['services'])
@@ -81,6 +81,9 @@ if missing:
  sys.exit('site.json pages must list every answer page: '+', '.join(missing))
 for name,body in answer_pages.items():
  rendered[name]=category.head(finish(body),cats.get(name))
+topics=guide_search.topics(authored+answer_meta,setup['groups'],rendered,data['services'])
+rendered['fix.html']=rendered['fix.html'].replace('<!--guide-search:index-->',guide_search.index(authored+answer_meta,glossary_words,data['services'],topics))
+rendered['help.html']=help_badges(guide_search.help_index(rendered['help.html'],r.HELP_OWN,topics))
 (ROOT/'.generated').mkdir(exist_ok=True)
 (ROOT/'.generated/answer-pages.json').write_text(json.dumps(answer_meta,ensure_ascii=False))
 # Every page gets its link preview tags and share image (scripts/share.py, src/components/Head.astro,

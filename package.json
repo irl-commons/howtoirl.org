@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "python3 scripts/prepare.py && astro build && python3 scripts/finish.py && node scripts/share-images.mjs",
-    "test": "node --test scripts/check.test.mjs scripts/banned-phrases.test.mjs scripts/budget.test.mjs scripts/guide-search.test.mjs",
+    "test": "node --test scripts/check.test.mjs scripts/banned-phrases.test.mjs scripts/budget.test.mjs scripts/guide-search.test.mjs scripts/guide-rank.test.mjs",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build && npm test",
     "check:browser": "node --test scripts/browser.test.mjs",

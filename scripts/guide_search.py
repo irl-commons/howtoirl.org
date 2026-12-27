@@ -1,34 +1,118 @@
-"""Local search for /fix. Use ordinary links so the site's anchor checks cover every result."""
+"""One local index for Fix and the site's own rows in Help → Guides."""
 import html
+import json
+import re
+from collections import Counter
 
 import category
 import render
 
-# Common symptom descriptions that don't appear in the page titles.
-SYMPTOMS = {
-    'fix/no-sound-or-alerts.html': 'audio microphone muted silent',
-    'fix/picture-frozen.html': 'video freeze freezing froze stuck',
-    'fix/second-link-idle.html': 'SIM second phone network',
-    'fix/live-not-on-platform.html': 'viewers offline not live',
+# Phrases people use before they know the terms in the guides.
+HINTS = {
+    'fix/no-sound-or-alerts.html': 'audio microphone mic muted silent chat cannot hear me stopped echo',
+    'fix/picture-frozen.html': 'video freeze freezing froze stuck stopped still live',
+    'fix/second-link-idle.html': 'second phone SIM network idle zero traffic',
+    'fix/live-not-on-platform.html': 'viewers offline not live phone says live nobody sees it Twitch YouTube',
+    'something-wrong.html': 'stream cuts out lag laggy buffering choppy drops stopped disconnected',
+    'power.html': 'modem restarts',
+    'one-phone.html': 'start first stream beginner not started yet Twitch',
+    'hybrid.html': 'desk and away screen mic muted hear chat phone feed broadcast',
+    'more.html': 'phone gives up overheats shuts down battery died',
+    'satellite.html': 'no signal at all',
+    'action-camera.html': 'GoPro USB webcam video no audio microphone Wi-Fi camera test turn off',
+    'phone-setup.html': 'two SIMs one iPhone second phone 0% camera switching leave Moblin freezes background Twitch Inspector bitrate picture',
+    'data-plans.html': 'GB per hour data usage calculator',
+    'into-obs.html': 'scene switcher stats URL',
+    'glossary.html#stats-url': 'scene switcher',
+    'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input',
+    'tips/plug-in-before-live.html': 'add power cable while live unplug change battery',
+    'tips/clap-sync.html': 'audio delay out of sync',
+}
+
+# Direct a specific question to the relevant part of a long guide. Only
+# authored anchors can become destinations. Broader queries open the page.
+SECTIONS = {
+    'hybrid.html': {'break': 'brb|break|privacy', 'ending': 'end|finish|ending|stop phone|stop feed|stop streaming|still live'},
+    'action-camera.html': {'usb-or-wifi': 'gopro|webcam|usb|sound', 'wifi': 'wifi|hotspot'},
+    'phone-setup.html': {'test-where': 'inspector|twitch', 'what-counts': 'sim',
+                         'second-alone': 'leave|background|freeze', 'see-shares': 'zero|share'},
+    'data-plans.html': {'calculator': 'gb|hour|calculator'},
+    'protocols.html': {'latency': 'latency'},
 }
 
 
-def index(pages: list[dict], words: list[dict], services: list[dict]) -> str:
+def section_attr(name: str) -> str:
+    if name not in SECTIONS:
+        return ''
+    return f' data-sections="{html.escape(json.dumps(SECTIONS[name]))}"'
+
+
+# Tag pages with instructions for an app, not every passing mention.
+APPS = {
+    'one-phone.html': ['moblin', 'irl-pro'],
+    'phone-setup.html': ['moblin'],
+    'hybrid.html': ['obs-studio'],
+    'into-obs.html': ['obs-studio'],
+    'fix/no-sound-or-alerts.html': ['moblin', 'obs-studio'],
+    'fix/second-link-idle.html': ['moblin'],
+    'fix/picture-frozen.html': ['obs-studio'],
+    'tips/watch-the-mic-meter.html': ['moblin'],
+}
+
+
+def topics(pages: list[dict], groups: list[dict], rendered: dict, services: list[dict]) -> dict[str, str]:
+    """Collect headings and card labels at build time. Keep sources and navigation out."""
+    labels = {c.get('href') or c['to'] + '.html': c['title'] + ' ' + c.get('text', '')
+              for g in groups for c in g['cards']}
+    apps = {s['id']: s['name'] for s in render.help_apps(services)}
+    result = {}
+    for p in pages:
+        name = p['name']
+        if not category.of(name, p):
+            continue
+        for anchor in SECTIONS.get(name, {}):
+            if f'id="{anchor}"' not in rendered[name]:
+                raise ValueError(f'Search target {name}#{anchor} is missing')
+        headings = re.findall(r'<h[23]\b[^>]*>(.*?)</h[23]>', rendered[name], re.S)
+        text = html.unescape(re.sub('<[^>]*>', ' ', ' '.join(h for h in headings if h != 'Still stuck?')))
+        terms = ' '.join([p['description'], labels.get(name.removeprefix('fix/'), ''),
+                          HINTS.get(name, ''), *SECTIONS.get(name, {}).values(), *(apps[key] for key in APPS.get(name, [])), text])
+        result[name] = ' '.join(dict.fromkeys(terms.lower().replace('|', ' ').split()))
+    return result
+
+
+def help_index(body: str, pages: list[dict], keywords: dict) -> str:
+    """Enrich the site's rows without changing the shared catalogue renderer."""
+    counts = Counter()
+    for page in pages:
+        href = page['href']
+        apps = APPS.get(href, [])
+        counts.update(apps)
+        row = render.help_own_html(page)
+        enhanced = row.replace('data-c=""', f'data-c="{" ".join(apps)}" data-search="{html.escape(keywords[href])}"{section_attr(href)}')
+        body = body.replace(row, enhanced)
+    def count(m):
+        total = int(m[2]) + counts[m[1]]
+        return f'data-g="{m[1]}">{total} guide{"s" if total != 1 else ""}'
+    return re.sub(r'data-g="([^"]+)">(\d+) guides?', count, body)
+
+
+def index(pages: list[dict], words: list[dict], services: list[dict], topics: dict) -> str:
     rows = []
 
     def add(href: str, title: str, kind: str, keywords: str) -> None:
-        rows.append(f'<li data-search="{html.escape(keywords)}"><a href="{html.escape(href)}">'
+        rows.append(f'<li{section_attr(href)} data-search="{html.escape(keywords)}"><a href="{html.escape(href)}">'
                     f'<span>{html.escape(title, quote=False)}</span><small>{kind}</small></a></li>')
 
     for p in pages:
         name = p['name']
         cat = category.of(name, p)
         if cat:
-            keywords = (p['description'] + ' ' + SYMPTOMS.get(name, '')).strip()
-            add(name, p['title'].removesuffix(' · How to IRL'), category.LABELS[cat], keywords)
+            add(name, p['title'].removesuffix(' · How to IRL'), category.LABELS[cat], topics[name])
     for s in render.help_apps(services):
         keywords = ' '.join([render.ROLE_CHIP[s['role']], *render.help_platforms(s)])
         add('help.html#app-' + s['id'], s['name'], 'App help', keywords)
     for w in words:
-        add('glossary.html#' + w['id'], w['term'], 'Glossary', ' '.join(render.word_names(w)[1:]))
+        href = 'glossary.html#' + w['id']
+        add(href, w['term'], 'Glossary', ' '.join([*render.word_names(w)[1:], HINTS.get(href, '')]))
     return '\n'.join(rows)

@@ -1,6 +1,7 @@
 import { requireElement, requireId } from "./dom.ts";
 import { storageOrNull } from "./theme.ts";
 import { countText, fuzzy, guidesHash, parseHash } from "./help-query.ts";
+import { matchScore, sectionFor } from "./guide-rank.ts";
 import type { Tab } from "./help-query.ts";
 
 interface Channel {
@@ -515,13 +516,19 @@ export function initHelp() {
 
   // Guides
   const guides = Array.from(page.querySelectorAll<HTMLElement>(".gi")).map(function (li) {
+    const link = requireElement(li, ".tt", HTMLAnchorElement);
     return {
+      link,
+      sections: li.dataset.sections && JSON.parse(li.dataset.sections),
+      title: link.textContent,
+      fix: link.pathname.startsWith("/fix/"),
+      score: 0,
       el: li,
       own: li.hasAttribute("data-own"),
       st: (li.dataset.st ?? "").split(" ").filter(Boolean),
       k: li.getAttribute("data-k"),
       c: (li.dataset.c ?? "").split(" ").filter(Boolean),
-      q: li.dataset.q ?? "",
+      q: [li.dataset.q, li.dataset.search].join(" "),
     };
   });
   const gq = $("gq", HTMLInputElement),
@@ -568,8 +575,7 @@ export function initHelp() {
   type Guide = (typeof guides)[number];
   type GuideFilterKey = "src" | "st" | "k" | "app" | "mine";
   function gmatch(g: Guide, skip?: GuideFilterKey) {
-    const ids = cur(),
-      text = gq.value.trim();
+    const ids = cur();
     if (skip !== "st" && gf.st && g.st.indexOf(gf.st) === -1) return false;
     if (skip !== "src" && gf.src && (gf.src === "own") !== g.own) return false;
     if (skip !== "k" && gf.k && g.k !== gf.k) return false;
@@ -584,8 +590,7 @@ export function initHelp() {
       })
     )
       return false;
-    if (text && !fuzzy(text, g.q)) return false;
-    return true;
+    return g.score > 0;
   }
   function cnt(test: (guide: Guide) => boolean, skip: GuideFilterKey) {
     return guides.filter(function (g) {
@@ -599,6 +604,12 @@ export function initHelp() {
   }
   const renderGuides = () => {
     const list = cur();
+    // Compute scores once per query, not for each filter and app count.
+    const query = gq.value.trim();
+    for (const g of guides) {
+      if (g.sections) g.link.setAttribute("href", g.link.pathname + sectionFor(query, g.sections));
+      g.score = query ? matchScore(query, g.title, g.q, g.fix) : 1;
+    }
     Array.from(page.querySelectorAll<HTMLButtonElement>("[data-fsrc]")).forEach(function (b) {
       const k = b.getAttribute("data-fsrc") ?? "";
       setChip(
@@ -666,6 +677,9 @@ export function initHelp() {
       const h = $(id),
         ul = h.nextElementSibling;
       if (!(ul instanceof HTMLElement)) return;
+      // Stable sort preserves editorial order for ties and restores it on clear.
+      const rows = guides.filter(g => g.el.parentElement === ul).sort((a, b) => b.score - a.score);
+      ul.replaceChildren(...rows.map(g => g.el));
       h.hidden = ul.hidden = !ul.querySelector(".gi:not([hidden])");
     });
     const filtered = !!(
