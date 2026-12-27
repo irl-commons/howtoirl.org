@@ -54,7 +54,9 @@ test('Every page has complete link preview tags and a current 1200x630 share ima
   assert.equal(one('property','og:image:width'),'1200',name);
   assert.equal(one('property','og:image:height'),'630',name);
   assert.equal(one('name','twitter:card'),'summary_large_image',name);
-  assert.equal(one('name','twitter:image:alt'),one('property','og:image:alt'),name);
+  const alt=one('property','og:image:alt');
+  assert.equal(one('name','twitter:image:alt'),alt,name);
+  assert.doesNotMatch(alt,/[.?!]: /,name);
   const image=one('property','og:image');
   assert.equal(one('name','twitter:image'),image,name);
   const m=new RegExp(`^https://${config.domain.replaceAll('.','\\.')}/(assets/share/[a-z0-9-]+\\.png)\\?v=([0-9a-f]{10})$`).exec(image);

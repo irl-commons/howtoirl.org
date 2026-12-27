@@ -102,6 +102,12 @@ def card_hash(card: dict, template: str) -> str:
     return h.hexdigest()[:16]
 
 
+def image_alt(card: dict) -> str:
+    title = card['title']
+    separator = ' ' if title.endswith(('.', '?', '!')) else ': '
+    return title + separator + card['line']
+
+
 def manifest(pages: list[dict], rendered: dict, setup: dict, cfg: dict) -> dict:
     """The card of every page in site.json, the image each page uses, and each image's hash and alt text."""
     by_name = {p['name']: p for p in pages}
@@ -120,4 +126,4 @@ def manifest(pages: list[dict], rendered: dict, setup: dict, cfg: dict) -> dict:
         c['hash'] = card_hash(c, template)
         c['badge'] = category.badge(c['category']) if c['category'] else ''
     return {'size': list(SIZE), 'cards': cards, 'pages': images,
-            'images': {image: {'v': c['hash'][:10], 'alt': f'{c["title"]}: {c["line"]}'} for image, c in cards.items()}}
+            'images': {image: {'v': c['hash'][:10], 'alt': image_alt(c)} for image, c in cards.items()}}
