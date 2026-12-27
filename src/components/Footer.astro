@@ -19,6 +19,9 @@ const current = href => href === page.name && href !== 'index.html' ? 'page' : u
           ? <Fragment>Diese Seite ist neu und noch nicht fertig. <a href="contact.html" hreflang="en">Sagen Sie mir, was nicht stimmt</a></Fragment>
           : <Fragment>This site is new and not complete. Something wrong? <a href="contact.html">Let us know</a></Fragment>}</span></span>
       </div>
+      {page.name !== 'index.html' && page.name !== 'links.html' && (
+        <p>{de ? 'Unsere Anleitungen sind kostenlos. Wir verkaufen nichts.' : 'Our guides are free. We don’t sell anything.'}</p>
+      )}
       <p>{de ? 'Kontakt' : 'Contact'}: <a href="mailto:hello@howtoirl.org">hello@howtoirl.org</a> {de ? 'oder' : 'or'} <a href="https://discord.gg/KChVwU6fjk">Discord</a></p>
       <p class="foot-commons" lang={en}>Data from <a href="https://irlcommons.org/">IRL Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="edit" href={edit} title="Suggest an edit to this page"><svg aria-hidden="true"><use href="#i-edit"/></svg><span class="vh">Suggest an edit to this page</span></a></p>
       <div class="foot-sites" lang={en}>

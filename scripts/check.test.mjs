@@ -175,6 +175,13 @@ test('Home leads to the phone setup and checklist, followed by fixes, upgrades a
   ['/cloud','/satellite','/several-cameras','/glossary','/help','/data-plans','/why-bonding','/something-wrong','/protocols','/power','/phone-setup','/action-camera']);
 });
 
+test('The homepage and app directory explain what is free before listing products',()=>{
+ const home=docs.get('index.html').split('<main')[1].split('</main>')[0];
+ const apps=docs.get('links.html').split('<main')[1].split('</main>')[0];
+ assert.ok(home.split('<ul class="setup-guides">')[0].includes('Our guides are free. We don’t sell anything.'));
+ assert.ok(apps.split('id="apps"')[0].includes('We don’t sell anything. Some apps and services listed here cost money.'));
+});
+
 test('Answer blocks are collapsible, with the first one open; step-by-step answers have no folds', ()=>{
  const text=allAnswers();
  const open={'better-picture':[true,false,false,false],'build':[true,true],'receiver':[true,true]};
@@ -237,10 +244,10 @@ test('One phone: first stream steps, an iPhone/Android switch that works without
  const list=p=>[...platform(p).matchAll(/<li><a href="[^"]+">([^<]+)/g)].map(m=>m[1]);
  for(const both of ['Larix Broadcaster','TVU Go']) assert.ok(list('ios').includes(both)&&list('android').includes(both),both);
  for(const [p,example] of [['ios','Moblin'],['android','IRL Pro']]){
-  assert.ok(platform(p).includes('class="get-app" href="https://')&&platform(p).includes('>Get '+example+' '));
+  assert.ok(platform(p).includes('class="app-site" href="https://')&&platform(p).includes('>'+example+' website '));
   assert.ok(platform(p).includes('<details class="other-apps">')&&!list(p).includes(example));
  }
- assert.ok(!platform('android').includes('Get Moblin')&&!platform('ios').includes('Get IRL Pro'));
+ assert.ok(!platform('android').includes('Moblin website')&&!platform('ios').includes('IRL Pro website'));
  assert.ok(!/<div class="plat"[^>]* hidden/.test(h),'both lists show without script');
  assert.ok(plain(h).includes('At 6 Mbit/s, an hour of streaming uses about 2.7 GB.')&&h.includes('href="/data-plans#calculator"'));
  assert.ok(h.includes('href="/phone-setup#private-test"'));

@@ -323,7 +323,7 @@ def split_html(a: dict, b: dict, picked: list[dict], by_id: dict, mix: bool) -> 
                 apps = (f'<details class="other-apps"><summary>Other {PLATFORM_NAMES[p]} apps {ui_icon("chevron-down")}</summary>'
                         f'{apps}</details>')
             apps = (f'<p><strong>{name}</strong> {link_services(b["notes"][example], by_id)}</p>'
-                    f'<div class="app-links"><a class="get-app" href="{url}">Get {name} {ui_icon("arrow-up-right")}</a>{apps}</div>')
+                    f'<div class="app-links"><a class="app-site" href="{url}">{name} website {ui_icon("arrow-up-right")}</a>{apps}</div>')
         lists.append(f'<div class="plat" data-platform="{p}">\n          <h4 id="{a["id"]}-{p}" data-permalink="no">{PLATFORM_NAMES[p]}</h4>\n          '
                      f'{apps}\n          </div>')
     seg = f'<div class="seg" role="group" aria-label="Phone" hidden>{buttons}</div>'

@@ -86,7 +86,7 @@
 .phone-steps .plat { scroll-margin-top: 68px; }
 .phone-steps .plat h3 { font-size: 20px; }
 .app-links { display: flex; flex-wrap: wrap; align-items: start; gap: 8px 22px; margin-top: 18px; container-type: inline-size; }
-.get-app, .other-apps summary {
+.app-site, .other-apps summary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -97,8 +97,9 @@
   font-weight: 620;
   text-decoration: none;
 }
-.get-app { padding: 0 19px; background: var(--action); color: var(--on-action); border-radius: var(--radius); }
-.get-app:hover, .other-apps summary:hover, .phone-body .golive summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-site { text-decoration: underline; text-underline-offset: 4px; }
+.app-site:hover { text-decoration-thickness: 2px; }
+.other-apps summary:hover, .phone-body .golive summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .other-apps summary::-webkit-details-marker, .phone-body .golive summary::-webkit-details-marker { display: none; }
 .other-apps[open] .ui-chevron-down, .phone-body .golive[open] .ui-chevron-down { transform: rotate(180deg); }
 /* The list opens below both controls without moving the summary under the user's finger. */
@@ -167,8 +168,7 @@
   #one-phone .seg { width: 100%; margin-bottom: 14px; }
   #one-phone .seg button { width: 50%; min-width: 0; }
   .app-links { gap: 8px 18px; margin-top: 16px; }
-  .get-app, .other-apps summary { min-height: 45px; font-size: 15.5px; }
-  .get-app { padding: 0 16px; }
+  .app-site, .other-apps summary { min-height: 45px; font-size: 15.5px; }
   .phone-steps .stepblock:not(.sub) .picks .w { font-size: 15.5px; padding-right: 15px; }
   .phone-links { padding-right: 0; padding-left: 40px; }
 }
@@ -177,6 +177,5 @@
   .phone-body .golive summary { font-size: 16px; gap: 6px; }
   .phone-body .golive-count { font-size: 13px; }
   .app-links { column-gap: 12px; }
-  .get-app, .other-apps summary { font-size: 14.5px; gap: 6px; }
-  .get-app { padding: 0 12px; }
+  .app-site, .other-apps summary { font-size: 14.5px; gap: 6px; }
 }
