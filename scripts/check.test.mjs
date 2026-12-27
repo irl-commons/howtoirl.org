@@ -450,7 +450,7 @@ test('Help: Guides list the site\'s own pages first, then every IRL Commons guid
  assert.deepEqual([...own.matchAll(/<a class="tt" href="([^"]+)">/g)].map(m=>m[1]),['/one-phone','/second-network','/hybrid','/better-picture',
   '/several-cameras','/cloud','/more','/satellite','/receiver','/into-obs','/build','/ready-made',
   '/fix/live-not-on-platform','/fix/picture-frozen','/fix/no-sound-or-alerts','/fix/second-link-idle','/data-plans','/why-bonding',
-  '/something-wrong','/protocols','/power','/phone-setup','/action-camera']);
+  '/something-wrong','/protocols','/power','/phone-setup','/action-camera',...config.pages.filter(n=>n.startsWith('tips/')).map(link)]);
  for(const m of own.matchAll(/<a class="tt"[^>]*>([^<]+)<\/a><span class="by">([^<]*)</g)) assert.ok(m[2]&&!m[2].toLowerCase().startsWith(m[1].toLowerCase()),m[1]);
  const guides=JSON.parse(readFileSync('node_modules/@irl-commons/data/data/guides.json','utf8')).guides;
  const other=h.slice(h.indexOf('id="g-other"'));
@@ -458,6 +458,21 @@ test('Help: Guides list the site\'s own pages first, then every IRL Commons guid
  const ids=new Set([...docs.get('help.html').matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
  for(const a of ['start-here','guides','my-stack','where-to-ask','guides-camera','guides-obs','guides-platform','kind-video','kind-article','kind-docs','for-moblin']) assert.ok(ids.has(a),a);
  assert.ok(/<p class="gcount"><span id="gcount" role="status">All 39 guides<\/span>/.test(h)||/All \d+ guides/.test(h));
+});
+
+test('Help and Fix index the same local pages and keep app guide counts accurate',()=>{
+ const help=helpMain();
+ const own=[...help.matchAll(/<li class="gi" [^>]+data-own=""[^>]*data-c="([^"]*)" data-search="([^"]+)"[^>]*>[\s\S]*?<a class="tt" href="([^"]+)">/g)];
+ assert.equal(own.length,help.match(/data-own=""/g).length);
+ const fix=docs.get('fix.html');
+ for(const [,apps,terms,href] of own) {
+  assert.ok(fix.includes('data-search="'+terms+'"><a href="'+href+'">'),href);
+  for(const id of apps.split(' ').filter(Boolean)) assert.ok(help.includes('id="for-'+id+'"'),id);
+ }
+ const coverage=[...help.matchAll(/<li class="gi" [^>]*data-c="([^"]*)"/g)].map(m=>m[1].split(' '));
+ for(const [,id,n] of help.matchAll(/data-g="([^"]+)">(\d+) guides?/g)){
+  assert.equal(coverage.filter(ids=>ids.includes(id)).length,Number(n),id);
+ }
 });
 
 test('Help script: typo-tolerant search and the addresses it understands', ()=>{

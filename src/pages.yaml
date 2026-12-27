@@ -11,6 +11,7 @@
 #   share               site: use the site's share card instead of one of its own (scripts/share.py)
 #   share_icon          the drawing on the page's share card, where the page has none of its own
 #   share_line          the line on the share card, where the page's own first sentence is too long
+#   part            filter for tips in Help → Guides
 #   category            fix, guide or tip for the badge (scripts/category.py), where the folder or section doesn't say
 
 index.html:
@@ -93,6 +94,7 @@ tips.html:
   share_icon: i-list
 
 tips/wifi-off-test.html:
+  part: connections
   title: Test your stream with Wi-Fi off · How to IRL
   description: "Check whether a camera or spare phone needs Wi-Fi before testing on mobile data."
   section: tips.html
@@ -100,6 +102,7 @@ tips/wifi-off-test.html:
   share_icon: i-network
 
 tips/twitch-test-mode.html:
+  part: receiver
   title: Test on Twitch without going live · How to IRL
   description: "Add ?bandwidthtest=true after your Twitch stream key: Twitch gets your stream but doesn't show it to anyone, and Twitch Inspector shows its bitrate. Remove ?bandwidthtest=true before the real stream."
   section: tips.html
@@ -107,6 +110,7 @@ tips/twitch-test-mode.html:
   share_icon: i-tick
 
 tips/clap-sync.html:
+  part: tools
   title: Clap once to check your sound is in sync · How to IRL
   description: "Clap once on camera and watch your second device with headphones on. You should hear the clap when your hands meet."
   section: tips.html
@@ -115,6 +119,7 @@ tips/clap-sync.html:
   share_line: Clap once on camera. You should hear the clap when your hands meet.
 
 tips/wave-and-count.html:
+  part: tools
   title: Wave and count to see your delay · How to IRL
   description: "Wave at the camera and count the seconds until the wave shows up on your second device: roughly your delay to that screen."
   section: tips.html
@@ -122,6 +127,7 @@ tips/wave-and-count.html:
   share_icon: i-between
 
 tips/wipe-the-lens.html:
+  part: sender
   title: Hazy picture? Wipe the lens · How to IRL
   description: "A smudge on the lens can make lights glow and blur. Wipe it with a clean lens cloth and look at the same view again."
   section: tips.html
@@ -129,6 +135,7 @@ tips/wipe-the-lens.html:
   share_icon: i-phone
 
 tips/watch-the-mic-meter.html:
+  part: sender
   title: Say one line and watch the mic meter · How to IRL
   description: "Say one normal sentence and watch the mic meter in your app. The bar should move with your words."
   section: tips.html
@@ -136,6 +143,7 @@ tips/watch-the-mic-meter.html:
   share_icon: i-tick
 
 tips/power-bank-idle.html:
+  part: sender
   title: Test your power bank with the camera idle · How to IRL
   description: "Some power banks shut off when a camera uses very little power. Check that yours keeps powering the camera while it sits idle."
   section: tips.html
@@ -143,6 +151,7 @@ tips/power-bank-idle.html:
   share_icon: i-checklist
 
 tips/plug-in-before-live.html:
+  part: sender
   title: Plug everything in before you go live · How to IRL
   description: "Some multiport power banks cut power for a moment when a second device is plugged in or unplugged. Plug everything in first."
   section: tips.html
@@ -150,6 +159,7 @@ tips/plug-in-before-live.html:
   share_icon: i-checklist
 
 tips/check-the-local-preview.html:
+  part: sender
   title: Frozen on stream? Look at your own preview · How to IRL
   description: "Viewers see a frozen picture? Look at the preview on the phone you stream from, to see where to look next."
   section: tips.html

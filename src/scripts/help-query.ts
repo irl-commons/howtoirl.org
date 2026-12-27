@@ -44,7 +44,7 @@ function inOrder(q: string, w: string) {
   }
   return gaps <= q.length ? 100 - gaps * 4 : 0;
 }
-function oneEdit(a: string, b: string) {
+export function oneEdit(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 1) return false;
   let i = 0,
     j = 0,
