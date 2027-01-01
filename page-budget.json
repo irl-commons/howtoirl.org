@@ -74,16 +74,16 @@
    "total": 261120
   },
   "fix/picture-blocky.html": {
-   "html": 17408,
-   "total": 262144
+   "html": 18432,
+   "total": 263168
   },
   "fix/sound-out-of-sync.html": {
-   "html": 17408,
-   "total": 262144
+   "html": 18432,
+   "total": 263168
   },
   "fix/stuck-on-brb.html": {
-   "html": 16384,
-   "total": 261120
+   "html": 17408,
+   "total": 262144
   },
   "help.html": {
    "html": 139264,
@@ -126,11 +126,11 @@
    "total": 278528
   },
   "crowds.html": {
-   "html": 20480,
+   "html": 21504,
    "total": 228352
   },
   "chat-and-crew.html": {
-   "html": 25600,
+   "html": 26624,
    "total": 288768
   },
   "tips.html": {

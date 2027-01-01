@@ -399,7 +399,7 @@ test('Guided fixes work with and without script on a small phone',async()=>{
     ['fix/live-not-on-platform',['check','missing','direct'],/test mode/],
     ['fix/second-link-idle',['check','listed','zero'],/private test/],
     ['fix/picture-blocky',['check','motion','clears'],/go down one size/],
-    ['fix/sound-out-of-sync',['check','constant','two-devices'],/Delay the mic/],
+    ['fix/sound-out-of-sync',['check','constant','two-devices'],/before your hands meet\? Delay the mic/],
     ['fix/stuck-on-brb',['check','arriving','returns'],/switch by hand/],
    ];
    for (const [path,ids,expected] of scenarios) {

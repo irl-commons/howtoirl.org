@@ -52,8 +52,8 @@
         <p class="short-answer"><strong>In short:</strong> give each person only the access they need, and only to people you trust.</p>
         <ul class="bul">
           <li><strong>Look after chat:</strong> make them a moderator. On Twitch, type <code>/mod</code> and their name. On YouTube, open the menu on one of their chat messages and add them as a moderator.</li>
-          <li><strong>Restart a stuck feed:</strong> with NOALBS, a mod can type <code>!fix</code> in your chat.</li>
-          <li><strong>Switch scenes:</strong> in NOALBS Cloud, <code>!switch</code> is only for you at first. Change the role for that command before you leave if a mod should use it.</li>
+          <li><strong>Restart a stuck feed:</strong> with NOALBS, a mod can type <code>!fix</code> in your chat. It reconnects the feed in the scene that's on air.</li>
+          <li><strong>Switch scenes:</strong> in NOALBS Cloud, only you and the members of your workspace can use <code>!switch</code> at first. You can open it to moderators before you leave, but then all your mods can switch scenes.</li>
           <li><strong>Watch the stream:</strong> ask someone to keep it open on another device and tell you what viewers see and hear.</li>
           <li class="w"><span class="vh">Watch out: </span>A helper never needs your stream key or your password to do any of this.</li>
         </ul>
@@ -85,11 +85,14 @@
           <tbody>
             <tr><th scope="row">"No sound"</th><td data-label="It means">Viewers can't hear you</td><td data-label="What you do">Check the mic and say a test sentence</td></tr>
             <tr><th scope="row">"Frozen"</th><td data-label="It means">The picture stands still</td><td data-label="What you do">Stop walking and look at your app</td></tr>
-            <tr><th scope="row">"Hide"</th><td data-label="It means">Something private is on screen</td><td data-label="What you do">Point the camera at the ground, or switch to BRB</td></tr>
-            <tr><th scope="row">"Call me"</th><td data-label="It means">It can't wait</td><td data-label="What you do">Go to BRB and call</td></tr>
+            <tr><th scope="row">"Hide"</th><td data-label="It means">Something private is on screen</td><td data-label="What you do">Point the camera away and switch to your break scene</td></tr>
+            <tr><th scope="row">"Call me"</th><td data-label="It means">It can't wait</td><td data-label="What you do">Switch to your break scene, check that it's up, then call</td></tr>
           </tbody>
         </table>
         <p>These are examples. Use words you'd both say anyway.</p>
+        <ul class="bul">
+          <li class="w"><span class="vh">Watch out: </span>BRB isn't private. It can switch back to your camera by itself, and your mic may still be on. Make <a href="hybrid.html#break">a separate break scene</a> with no camera and no mic. In OBS, a mic set under Settings, Audio is heard in every scene, so mute that one too. Not sure it's working? End the stream before you call.</li>
+        </ul>
       </div>
     </section>
 
@@ -102,7 +105,8 @@
           <ul class="golive-list">
             <li><label><input type="checkbox" value="0" data-nojs-ok> Chat is read out in your ear, and viewers don't hear it unless you want them to.</label></li>
             <li><label><input type="checkbox" value="1" data-nojs-ok> Send a test alert. It plays once.</label></li>
-            <li><label><input type="checkbox" value="2" data-nojs-ok> Your helper switches to BRB and back while you're on mobile data.</label></li>
+            <li><label><input type="checkbox" value="2" data-nojs-ok> Your helper switches to your break scene and back while you're on mobile data.</label></li>
+            <li><label><input type="checkbox" value="5" data-nojs-ok> The break scene stays up when your feed stops and comes back, and viewers can't hear you.</label></li>
             <li><label><input type="checkbox" value="3" data-nojs-ok> Your helper can call you, even with Do Not Disturb on.</label></li>
             <li><label><input type="checkbox" value="4" data-nojs-ok> You both know what to do when the stream drops.</label></li>
           </ul>
