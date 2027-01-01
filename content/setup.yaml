@@ -957,7 +957,7 @@ answers:
         before:
           - "Is automatic switching on? NOALBS calls it Auto switch."
           - 'Is it reading the right <a class="gl" href="glossary.html#stats-url">stats URL</a>, with the right stream name or key? A switcher in the cloud can''t reach an address inside your home, such as 192.168.1.20.'
-          - "Is the scene on air one it may leave? NOALBS switches between your LIVE, LOW and BRB scenes, even if you picked one by hand. Any other scene, such as Privacy, stays up until you switch yourself."
+          - "Is the scene on air one it may leave? NOALBS switches between your LIVE, LOW and BRB scenes, even if you picked one by hand. It leaves a separate Privacy scene alone. It can also leave Starting, if you turned on Then switch to LIVE."
       - title: Check the limits
         before:
           - 'If the limit for LOW or BRB is above your normal bitrate, the switcher leaves your live scene although the feed is fine. NOALBS Cloud starts with LOW at 800 kbps, and BRB only when there''s no feed.'
