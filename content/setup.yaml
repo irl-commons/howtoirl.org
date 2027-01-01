@@ -952,7 +952,7 @@ answers:
       - title: Check that the switcher sees your feed
         before:
           - "Is automatic switching on? NOALBS calls it Auto switch."
-          - 'Is it reading the right <a class="gl" href="glossary.html#stats-url">stats URL</a>, with the right stream name or key? A switcher in the cloud can''t reach an address inside your home, such as 192.168.…'
+          - 'Is it reading the right <a class="gl" href="glossary.html#stats-url">stats URL</a>, with the right stream name or key? A switcher in the cloud can''t reach an address inside your home, such as 192.168.1.20.'
           - "Does it know the scene that's on air? NOALBS doesn't switch away from a scene you picked by hand, such as Privacy."
       - title: Check the limits
         before:
