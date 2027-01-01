@@ -1,0 +1,124 @@
+<div class="wrap page plans-page guide-page">
+  <header class="page-head">
+    <h1>Chat, alerts and mods while you're out</h1>
+    <p class="lede">Have chat read out to you, so you can keep your eyes up. Give one person you trust the job of watching the stream. Agree on a few signals before you leave.</p>
+  </header>
+
+  <div class="parts">
+    <section class="part" id="hear-chat" aria-labelledby="hear-chat-h" data-checked="2027-01-01">
+      <h2 id="hear-chat-h"><!--art:phone-->Hear your chat</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> use an app that reads chat aloud, and put one earbud in.</p>
+        <ul class="bul">
+          <li><strong>In your streaming app:</strong> Moblin can show chat and read it to you.</li>
+          <li><strong>On its own:</strong> <a href="https://www.irlplus.uk/chat/">IRL+ Chat</a> (Android) and <a href="https://pocketchat.romestylez.dev/">pocketChat</a> (Android, iPhone and web) bring Twitch, Kick and YouTube chat together and read it out.</li>
+          <li><strong>Too much chat?</strong> In Moblin you can filter out likely spam and bot commands, or have only subscribers read out where the platform supports it.</li>
+          <li><strong>Keep one ear free</strong> so you can hear traffic and the people around you.</li>
+          <li class="w"><span class="vh">Watch out: </span>If chat plays on the phone's speaker, your mic can pick it up. Use an earbud, and listen to a private test.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Moblin: <a href="https://github.com/eerimoq/moblin">README</a> (chat with "Optional text to speech") and its <a href="https://github.com/eerimoq/moblin/blob/66162ede0ae341e3bb7ac66f94c354b5de565cb7/Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift">speech settings in the source code</a> ("Do not say messages that are likely spam or bot commands"). <a href="https://www.irlplus.uk/chat/">IRL+ Chat</a>, <a href="https://pocketchat.romestylez.dev/">pocketChat</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="driving" aria-labelledby="driving-h" data-checked="2027-01-01">
+      <h2 id="driving-h"><!--art:signpost-->In a car</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> set everything up while you're parked. Don't read chat or touch the phone while you drive.</p>
+        <ul class="bul">
+          <li>Twitch never allows driving with your eyes off the road or your hands off the controls to interact with your stream.</li>
+          <li>Twitch gives setting up the camera while parked, and listening to chat read aloud and answering by voice, as examples of what's fine.</li>
+          <li class="w"><span class="vh">Watch out: </span>Local law comes first, and it can be stricter. Better still, let a passenger handle the stream.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Twitch: <a href="https://safety.twitch.tv/s/article/Community-Guidelines?language=en_US">Community Guidelines</a> ("Dangerous or distracted driving" is "never acceptable on Twitch").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="alerts" aria-labelledby="alerts-h" data-checked="2027-01-01">
+      <h2 id="alerts-h"><!--art:limit-->Where do your alerts play?</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> add alerts in one place only, or your viewers get them twice.</p>
+        <ul class="bul">
+          <li><strong>You stream through OBS:</strong> add the alerts there as a <a href="glossary.html#browser-source">browser source</a>. Your viewers see and hear them. You don't, unless an app on your phone tells you too.</li>
+          <li><strong>You stream straight from the phone:</strong> your app has to show them. Moblin has alerts built in.</li>
+          <li>No sound from your alerts? <a href="fix/no-sound-or-alerts.html">Check these first</a>.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/browser-source">browser source</a>. Moblin: <a href="https://github.com/eerimoq/moblin">README</a> ("Alerts").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="helpers" aria-labelledby="helpers-h" data-checked="2027-01-01">
+      <h2 id="helpers-h"><!--art:multicam-->What can a helper do?</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> give each person only the access they need, and only to people you trust.</p>
+        <ul class="bul">
+          <li><strong>Look after chat:</strong> make them a moderator. On Twitch, type <code>/mod</code> and their name. On YouTube, open the menu on one of their chat messages and add them as a moderator.</li>
+          <li><strong>Restart a stuck feed:</strong> with NOALBS, a mod can type <code>!fix</code> in your chat.</li>
+          <li><strong>Switch scenes:</strong> in NOALBS Cloud, <code>!switch</code> is only for you at first. Change the role for that command before you leave if a mod should use it.</li>
+          <li><strong>Watch the stream:</strong> ask someone to keep it open on another device and tell you what viewers see and hear.</li>
+          <li class="w"><span class="vh">Watch out: </span>A helper never needs your stream key or your password to do any of this.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Twitch: <a href="https://help.twitch.tv/s/article/Managing-Roles-for-your-Channel?language=en_US">managing roles for your channel</a>. YouTube: <a href="https://support.google.com/youtube/answer/9826490">live chat moderators</a>. NOALBS: <a href="https://docs.noalbs.com/reference/chat-commands/">chat commands</a> and <a href="https://docs.noalbs.com/guides/chat-bot/">who can use them</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="remote-obs" aria-labelledby="remote-obs-h" data-checked="2027-01-01">
+      <h2 id="remote-obs-h"><!--art:desktop-->Reach OBS at home from your phone</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> chat commands are the easiest way. For a remote app, use a private network such as Tailscale and don't open a port on your router.</p>
+        <ul class="bul">
+          <li><strong>Chat commands or a web dashboard:</strong> tools such as NOALBS Cloud switch scenes for you, and there's nothing to open at home.</li>
+          <li><strong>A remote app,</strong> such as <a href="https://obs-blade.kounex.com/">OBS Blade</a>, connects to OBS itself. OBS has had the WebSocket server for this built in since version 28. Keep its password on.</li>
+          <li><strong>From outside your home:</strong> put your phone and your PC in the same private network. Tailscale does that without port forwarding in most homes.</li>
+          <li>More apps to switch scenes: <a href="hybrid.html#hybrid-home">Hybrid streaming</a>.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/remote-control-guide">remote control guide</a> ("highly recommended to keep the WebSocket protected with a password"). Tailscale: <a href="https://tailscale.com/docs/concepts/what-is-tailscale">what is Tailscale</a> ("without requiring port forwarding") and <a href="https://tailscale.com/docs/reference/faq/firewall-ports">firewall ports</a> ("Most of the time, you don't need to open any firewall ports"). <a href="https://docs.noalbs.com/guides/switching/">NOALBS Cloud</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="signals" aria-labelledby="signals-h">
+      <h2 id="signals-h"><!--art:checklist-->Agree on a few signals</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> short words that mean one thing each, and a way to reach you that isn't chat.</p>
+        <table class="ask-table maker-table">
+          <caption class="vh">Example signals between you and a helper</caption>
+          <thead><tr><th scope="col">Signal</th><th scope="col">It means</th><th scope="col">What you do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">"No sound"</th><td data-label="It means">Viewers can't hear you</td><td data-label="What you do">Check the mic and say a test sentence</td></tr>
+            <tr><th scope="row">"Frozen"</th><td data-label="It means">The picture stands still</td><td data-label="What you do">Stop walking and look at your app</td></tr>
+            <tr><th scope="row">"Hide"</th><td data-label="It means">Something private is on screen</td><td data-label="What you do">Point the camera at the ground, or switch to BRB</td></tr>
+            <tr><th scope="row">"Call me"</th><td data-label="It means">It can't wait</td><td data-label="What you do">Go to BRB and call</td></tr>
+          </tbody>
+        </table>
+        <p>These are examples. Use words you'd both say anyway.</p>
+      </div>
+    </section>
+
+    <section class="part" id="go-live" aria-labelledby="go-live-h">
+      <h2 id="go-live-h" class="vh">Try it together</h2>
+      <div class="read">
+        <div class="golive" id="before-you-go-live" role="group" aria-labelledby="chat-and-crew-go-h" data-checklist="guide-chat-and-crew">
+          <h3 id="chat-and-crew-go-h">Try it together at home</h3>
+          <p class="golive-count" hidden></p>
+          <ul class="golive-list">
+            <li><label><input type="checkbox" value="0" data-nojs-ok> Chat is read out in your ear, and viewers don't hear it unless you want them to.</label></li>
+            <li><label><input type="checkbox" value="1" data-nojs-ok> Send a test alert. It plays once.</label></li>
+            <li><label><input type="checkbox" value="2" data-nojs-ok> Your helper switches to BRB and back while you're on mobile data.</label></li>
+            <li><label><input type="checkbox" value="3" data-nojs-ok> Your helper can call you, even with <a href="tips/do-not-disturb.html">Do Not Disturb</a> on.</label></li>
+            <li><label><input type="checkbox" value="4" data-nojs-ok> You both know what to do when the stream drops.</label></li>
+          </ul>
+          <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="next-steps" aria-labelledby="next-steps-h">
+      <h2 id="next-steps-h">Where next</h2>
+      <div class="read">
+        <ul class="bul">
+          <li>BRB won't go away? <strong><a href="fix/stuck-on-brb.html">Stuck on the BRB scene</a></strong>.</li>
+          <li>Going to an event? <strong><a href="crowds.html">Stream from a crowd or event</a></strong>.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
