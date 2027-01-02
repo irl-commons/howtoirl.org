@@ -408,6 +408,9 @@ test('Guided fixes work with and without script on a small phone',async()=>{
   for (const javaScriptEnabled of [true,false]) {
    const page=await browser.newPage({javaScriptEnabled, viewport:{width:320,height:640}});
    page.setDefaultTimeout(4000);
+   await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{
+    value:{writeText:async text=>{window.copied=text;}},
+   }));
    const scenarios=[
     ['fix/picture-frozen',['check','moving','via-hub','hub-frozen'],/bitrate alone/],
     ['fix/no-sound-or-alerts',['check','voice','silent-meter'],/USB webcam/],
@@ -415,11 +418,22 @@ test('Guided fixes work with and without script on a small phone',async()=>{
     ['fix/second-link-idle',['check','listed','zero'],/private test/],
    ];
    for (const [path,ids,expected] of scenarios) {
-    await page.goto(server.origin+'/'+path);
+    await page.goto(server.origin+'/'+path+'?ref=example');
     for(const id of ids) await page.locator('#'+id+' > summary').click();
     const result=page.locator('#'+ids.at(-1)+' > p');
     assert.ok(await result.isVisible(),path);
     assert.match(await result.innerText(),expected);
+    const message=page.locator('#'+ids.at(-1)+' > details'), step='/'+path+'#'+ids.at(-1)+'-step';
+    await message.locator('summary').click();
+    assert.equal(await message.locator('a').getAttribute('href'),step);
+    const text=await message.locator('p').evaluate(p=>p.firstChild.textContent.trim());
+    assert.ok(text && await message.locator('p').isVisible(),path);
+    assert.equal(await message.locator('button').isVisible(),javaScriptEnabled);
+    if(javaScriptEnabled){
+     assert.equal(await page.evaluate(()=>window.copied),undefined);
+     await message.locator('button').click();
+     assert.equal(await page.evaluate(()=>window.copied),text+' https://howtoirl.org'+step);
+    }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=320),path);
     if(path==='fix/picture-frozen'){
      await page.locator('#direct > summary').click();
@@ -427,7 +441,14 @@ test('Guided fixes work with and without script on a small phone',async()=>{
      assert.match(await page.locator('#direct > p').innerText(),/platform preview/);
     }
    }
+   await page.goto(server.origin+'/fix/picture-frozen#hub-moving-step');
+   assert.ok(await page.locator('#hub-moving > p').isVisible());
    if(javaScriptEnabled){
+    await page.locator('#hub-moving details > summary').click();
+    await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('denied');};});
+    await page.locator('#hub-moving button').click();
+    assert.equal(await page.locator('#hub-moving button').innerText(),'Copy failed');
+    assert.ok(await page.locator('#hub-moving details p').isVisible());
     await page.goto(server.origin+'/fix/picture-frozen#hub-moving');
     assert.ok(await page.locator('#hub-moving > p').isVisible());
    }
