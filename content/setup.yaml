@@ -233,6 +233,7 @@ answers:
       - "Camera connected: HDMI capture or a USB camera."
       - "A battery that lasts the whole stream."
       - "A receiver, if your system needs one."
+      - {id: labels, text: "Cables (both ends), look-alike board and bank ports, modems and full/used banks labelled."}
     blocks:
       - title: Systems you build yourself
         count: [system, systems]
@@ -389,6 +390,9 @@ answers:
       - "Your app or backpack sends to the cloud hub's address."
       - "You know how the hub goes live on the platform, and tested it."
       - "A second input, if you also send your desktop."
+      - {id: owner-account, text: "Cloud hub account, billing and 2FA recovery codes are in your own name, with recovery notes stored in your password manager."}
+      - {id: key-rotation, text: "You signed in yourself and confirmed you can rotate keys, stop the hub and revoke collaborator access."}
+      - {id: direct-fallback, text: "A direct-to-platform preset is saved and tested in your app in case the hub is unreachable."}
     blocks:
       - title: Cloud hubs
         select: [{class: cloud}, {id: [obs-studio, noalbs-tool]}]
@@ -506,6 +510,9 @@ answers:
       - "Reachable from the internet: a server, or port forwarding at home."
       - "Your app or backpack sends to the receiver's address."
       - "OBS or your hub gets the stream from the receiver."
+      - {id: owner-account, text: "Receiver account, billing and 2FA recovery codes belong to you, with provider URL, region and stop steps saved in your password manager."}
+      - {id: key-rotation, text: "You can log in yourself to rotate ingest keys, stop the receiver and revoke shared access."}
+      - {id: direct-fallback, text: "A direct-to-platform preset is saved and tested in your app if the receiver is unavailable."}
     before:
       - '! Pick one that works with the kind of bonding your app or backpack uses, such as SRTLA or RIST: see <a href="protocols.html">RTMP, SRT or SRTLA</a>.'
     blocks:
@@ -515,6 +522,8 @@ answers:
         select: [{class: bonding, hosting: service}]
         notes:
           irlplus-bond: IRL+'s own bonding. You send with an IRL+ app, to a receiver run by IRL+ or a receiver host. Free trials.
+        after:
+          - "Keep the receiver account, billing and 2FA recovery under your own login, verify you can rotate ingest keys and revoke shared access yourself, and save a tested direct-to-platform preset in your app as a fallback."
       - title: Run your own
         count: [receiver, receivers]
         open: true
@@ -634,7 +643,7 @@ answers:
           - "! A cloud destination switches itself off after the platform refuses it, for example after you changed your stream key. Fix the key, then switch the destination back on."
       - title: Watch what arrives
         before:
-          - "Check the dashboard, then ask a viewer to confirm they see fresh video and hear you on the channel."
+          - "Check the dashboard yourself privately (screen angled away from the camera), or ask a viewer to confirm they see fresh video and hear you on the channel. Streaming on your own and still offline after a few minutes? End the stream at the hub, switch to local recording and diagnose off air."
     sources:
       - {label: "IRLToolkit: Cloud OBS quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart"}
       - {label: "IRLToolkit: NoDrop quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart"}
@@ -695,6 +704,7 @@ answers:
         prompt: Using NOALBS?
         before:
           - 'At a break, press <a class="gl" href="glossary.html#fix-feed"><strong>Fix feed</strong></a> or type <code>!fix</code> in chat to reconnect the live scene’s media sources.'
+          - 'Streaming on your own? Step out of traffic first, check the hub or platform preview privately on a second device, and if it stays frozen past your time limit, end the hub stream and record locally (<a href="something-wrong.html#solo">solo steps</a>).'
         go: {href: '#into-obs', label: Check the feed into OBS}
     after:
       - "! OBS's own media source can stay stuck after a dropout. A source made for IRL, such as {obs-irl-source} or {smooth-media-source} (Windows), reconnects on its own."
@@ -739,6 +749,7 @@ answers:
         before:
           - "In the audio mixer, check that the source with your stream isn't muted."
           - "! After a dropout, OBS's own media source can lose sound. Restarting it interrupts the feed, so wait for a break. A source made for IRL, such as {obs-irl-source}, recovers on its own."
+          - "Streaming on your own? Mute your monitoring device before listening to your channel on headphones, or step out of traffic and switch to your silent break scene while you check the mic and mixer."
       - title: Check the alerts in OBS
         before:
           - 'If your alerts use a <a class="gl" href="glossary.html#browser-source">browser source</a> in OBS, it has to be in the scene that''s live, and visible.'
@@ -782,6 +793,7 @@ answers:
           - 'Bonding has to be on in your app, and the app should list every connection. A hotspot on its own adds a network, not bonding: see <a href="#second-network">Add a second network</a>.'
           - "Keep the working link on while live. A brief zero can be temporary. Watch the share over time."
           - 'Where Moblin shows each connection''s share: <a href="phone-setup.html#see-shares">How to IRL stream with your phone</a>.'
+          - "Streaming on your own without live receiver stats? Leave the working connection running until you reach a safe stop, then check the receiver's statistics page privately or test each link on its own off air."
       - title: Test the second link in private
         before:
           - "Check whether the spare phone can reach the receiver on mobile data. A VPN may change how it connects."
@@ -956,6 +968,7 @@ answers:
           - "In OBS, check that BRB is still on air. Turn on Studio Mode and click your live scene once. It opens in the preview, and viewers don't see it yet."
           - "Is the picture moving and safe to show? Click Transition and look at your channel. Then turn automatic switching back on."
           - 'With NOALBS, you can type <code>!switch</code> and the scene name in chat. In NOALBS Cloud, only you and the members of your workspace can use it, unless you open it to your mods.'
+          - "Streaming on your own and unable to reach OBS safely? Step out of traffic, end the stream at the hub or platform dashboard, and switch to local recording instead of debugging on the move."
       - title: Check that the switcher sees your feed
         before:
           - 'Is automatic switching on?'
