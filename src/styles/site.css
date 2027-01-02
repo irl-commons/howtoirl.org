@@ -1488,6 +1488,11 @@ details.block .picks li.aside { list-style: none; margin-left: -20px; font-size:
   .step.steps .result-side { margin-top: var(--s4); border-left: 2px solid var(--rule-strong); padding-left: 14px; max-width: var(--measure); }
 }
 a.gl { text-decoration-style: dotted; text-decoration-thickness: 1.5px; }
+/* "receiver (relay server)": the line is under the site's own word only; the real term is still part of the link. */
+a:has(> .word) { text-decoration-line: none; text-decoration-style: dotted; }
+a > .word { text-decoration: underline 1px; }
+a.gl > .word { text-decoration: underline dotted 1.5px; }
+a:hover > .word { text-decoration-thickness: 2px; }
 .result-main .pre { margin: 4px 0 6px; max-width: var(--measure); }
 details.block > .pre { margin: 0 0 12px; }
 details.block > .pre + .picks { margin-top: -6px; }

@@ -110,6 +110,9 @@ update job follows npm’s `latest` tag and opens a release pull request.
 `site.json` lists the published glossary words in `glossaryWords`. Adding a word
 to the data package does not automatically publish it on this site; add its id
 to that list when the page change is ready. The build rejects missing ids.
+`realTerms` lists the words that other services and streamers call something else. The
+first mention on each page then shows that name too, "receiver (relay server)", as
+part of its link (`scripts/real_terms.py`); the name comes from the data package.
 
 `shared/` is the same versioned folder in both site repositories: rendering
 functions, calculator formula, thumbnail attribution and the data-use model.

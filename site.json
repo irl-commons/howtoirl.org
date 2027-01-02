@@ -83,5 +83,6 @@
     "server-type",
     "fix-feed",
     "codec"
-  ]
+  ],
+  "realTerms": ["relay"]
 }

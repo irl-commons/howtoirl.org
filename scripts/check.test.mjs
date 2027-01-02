@@ -432,8 +432,8 @@ test('Round 4: titles, summaries, steps, lead lines and side lines of the nine a
   'ready-made':['A ready-made backpack, with support','Ready to use when it arrives. Some fit in a backpack, others mount on the camera. Rentals and warranties depend on the package.'],
   'several-cameras':['Several cameras in one scene','Something has to put the pictures together: an app on the phone, OBS on a PC or server, a hub in the cloud, or a box in your backpack.'],
   'cloud':['Move the hub to the cloud','With the hub on a rented server, your away stream keeps running even if the PC, power or internet at home fails. The hub is OBS on that server, or a hosted service.'],
-  'receiver':['A receiver for your bonded stream',"Bonding splits your stream over several connections. A receiver is the server that joins it back together before OBS or the platform. Some apps and cloud hubs include one. If yours doesn't, pick one here."],
-  'into-obs':['Into OBS','Your app or backpack sends the stream to a receiver. OBS gets it from there. You go live when you press Start Streaming in OBS.'],
+  'receiver':['A receiver for your bonded stream',"Bonding splits your stream over several connections. A receiver (relay server) is the server that joins it back together before OBS or the platform. Some apps and cloud hubs include one. If yours doesn't, pick one here."],
+  'into-obs':['Into OBS','Your app or backpack sends the stream to a receiver (relay server). OBS gets it from there. You go live when you press Start Streaming in OBS.'],
   'satellite':['Add a satellite dish',"Satellite internet works far from cell towers. Use it on its own where there's no mobile signal, or as one more connection where mobile networks are busy."]};
  for(const [id,[title,sum]] of Object.entries(want)){
   const h=answerHtml(text,id);
@@ -446,7 +446,7 @@ test('Round 4: titles, summaries, steps, lead lines and side lines of the nine a
  assert.ok(/^Or a helper[^<]*\n\s*<ul class="picks mix">\s*<li><a /.test(helper),'catalogue list nested under the helper line');
  assert.ok(!sn.includes('class="sims-ref"'));
  const sc=plain(answerHtml(text,'several-cameras'));
- for(const l of ['When your phone app can show those cameras.','When you mix on a computer, at home or on a server.','When the show has to keep running if your PC at home fails.',"When you mix while you're out.",'with a receiver for bonded streams, and drop protection.','Desktop and IRL.']) assert.ok(sc.includes(l),l);
+ for(const l of ['When your phone app can show those cameras.','When you mix on a computer, at home or on a server.','When the show has to keep running if your PC at home fails.',"When you mix while you're out.",'with a receiver (relay server) for bonded streams, and drop protection.','Desktop and IRL.']) assert.ok(sc.includes(l),l);
  const more=answerHtml(text,'more');
  assert.equal(plain(more.match(/<h2 class="q" id="more-q">[\s\S]*?<\/h2>/)[0]),'Still too hot or too short?');
  assert.ok(plain(more).includes('Still too hot or too short? A backpack carries a small streaming computer, mobile modems and a battery, so the phone no longer does that work. Do you want to build and look after one yourself?'));
@@ -456,12 +456,30 @@ test('Round 4: titles, summaries, steps, lead lines and side lines of the nine a
  assert.ok(obs.includes('OBS IRL Source or Smooth Media Source (Windows), reconnects on its own.')&&obs.includes('Give one tool control of automatic scene changes for this feed.')&&!obs.includes('Choose something else'));
 });
 
-test('Site copy says receiver; relay is only another name in the glossary and part of product names', ()=>{
+test('The first receiver in a page\'s text names the real term too, as part of its link; only the site\'s own word is underlined', async()=>{
+ const real=/<a (?:class="gl" href="\/glossary#relay"|href="\/receiver")><span class="word">receivers?<\/span> \(relay servers?\)<\/a>/g;
+ const shows=[...docs].filter(([,h])=>h.includes('relay server)')).map(([f])=>f);
+ for(const f of ['into-obs.html','receiver.html','second-network.html','phone-setup.html','protocols.html','something-wrong.html','why-bonding.html','data-plans.html','links.html']) assert.ok(shows.includes(f),f);
+ for(const f of shows) assert.equal((docs.get(f).match(real)||[]).length,1,`${f}: once, in the link`);
+ // A microphone's receiver is something else, and index lists are no text.
+ for(const f of ['one-phone.html','fix.html','help.html','glossary.html','index.html']) assert.ok(!shows.includes(f),f);
+ const {execFileSync}=await import('node:child_process');
+ const text=(last)=>`<p>A receiver stick for your microphone. The moo RIST receiver. Check the receiver statistics. Enter your ${last}.</p>\n`;
+ assert.equal(execFileSync('python3',['-c',"import sys;sys.path.insert(0,'scripts');import real_terms;print(real_terms.add(sys.argv[1],[('relay','Receiver','relay server','relay servers')]),end='')",text('receiver')],{encoding:'utf8'}),
+  text('<a class="gl" href="glossary.html#relay"><span class="word">receiver</span> (relay server)</a>'));
+ const css=readFileSync('src/styles/site.css','utf8');
+ assert.ok(css.includes('a:has(> .word) { text-decoration-line: none;')&&css.includes('a.gl > .word { text-decoration: underline dotted 1.5px; }'));
+ // Every glossary link in a text has the dotted line, whether its author thought of it or not.
+ for(const f of ['phone-setup.html','something-wrong.html','why-bonding.html','protocols.html','hybrid.html'])
+  for(const [tag] of docs.get(f).matchAll(/<a [^>]*href="\/glossary#[^>]*>/g)) assert.ok(tag.includes('class="gl"'),`${f}: ${tag}`);
+});
+test('Site copy says receiver; relay is the other name beside it, in the glossary and part of product names', ()=>{
  const ok=[/IRLrelays/g,/Moblink relays/g,/self-hosted relay workflows/g,/relay ID/g,/BELABOX Cloud Relay/g,/OpenIRL Relay/g,/Swae Relay/g];
  for(const [f,t] of docs){
   let txt=plain(t.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<(?:[^>"]|"[^"]*")*>/g,' '));
   for(const r of ok) txt=txt.replace(r,'');
   if(f==='glossary.html') txt=txt.replace('Also called: Relay server, Bonding server','');
+  else txt=txt.replace('(relay server)','');
   assert.ok(!/relay/i.test(txt),`${f}: ${(txt.match(/.{0,60}relay.{0,30}/i)||[''])[0]}`);
  }
 });

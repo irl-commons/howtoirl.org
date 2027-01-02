@@ -6,6 +6,7 @@ import render as r
 from addresses import address
 sys.path.insert(0,str(ROOT/'scripts'))
 import setup as setup_answers
+import real_terms
 import share
 import category
 import guide_search
@@ -95,6 +96,9 @@ rendered['help.html']=help_advanced.add(rendered['help.html'],data['services'],d
 (ROOT/'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
  +''.join(f'  <url><loc>https://{cfg["domain"]}/{address(n)}</loc></url>\n' for n in cfg['pages'])+'</urlset>\n')
 (ROOT/'.generated').mkdir(exist_ok=True)
+# The real term beside the site's own word, once per page. The glossary itself lists it under "Also called".
+terms=real_terms.chosen(data['words'],cfg['realTerms'],cfg['glossaryWords'])
+rendered={name:body if name=='glossary.html' else real_terms.add(body,terms) for name,body in rendered.items()}
 (ROOT/'.generated/content.json').write_text(json.dumps(rendered,ensure_ascii=False))
 if 'links.html' in json.loads((ROOT/'site.json').read_text())['pages']:
  (ROOT/'.generated/links-filters.css').write_text(r.links_filters_css(data['services']))
