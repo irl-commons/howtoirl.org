@@ -1,0 +1,57 @@
+/* Help → Advanced: out of sight until its switch is on. The switch is a checkbox, so this works without script. */
+.myapps:not(:has(#adv:checked)) .adv { display: none; }
+.adv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.adv-bar label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; font-weight: 700; color: var(--fg); cursor: pointer; }
+.adv-bar input { appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0; border: 2px solid var(--fg); border-radius: 99px; background: var(--card); cursor: pointer; }
+.adv-bar input::before { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--fg); }
+.adv-bar input:checked { background: var(--fg); }
+.adv-bar input:checked::before { left: 21px; background: var(--bg); }
+@media (forced-colors: active) {
+  .adv-bar input, .adv-bar input::before { forced-color-adjust: none; border-color: ButtonText; background: Canvas; }
+  .adv-bar input::before, .adv-bar input:checked { background: ButtonText; }
+  .adv-bar input:checked::before { background: Canvas; }
+}
+.myapps .flow { margin-bottom: 18px; }
+.myapps .flow h2 { font-size: 18px; margin: 18px 0 8px; }
+.myapps .flow h3 { font-size: 16px; margin: 0 0 10px; }
+.flow p { margin: 0 0 8px; }
+.flow-exs { display: grid; gap: var(--s3); padding: 4px 0 var(--s1); }
+.flow-fig { display: grid; gap: var(--s2); margin: 0; }
+.flow-fig > * { min-width: 0; }
+.flow-svg { max-width: 440px; }
+.fl-box { fill: var(--card); stroke: var(--fg); stroke-width: 2; }
+.fl-open { stroke: var(--rule-strong); stroke-dasharray: 10 6; }
+.fl-sender { fill: var(--c-sender); }
+.fl-connections { fill: var(--c-connections); }
+.fl-receiver { fill: var(--c-receiver); }
+.fl-tools { fill: var(--c-tools); }
+.fl-end { fill: var(--live); }
+.fl-n { font: 700 18px var(--sans); fill: var(--fg); }
+.fl-r { font: 400 15px var(--sans); fill: var(--muted); }
+.fl-s { font: 700 14.5px var(--sans); fill: var(--fg); }
+.fl-p { font: 600 15px var(--mono); fill: var(--fg); }
+.fl-dash, .fl-dots, .fl-head { stroke: var(--fg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+path:is(.fl-dash, .fl-dots, .fl-head) { fill: none; }
+.fl-dash { stroke-dasharray: 7 6; }
+.fl-dots { stroke-dasharray: 0.1 6; stroke-width: 3; }
+.flow-key { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 13.5px; color: var(--muted); }
+.flow-key > span { display: inline-flex; align-items: center; gap: 8px; }
+.flow-key .k { width: 30px; border-top: 2px dashed var(--fg); }
+.flow-key .k-chat { border-top: 3px dotted var(--fg); }
+.flow-words { list-style: decimal; margin: 0; padding-left: 1.5em; font-size: 15px; }
+.flow-words li { margin: 0 0 4px; }
+.flow .flow-check-h { margin: 12px 0 4px; font-weight: 700; color: var(--caution); }
+.flow-checks { margin: 0; padding: 0 0 0 12px; list-style: none; border-left: 3px solid var(--caution); font-size: 15px; }
+.flow-checks li { margin: 0 0 6px; }
+.own-name { display: grid; gap: 4px; width: 100%; font-size: 14px; font-weight: 600; }
+.own-name input { width: 100%; min-height: 40px; padding: 6px 10px; font: 400 16px/1.3 var(--sans); color: var(--fg); background: var(--bg); border: 1.5px solid var(--rule-strong); border-radius: 7px; }
+@media (min-width: 760px) {
+  #flow-mine .flow-fig { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: var(--s3); align-items: start; }
+  .flow-exs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+}
+@media (forced-colors: active) {
+  .fl-box { fill: Canvas; stroke: CanvasText; }
+  .fl-bar { fill: CanvasText; }
+  .fl-dash, .fl-dots, .fl-head { stroke: CanvasText; }
+  .fl-n, .fl-r, .fl-s, .fl-p { fill: CanvasText; }
+}

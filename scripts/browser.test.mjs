@@ -341,6 +341,78 @@ test('On desktop, guide search stays level with the Help tabs when results run o
  }finally{await browser.close();await server.close();}
 });
 
+test('Help, Advanced: the drawing passes the page checks with and without script, in both themes',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const setups=variants.filter(v=>!v.only);
+  await pool(setups,Number(process.env.BROWSER_JOBS)||4,async({name:label,js,width,height,phone:isMobile,scheme:colorScheme})=>{
+   const context=await browser.newContext({viewport:{width,height},isMobile,colorScheme,reducedMotion:'reduce'});
+   // Without script the site's script loads empty, as in the sweep above, so that axe-core can run.
+   if(!js)await context.route('**/*.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:''}));
+   const page=await context.newPage();
+   await page.goto(server.origin+'/help'+(js?'#stack=belabox,own-connections:Second%20SIM,mediamtx,own-receiver:My%20box,obs-studio,noalbs-tool,own-tools,pocketchat&adv=1':''));
+   if(!js){
+    assert.equal(await page.locator('#flow').isVisible(),false,label);
+    await page.locator('#adv').check();
+   }
+   assert.ok(await page.locator('#app-mediamtx').isVisible(),label);
+   await page.evaluate(()=>{for(const d of document.querySelectorAll('details'))d.open=true;});
+   assert.equal(await page.locator('#flow svg:visible').count(),js?4:3,label);
+   const {findings}=await page.evaluate(inspect,{js,colours:false});
+   await page.evaluate(axeSource);
+   const axe=await page.evaluate(tags=>window.axe.run(document,{runOnly:{type:'tag',values:tags},resultTypes:['violations']}),axeTags);
+   assert.deepEqual([...findings,...axe.violations.flatMap(v=>v.nodes.map(n=>`${v.id} ${n.target.join(' ')}`))],[],label);
+   await context.close();
+  });
+ }finally{await browser.close();await server.close();}
+});
+
+test('Help, Advanced: your own part keeps its name, and the share link opens the same setup for someone else',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:phone.width,height:phone.height}});
+  page.setDefaultTimeout(5000);
+  const name='My <b>SRT</b> box, 2';
+  const card=p=>p.locator('#mine-grid .card .ct b');
+  await page.goto(server.origin+'/help');
+  await page.locator('#app-moblin .tog').click();
+  await page.locator('#adv').check();
+  await page.getByRole('button',{name:'Add my own receiver to my apps'}).click();
+  await page.getByLabel('Name it').fill(name);
+  assert.deepEqual(await card(page).allInnerTexts(),['Moblin',name]);
+  assert.match(await page.locator('#flow-mine .flow-words').innerText(),/My <b>SRT<\/b> box, 2 receives it and passes it on\./);
+  await page.locator('#share').click();
+  const link=await page.locator('#share-url').inputValue();
+  const visitor=await (await browser.newContext()).newPage();
+  await visitor.goto(link);
+  assert.deepEqual(await card(visitor).allInnerTexts(),['Moblin',name]);
+  assert.ok(await visitor.locator('#adv').isChecked());
+  assert.equal(await visitor.evaluate(()=>localStorage.length),0,'opening a link saves nothing');
+  // The same parts under another name are a different setup, and the card that opens as a dialog can name a part too.
+  await page.goto(link.replace('My%20','Her%20'));
+  assert.deepEqual(await card(page).allInnerTexts(),['Moblin',name.replace('My','Her')]);
+  assert.ok(await page.locator('#shared').isVisible());
+  await page.goto(server.origin+'/help');
+  await page.locator('#mine-grid [data-open="own-receiver"], [data-id="own-receiver"] .rn').first().click();
+  await page.locator('#sheet').getByLabel('Name it').fill('Box');
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await card(page).allInnerTexts(),['Moblin','Box']);
+  await page.locator('#mine-grid').getByLabel('Name it').fill(name);
+  // Switched off, the part leaves the page and the link, and comes back with its name.
+  await page.locator('#adv').uncheck();
+  assert.deepEqual(await card(page).allInnerTexts(),['Moblin']);
+  await page.locator('#share').click();
+  await page.locator('#share').click();
+  assert.equal(new URL(await page.locator('#share-url').inputValue()).hash,'#stack=moblin');
+  await page.reload();
+  assert.equal(await page.locator('#flow').isVisible(),false);
+  await page.locator('#adv').check();
+  assert.deepEqual(await card(page).allInnerTexts(),['Moblin',name]);
+  await page.locator('#clear').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('howtoirl.ownnames')),null);
+ }finally{await browser.close();await server.close();}
+});
+
 test('Fix search works by keyboard, dismisses results and opens the selected guide',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{

@@ -117,7 +117,10 @@ Shared version: 1.2.11. Changes should be copied to the sibling site in the same
 review. Vendoring this small folder keeps either repository independently
 buildable without a third package release. Styles and self-hosted fonts are
 identical; one first-party script adds theme choice, search, the calculator and
-the Help page's app list (My apps).
+the Help page's app list (My apps). With Advanced on, the same page draws how the
+traffic flows through those apps. What each app can send or accept is read from
+the data package (`standards.json` and the app's own entry). The few exceptions are
+in `scripts/help_advanced.py`.
 The site also works without script. Quick checks are not published.
 
 Tests cover the build, local links and anchors, metadata, HTML validation,

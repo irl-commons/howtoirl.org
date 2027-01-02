@@ -4,6 +4,8 @@ import {readFile,readdir,stat} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import {movedUrl,pickPlatform} from '../src/scripts/addresses.ts';
 import {countText,fuzzy,guidesHash,parseHash} from '../src/scripts/help-query.ts';
+import {parseAdvanced,stackHash} from '../src/scripts/help-advanced.ts';
+import {ROOM,flowOf,flowSvg,wrap} from '../src/scripts/stack-flow.ts';
 import path from 'node:path';
 import {HtmlValidate} from 'html-validate';
 import {pngSize,readCard} from './share-card.mjs';
@@ -127,7 +129,7 @@ test('Strict CSP: one first-party script, no inline executable code or third-par
  assert.ok((await readFile('public/_headers','utf8')).includes("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"));
 });
 test('Page styles load after the shared stylesheet and only where needed',()=>{
- const extra={'links.html':'links-filters','index.html':'hubs','fix.html':'hubs','one-phone.html':'phone'};
+ const extra={'links.html':'links-filters','index.html':'hubs','fix.html':'hubs','one-phone.html':'phone','help.html':'help-advanced'};
  for(const [name,text] of docs){
   const styles=[...text.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match=>match[1]);
   const sheet=name.startsWith('fix/')?'fix-detail':extra[name];
@@ -459,7 +461,7 @@ test('Help: four part boxes, rows A-Z with one best-channel button, toggles and 
  const h=helpMain();
  const boxes=[...h.matchAll(/<section class="part-box" data-st="([a-z]+)"[\s\S]*?<\/section>/g)];
  assert.deepEqual(boxes.map(b=>b[1]),['sender','connections','receiver','tools']);
- assert.deepEqual(boxes.map(b=>plain(b[0].match(/<h2[\s\S]*?<\/h2>/)[0]).replace(/\s*\(?(\d+) apps\)?/,' $1')),
+ assert.deepEqual(boxes.map(b=>plain(b[0].match(/<h2[\s\S]*?<\/h2>/)[0]).replace(/\s*\(?(\d+) apps\)?/,' $1').replace(/ \(and \+\d+ building blocks\)$/,'')),
   boxes.map(b=>{const n=(b[0].match(/<li class="row"/g)||[]).length;return `${{sender:'Camera and sender',connections:'Connections',receiver:'Receiver or cloud',tools:'OBS and tools'}[b[1]]} ${n}`;}));
  for(const b of boxes){
   const names=[...b[0].matchAll(/<span class="rn-n">([^<]+)<\/span>/g)].map(m=>plain(m[1]));
@@ -535,6 +537,151 @@ test('Help script: typo-tolerant search and the addresses it understands', ()=>{
  assert.equal(countText(39,39),'All 39 guides');assert.equal(countText(3,39),'3 of 39 guides');
 });
 
+test('Help, Advanced: one switch that works without script; building blocks and three drawn examples wait behind it', ()=>{
+ const h=helpMain();
+ assert.ok(/<label><input type="checkbox" role="switch" id="adv" data-nojs-ok aria-describedby="adv-n"> Advanced<\/label>/.test(h));
+ assert.ok(readFileSync('src/styles/help-advanced.css','utf8').includes('.myapps:not(:has(#adv:checked)) .adv { display: none; }'));
+ const receivers=h.match(/<section class="part-box" data-st="receiver"[\s\S]*?<\/section>/)[0];
+ const services=JSON.parse(readFileSync('node_modules/@irl-commons/data/data/services.json','utf8')).services;
+ assert.deepEqual([...receivers.matchAll(/<li class="row adv" id="app-([a-z0-9-]+)"/g)].map(m=>m[1]).sort(),
+  services.filter(s=>s.class==='building-block'&&s.part.includes('receiver')).map(s=>s.id).sort());
+ const blocks=receivers.match(/<li class="row adv"/g).length;
+ assert.equal(h.match(/<li class="row adv"/g).length,blocks,'building blocks only sit with the receivers');
+ assert.ok(receivers.includes(`<span class="bn adv"><span class="vh">(and </span>+${blocks}<span class="vh"> building blocks)</span></span></h2>`));
+ // The last row of every box is for a part that isn't in the list. Naming it needs script, so it is hidden without.
+ const boxes=[...h.matchAll(/<section class="part-box" data-st="([a-z]+)"[\s\S]*?<\/section>/g)];
+ assert.deepEqual(boxes.map(([box,step])=>new RegExp(`<li class="row adv own" data-id="own-${step}"[^>]* hidden><span[^<]*</span>(?:(?!</li>).)*My own or custom(?:(?!</li>).)*</li></ul></section>$`).test(box)),[true,true,true,true]);
+ // Every app has a place in the drawing, or an empty one that says it isn't part of it.
+ for(const row of h.match(/<li class="row[^>]*>/g)) assert.ok(/ data-fl="(?:camera|send|leg|net|join|hub|mix|plugin|control|steer|chat|platform)?:[a-z ]*"/.test(row),row);
+ const flow=h.match(/<section class="flow adv" id="flow"[\s\S]*?<\/details><\/section>/)[0];
+ assert.equal(flow.match(/<svg class="line-svg flow-svg" viewBox="0 0 400 \d+" role="img" aria-label="Drawing: [^"]+ The steps follow as a list\.">/g).length,3);
+ assert.equal(flow.match(/<\/svg>[\s\S]*?<ol class="flow-words"><li>/g).length,3,'each drawing is followed by the same in words');
+});
+
+test('Help, Advanced: the drawing follows what is listed for each app, and says what isn\'t', ()=>{
+ const part=(name,kind,links='')=>({name,kind,links:links.split(' ').filter(Boolean)});
+ const way=f=>f.nodes.map(n=>n.lines.join(' + '));
+ const END='Twitch, YouTube or Kick';
+ const phone=part('Phone','send','srtla srt'),spare=part('Spare','leg'),obs=part('OBS','mix','srt rtmp');
+ const bonded=flowOf([obs,part('Switcher','control','stats'),spare,part('Receiver','join','srtla srt stats'),phone]);
+ assert.deepEqual(way(bonded),['Phone','Spare + Your own connections','Receiver','OBS',END],'the order of the chain, not of the clicks');
+ assert.deepEqual([bonded.hops,bonded.strands,bonded.checks],[['','SRTLA','SRT','RTMP'],2,[]]);
+ assert.deepEqual(bonded.side,[{lines:['Switcher'],kind:'control',from:2,to:3}]);
+ const direct=flowOf([phone]);
+ assert.deepEqual([way(direct),direct.hops,direct.strands],[['Phone',END],['RTMP'],0]);
+ // Nothing here joins two connections, or takes what the phone sends: the drawing stays plain and says so.
+ const plain=flowOf([phone,spare,part('Server','join','srt'),obs]);
+ assert.deepEqual([way(plain),plain.hops,plain.strands],[['Phone','Server','OBS',END],['SRT','SRT','RTMP'],0]);
+ assert.match(plain.checks.join(),/^Server isn't listed for joining several connections\./);
+ // What can go live on a platform can send RTMP to a server too, and RTMP stays RTMP. What nobody lists is a check.
+ const old=flowOf([phone,part('Server','join','rtmp'),obs]);
+ assert.deepEqual([old.hops,old.strands,old.checks],[['RTMP','RTMP','RTMP'],0,[]]);
+ assert.deepEqual(flowOf([part('App','send'),part('Server','join','srt rtmp'),obs]).hops,['RTMP','RTMP','RTMP'],'RTMP stays RTMP');
+ assert.match(flowOf([part('Encoder','send','rist'),part('Server','join','srt'),obs]).checks.join(),/^Server is listed for SRT\. Check that Encoder can send that\.$/);
+ assert.match(flowOf([phone,spare,part('My box','join'),obs]).checks.join(),/^Check that My box can join several connections into one stream\.$/);
+ assert.match(flowOf([phone,spare]).checks.join(),/you need a receiver or a cloud hub/);
+ assert.match(flowOf([phone,part('Receiver','join','srtla srt'),obs,part('Switcher','control','stats')]).checks.join(),/^Switcher needs a stats URL\./);
+ // Receivers that join a split stream come before those that can't, whatever was added first.
+ const receiver=part('Receiver','join','srtla rist srt stats');
+ assert.deepEqual(way(flowOf([phone,part('Server','join','srt'),receiver,obs])),['Phone','Mobile data, Wi-Fi and more','Receiver','Server','OBS',END]);
+ // RIST can bond, but only some apps use it for that.
+ assert.deepEqual([flowOf([part('App','send','rist'),receiver]).strands,flowOf([part('App','send','rist bonds'),receiver]).strands],[0,2]);
+ // Bonding that costs extra at its maker counts once there is a second connection.
+ const extra=part('App','send','plan'),dish=part('Dish','leg');
+ assert.deepEqual([flowOf([extra]).strands,flowOf([extra,dish]).strands],[0,2]);
+ assert.match(flowOf([part('Plain app','send','srt'),phone,dish,part('Receiver','join','srtla srt')]).checks.join(),/but Plain app isn't listed for bonding\. Only Phone can use Dish together/);
+ // A backpack sends SRTLA to a receiver, never straight to OBS: a missing one is drawn, dashed.
+ const pack=part('Backpack','send','srtla receiver'),alone=flowOf([pack,obs]);
+ assert.deepEqual([way(alone),alone.hops],[['Backpack','Mobile data, Wi-Fi and more','SRTLA receiver','OBS',END],['','SRTLA','SRT','RTMP']]);
+ assert.deepEqual(alone.nodes.map(n=>!!n.open),[false,false,true,false,false]);
+ assert.ok(!way(flowOf([pack,receiver,obs])).includes('SRTLA receiver'));
+ // A helper app splits the stream for an app that can't, so the lines leave it and not the app. Others don't need it.
+ const helper=part('Helper','leg','srtla srt'),helped=flowOf([part('App','send','srt'),helper,receiver]);
+ assert.deepEqual([way(helped).slice(0,4),helped.hops.slice(0,3),helped.split],[['App','Helper','Mobile data, Wi-Fi and more','Receiver'],['SRT','','SRTLA'],1]);
+ assert.deepEqual(flowOf([phone,helper,receiver]).checks,['Phone can bond without Helper.']);
+ // Two protocols don't fit beside several lines, so the second one starts a line of its own.
+ assert.match(flowSvg(flowOf([part('App','send','srtla rist srt bonds'),receiver,obs])),/>SRTLA<\/text><text class="fl-p"[^>]*>or RIST<\/text>/);
+ // An app that combines the connections: several lines go in, one comes out.
+ const both=flowSvg(flowOf([phone,part('Combiner','net'),receiver]));
+ assert.equal(both.match(/<path class="tw-line" d="M[\d.]+ [\d.]+C/g).length,2);
+ assert.match(flowOf([phone,part('Plugin','plugin')]).checks.join(),/^Plugin works inside OBS\./);
+ assert.match(flowOf([phone,part('Switcher','control')]).checks.join(),/^Switcher switches scenes in OBS, at home or in the cloud\. Add it\.$/);
+ // A hub with scenes of its own isn't OBS, and how it hands the stream to OBS isn't listed anywhere.
+ const hub=part('Hub','hub','srtla srt scenes'),inHub=flowOf([phone,hub,part('Switcher','control','stats')]);
+ assert.deepEqual([inHub.side,inHub.checks],[[],["Switcher switches scenes in OBS. Hub isn't OBS, so there is nothing to switch there."]]);
+ const through=flowOf([phone,hub,obs]);
+ assert.deepEqual([through.hops,through.checks[0]],[['','SRTLA','','RTMP'],'Check how OBS gets the stream from Hub.']);
+ assert.deepEqual(flowOf([phone,obs,part('Hub','hub','srtla rist srt rtmp')]).hops,['SRT','RTMP','RTMP'],'OBS sends RTMP');
+ // Parts that need a certain other part: a guest's camera, a spare phone with Moblink, a remote for BELABOX.
+ assert.ok(flowOf([phone,obs,part('Guest','plugin','guest')]).words.includes("Guest brings one more camera into OBS. This stream doesn't pass through it."));
+ const second=part('Second phone','leg','spare'),remote=part('Remote','steer'),able=part('Encoder','send','srtla moblink belabox');
+ assert.deepEqual(flowOf([phone,second,receiver]).checks,["Second phone only works with an app that has Moblink built in, or with moblink-rust on the encoder. Phone isn't listed for it."]);
+ assert.deepEqual(flowOf([phone,remote]).checks,["Remote is made for BELABOX. Phone isn't listed for it."]);
+ const fits=flowOf([able,second,remote,receiver]);
+ assert.deepEqual([fits.checks,fits.side],[[],[{lines:['Remote'],kind:'control',from:-1,to:0}]]);
+ assert.ok(!way(flowOf([phone,second,receiver])).join().includes('Second phone'),'a spare phone no app can use carries nothing');
+ assert.deepEqual(flowOf([{...phone,said:'your own sender'},remote]).checks,["Remote is made for BELABOX. Your own sender isn't listed for it."]);
+ // Two senders don't need a protocol in common, if the receiver takes both. Some receivers take nothing but SRTLA.
+ const simple=part('Plain app','send','srt'),apart=flowOf([able,simple,receiver,obs]);
+ assert.deepEqual([apart.hops[0],apart.nodes[0].note,apart.words[1],apart.checks],['SRTLA or SRT','send the video','Encoder uses SRTLA and Plain app uses SRT.',[]]);
+ assert.deepEqual(flowOf([simple,part('Receiver','join','srtla srt only'),obs]).checks,['Receiver is listed for SRTLA. Check that Plain app can send that.']);
+ assert.match(flowOf([phone,part('My app','send'),part('Receiver','join','srtla srt rtmp'),obs]).checks.join(),/^No protocol is listed for My app\./);
+ assert.match(flowOf([simple,dish]).checks.join(),/you need an app that bonds, and Plain app isn't listed for that\. You also need a receiver/);
+ assert.match(flowOf([part('Box','send','srt own cloud'),part('Server','join','srt'),obs]).checks.join(),/^Box sends SRT only from the maker's cloud,/);
+ // A receiver that can go live itself needs no OBS, unless scenes have to be switched.
+ const pushes=part('Receiver','join','srtla srt stats push'),switcher=part('Switcher','control','stats');
+ assert.deepEqual(way(flowOf([phone,pushes])),['Phone','Mobile data, Wi-Fi and more','Receiver',END]);
+ assert.ok(way(flowOf([phone,pushes,switcher])).includes('OBS or a cloud hub'));
+ // A scene switcher reads the receiver that publishes figures, and only one in front of OBS helps it.
+ const server=part('Server','join','srt stats'),figures=flowOf([phone,part('Joiner','join','srtla srt'),server,obs,switcher]);
+ assert.equal(figures.nodes[figures.side[0].from].lines[0],'Server');
+ for(const after of [[],[part('Hub','hub','srtla srt rtmp stats')]]) assert.match(flowOf([phone,obs,...after,switcher]).checks.join(),/Switcher needs the stats URL of a receiver in front of OBS\./);
+ assert.match(flowOf([phone,part('Hub','hub','srtla srt'),part('Plugin','plugin')]).checks.join(),/Check that Hub lets you add it to the OBS it runs for you\.$/);
+ // The marks these sentences need are on the page's own rows.
+ const marks={nodrop:'scenes','vdo-ninja':'guest',moblink:'spare',moblin:'moblink',belabox:'belabox','streamlabs-mobile':'plan',srtla:'only','irl-com-de':'push','liveu-solo':'cloud'};
+ const marked=[...helpMain().matchAll(/ id="app-([a-z0-9-]+)"[^>]* data-fl="[a-z]*:([a-z ]*)"/g)].filter(([,id])=>marks[id]);
+ assert.ok(marked.length>6);
+ for(const [,id,links] of marked) assert.ok(links.split(' ').includes(marks[id]),`${id}: ${marks[id]}`);
+ assert.match(flowOf([phone,obs,part('Hub','hub','srt')]).checks.join(),/drawn in the order you added them/);
+ const open=flowOf([part('Receiver','join','srtla srt')]);
+ assert.deepEqual(open.nodes.map(n=>!!n.open),[true,false,true,false],'parts that are missing stand out');
+ for(const f of [bonded,direct,plain,open,helped,alone,flowOf([])]) assert.equal(f.hops.length,f.nodes.length-1);
+ const shop=flowOf([phone,part('Shop','')]);
+ assert.equal(shop.words.at(-1),'Not in the drawing: Shop.');
+ assert.ok(!flowSvg(shop).includes('Shop'));
+ assert.ok(flowSvg(flowOf([part('<b>"Box"</b>','send')])).includes('&lt;b&gt;&quot;Box&quot;&lt;/b&gt;'));
+ // No app's name is cut. A name you type can be longer than a line; then its end is.
+ const apps=[...helpMain().matchAll(/<li class="row[^>]* data-fl="([a-z]*):([a-z ]*)"[\s\S]*?<span class="rn-n"[^>]*>([^<]+)</g)].map(([,kind,links,name])=>part(decode(name),kind,links));
+ assert.ok(apps.length>60);
+ for(const {name,kind} of apps) assert.equal(wrap(name,['control','steer','chat'].includes(kind)?ROOM.side:ROOM.name).join(' '),name);
+ // Whatever you combine, every app is in the drawing or named below it, and a line without a protocol says why.
+ apps.forEach((a,i)=>{for(const b of apps.slice(i)){
+  const f=flowOf(a===b?[a]:[a,b]),text=[...f.nodes.flatMap(n=>n.lines),...f.side.flatMap(s=>s.lines),...f.words,...f.checks].join('\n');
+  for(const {name} of [a,b]) assert.ok(text.includes(name),`${a.name} and ${b.name}: ${name} is missing`);
+  f.hops.forEach((hop,at)=>assert.ok(hop||f.strands&&at===f.split||f.checks.length||f.nodes[0].open||f.nodes[at+1].open||f.words.some(w=>w.includes("the maker's own")),`${a.name} and ${b.name}: a line says nothing`));
+ }});
+ assert.deepEqual(wrap('x'.repeat(40),ROOM.side).map(line=>line.length<14&&line.endsWith('…')),[true]);
+});
+
+test('Help, Advanced: a share link carries the switch and the names, and older links still open', ()=>{
+ const ids=['moblin','own-receiver','obs-studio'],names={'own-receiver':'My SRT box, 2 & "more": 100%'};
+ const hash=stackHash(ids,{on:true,names});
+ assert.deepEqual(parseHash(hash).stack,ids);
+ assert.deepEqual(parseAdvanced(hash),{on:true,names});
+ assert.equal(stackHash(['moblin','irl-pro'],{on:false,names:{}}),'#stack=moblin,irl-pro');
+ assert.deepEqual(parseAdvanced('#stack=moblin,irl-pro'),{on:false,names:{}});
+ // Only own parts can carry a name, no longer than the field allows; a broken one is left out.
+ assert.deepEqual(parseAdvanced('#stack=moblin:Evil,own-sender:%E0%A4%A,own-tools:'+'a'.repeat(99)+'&adv=1').names,{'own-tools':'a'.repeat(40)});
+ assert.deepEqual(parseHash('#stack=moblin:Evil,own-sender:%E0%A4%A&adv=1').stack,['moblin','own-sender']);
+ // What a chat app adds to the end of a link doesn't cost the last app, and a name cut inside an emoji can be shared again.
+ for(const end of ['.',')','?utm_source=x']){
+  assert.deepEqual(parseHash('#stack=moblin,irl-pro'+end).stack,['moblin','irl-pro']);
+  assert.ok(parseAdvanced('#stack=moblin,irl-pro&adv=1'+end).on,end);
+ }
+ assert.equal(parseAdvanced('#stack=moblin&adv=10').on,false);
+ assert.equal(stackHash(['own-sender'],parseAdvanced('#stack=own-sender:'+'a'.repeat(39)+'%F0%9F%93%B7&adv=1')),'#stack=own-sender:'+'a'.repeat(39)+'&adv=1');
+});
+
 test('Privacy pages say what "My apps", Back and the checklists keep, in English and German', ()=>{
  assert.ok(plain(docs.get('privacy.html')).includes('So that “Back” on an answer returns to the page you came from, your browser keeps the address of the last page of this site you opened, until you close the tab.'));
  assert.ok(plain(docs.get('datenschutz.html')).includes('Damit „Back“ auf einer Antwortseite zur vorigen Seite zurückführt'));
@@ -544,6 +691,8 @@ test('Privacy pages say what "My apps", Back and the checklists keep, in English
  assert.ok(readFileSync('src/scripts/answers.ts','utf8').includes('"howtoirl.golive.v1"'));
  assert.ok(plain(docs.get('privacy.html')).includes('If you save apps under “My apps” on the Help page, your browser keeps that list only on your device; “Clear” removes it.'));
  assert.ok(plain(docs.get('datenschutz.html')).includes('Apps, die Sie auf der Hilfeseite unter „My apps“ speichern, bleiben nur in Ihrem Browser auf Ihrem Gerät; „Clear“ entfernt sie.'));
+ assert.ok(plain(docs.get('privacy.html')).includes('If you turn on “Advanced” there, your browser keeps that and the names you give your own parts in the same way; “Clear” removes the names.'));
+ assert.ok(plain(docs.get('datenschutz.html')).includes('Wenn Sie dort „Advanced“ einschalten, merkt sich Ihr Browser das und die Namen, die Sie eigenen Teilen geben, auf dieselbe Weise; „Clear“ entfernt die Namen.'));
 });
 
 test('Support channel types come from the catalogue, with legacy labels as fallback', async()=>{

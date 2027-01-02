@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import {pages} from '../page-meta.mjs';
 import rendered from '../../.generated/content.json';
+import {examplesHtml} from '../scripts/stack-flow.ts';
 // Every page but Home, at its path without ".html"; a page in a folder (fix/picture-frozen.html) keeps the folder.
 export function getStaticPaths() { return pages.filter(p => p.name !== 'index.html').map(page => ({params: {page: page.name.replace(/\.html$/, '')}, props: {page}})); }
 const {page} = Astro.props;
+// Help's example setups are drawn by the code that draws the visitor's own apps.
+const body = rendered[page.name].replace('<!--flow:examples-->', () => examplesHtml());
 ---
-<Layout page={page}><Fragment set:html={rendered[page.name]} /></Layout>
+<Layout page={page}><Fragment set:html={body} /></Layout>

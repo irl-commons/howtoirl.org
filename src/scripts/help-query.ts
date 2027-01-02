@@ -104,10 +104,14 @@ export function parseHash(hash: string): HelpAddress {
   const raw = String(hash || "").replace(/^#/, "");
   const out: HelpAddress = { tab: "", stack: null, f: null, open: "", row: "" };
   if (!raw) return out;
-  const stack = /(?:^|[?&])stack=([a-z0-9,-]*)/.exec(raw);
+  const stack = /(?:^|[?&])stack=([^&]*)/.exec(raw);
   if (stack) {
     out.tab = "help";
-    out.stack = stack[1].split(",").filter(Boolean);
+    // An own part can carry a name after its id (help-advanced.ts), and a chat app can add a full stop to a link.
+    out.stack = stack[1]
+      .split(",")
+      .map((item) => /^[a-z0-9-]*/.exec(item)?.[0] ?? "")
+      .filter(Boolean);
     return out;
   }
   const ask = /^ask-([a-z0-9-]+)$/.exec(raw);

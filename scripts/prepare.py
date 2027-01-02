@@ -9,6 +9,7 @@ import setup as setup_answers
 import share
 import category
 import guide_search
+import help_advanced
 pkg=ROOT/'node_modules/@irl-commons/data'
 data={k:json.loads((pkg/'data'/f'{k}.json').read_text())[k] for k in ['words','services','guides','standards']}
 cfg=json.loads((ROOT/'site.json').read_text())
@@ -84,6 +85,7 @@ for name,body in answer_pages.items():
 topics=guide_search.topics(authored+answer_meta,setup['groups'],rendered,data['services'])
 rendered['fix.html']=rendered['fix.html'].replace('<!--guide-search:index-->',guide_search.index(authored+answer_meta,glossary_words,data['services'],topics))
 rendered['help.html']=help_badges(guide_search.help_index(rendered['help.html'],r.HELP_OWN,topics))
+rendered['help.html']=help_advanced.add(rendered['help.html'],data['services'],data['standards'])
 (ROOT/'.generated').mkdir(exist_ok=True)
 (ROOT/'.generated/answer-pages.json').write_text(json.dumps(answer_meta,ensure_ascii=False))
 # Every page gets its link preview tags and share image (scripts/share.py, src/components/Head.astro,

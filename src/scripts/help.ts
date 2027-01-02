@@ -2,6 +2,8 @@ import { requireElement, requireId } from "./dom.ts";
 import { storageOrNull } from "./theme.ts";
 import { countText, fuzzy, guidesHash, parseHash } from "./help-query.ts";
 import { matchScore, sectionFor } from "./guide-rank.ts";
+import { LONGEST_NAME, isOwn, parseAdvanced, readAdvanced, saveAdvanced, stackHash } from "./help-advanced.ts";
+import type { Advanced } from "./help-advanced.ts";
 import type { Tab } from "./help-query.ts";
 
 interface Channel {
@@ -17,13 +19,18 @@ interface App {
   chans: Channel[];
   web: string;
   guides: number;
+  // Shows only with Advanced on.
+  adv: boolean;
+  // Its place in the traffic flow: "kind:links" (scripts/help_advanced.py).
+  flow: string;
 }
 
 // Help, "My apps": the page lists every app (four part boxes, A-Z) and every guide in its HTML. With script this adds
 // the "Find your app" search, saving apps on this device (localStorage, nothing leaves the browser), the full app card
 // (a bottom sheet on a phone, a dialog on a computer), "Share link" (a #stack= link), the Help and Guides tabs
 // and the guide filters. Older addresses still land: #for-<app>, #guides-<part>, #kind-<kind>, #guides?part=…&q=…,
-// #ask-<app> (opens its card), #where-to-ask and a guide's own id.
+// #ask-<app> (opens its card), #where-to-ask and a guide's own id. "Advanced" adds building blocks, your own parts and
+// a drawing of how the traffic flows through My apps (help-advanced.ts, stack-flow.ts).
 const KEY = "howtoirl.myapps";
 const STEPS = [
   ["sender", "Camera and sender"],
@@ -70,7 +77,7 @@ export function initHelp() {
     apps[id] = {
       id: id,
       st: li.dataset.st ?? "",
-      n: requireElement(li, ".rn-n").textContent ?? "",
+      n: li.dataset.name ?? requireElement(li, ".rn-n").textContent ?? "",
       pl: li.dataset.pl ?? "",
       ini: requireElement(li, ".tile").textContent ?? "",
       chans: links.filter(function (l) {
@@ -78,6 +85,8 @@ export function initHelp() {
       }),
       web: links.find((link) => link.t === "Website")?.u ?? "",
       guides,
+      adv: li.classList.contains("adv"),
+      flow: li.dataset.fl ?? "",
     };
     order.push(id);
     // The name opens the full card; the extra links move into it.
@@ -86,8 +95,7 @@ export function initHelp() {
     b.type = "button";
     b.className = "rn";
     b.setAttribute("data-open", id);
-    b.innerHTML =
-      '<span class="rn-n">' + esc(apps[id].n) + "</span>" + requireElement(rn, "small").outerHTML;
+    b.append(requireElement(rn, ".rn-n"), requireElement(rn, "small"));
     rn.replaceWith(b);
   });
   function known(ids: unknown): string[] {
@@ -110,11 +118,22 @@ export function initHelp() {
   }
   let shared: string[] | null = null;
   let showing: "mine" | "shared" = "mine";
-  const cur = () => (showing === "shared" ? (shared ?? []) : mine);
+  // Advanced: with the switch off, its parts stay saved but leave the page, the drawing and the share link.
+  const adv = $("adv", HTMLInputElement);
+  let own = readAdvanced(),
+    sharedOwn: Advanced = { on: false, names: {} };
+  adv.checked = own.on;
+  const visible = (id: string) => adv.checked || !apps[id].adv;
+  const names = () => (showing === "shared" ? sharedOwn : own).names;
+  const title = (a: App) => names()[a.id] ?? a.n;
+  const cur = () => (showing === "shared" ? (shared ?? []) : mine).filter(visible);
   const has = (id: string) => cur().includes(id);
+  // A link can hold the same parts as mine, under other names.
+  const differs = () =>
+    !!shared && (shared.join() !== mine.join() || shared.some((id) => sharedOwn.names[id] !== own.names[id]));
 
   page.classList.add("ma-js");
-  Array.from(page.querySelectorAll<HTMLElement>(".search, .filters, .tog")).forEach(function (el) {
+  Array.from(page.querySelectorAll<HTMLElement>(".search, .filters, .tog, .own")).forEach(function (el) {
     el.hidden = false;
   });
 
@@ -187,7 +206,7 @@ export function initHelp() {
       '" aria-pressed="' +
       on +
       '" aria-label="Add ' +
-      esc(a.n) +
+      esc(title(a)) +
       ' to my apps">' +
       (on ? "✓" : "+") +
       "</button>"
@@ -210,6 +229,10 @@ export function initHelp() {
       );
     if (a.web)
       acts.push("<a" + (chans.length ? "" : ' class="p"') + ' href="' + esc(a.web) + '">Website</a>');
+    if (full && isOwn(a.id) && showing === "mine")
+      acts.push(
+        `<label class="own-name">Name it<span class="vh"> (${esc(a.n)})</span><input type="text" autocomplete="off" maxlength="${LONGEST_NAME}" data-own="${a.id}" value="${esc(names()[a.id] ?? "")}"></label>`,
+      );
     return (
       '<div class="card' +
       (full ? " full" : "") +
@@ -223,7 +246,7 @@ export function initHelp() {
       '<div class="ct"><b' +
       (nameId ? ' id="' + nameId + '"' : "") +
       ">" +
-      esc(a.n) +
+      esc(title(a)) +
       "</b><small>" +
       esc(a.pl) +
       "</small></div>" +
@@ -242,8 +265,7 @@ export function initHelp() {
   function renderMine() {
     const list = cur(),
       searching = !!q.value.trim();
-    const differs = shared && shared.join() !== mine.join();
-    $("shared").hidden = !differs;
+    $("shared").hidden = !differs();
     $("keep").hidden = showing !== "shared";
     $("flip").textContent = showing === "shared" ? "Show mine" : "Show shared";
     $("my-stack").hidden = !list.length || searching;
@@ -255,6 +277,47 @@ export function initHelp() {
       .join("");
     $("saved").hidden = $("clear").hidden = showing === "shared";
     if (!list.length && !popEl.hidden) pop(false);
+    renderFlow();
+  }
+  // How the traffic flows through the apps above. The drawing has a script of its own, which loads with the first one.
+  let draw: typeof import("./stack-flow.ts").flowHtml | undefined;
+  function renderFlow() {
+    const list = cur(),
+      on = adv.checked && list.length > 0,
+      listed = (kind: string) => list.some((id) => !isOwn(id) && apps[id].flow.startsWith(kind + ":")),
+      camera = listed("send"),
+      beside = listed("mix") || listed("hub");
+    $("flow").hidden = !!q.value.trim();
+    $("flow-hint").hidden = list.length > 0;
+    $("flow-mine").hidden = !on;
+    if (on && !draw)
+      import("./stack-flow.ts").then(
+        (flow) => {
+          draw = flow.flowHtml;
+          renderFlow();
+        },
+        () => {},
+      );
+    $("flow-mine").innerHTML =
+      on && draw
+        ? draw(
+            list.map((id) => {
+              const [does, links] = apps[id].flow.split(":"),
+                // Next to an app that sends, your own sender is the camera for it. Next to OBS or a hub, your own program
+                // can be anything; without them, it is what builds the picture.
+                kind = id === "own-sender" && camera ? "camera" : id === "own-tools" && beside ? "beside" : does,
+                name =
+                  names()[id] ??
+                  (id === "own-sender" ? "Your own " + (kind === "camera" ? kind : "sender") : apps[id].n);
+              return {
+                name,
+                said: isOwn(id) && !names()[id] ? name[0].toLowerCase() + name.slice(1) : name,
+                kind,
+                links: links.split(" "),
+              };
+            }),
+          )
+        : "";
   }
   function renderSearch() {
     const text = q.value.trim();
@@ -270,10 +333,11 @@ export function initHelp() {
     STEPS.forEach(function (s) {
       const its = order
         .filter(function (id) {
-          return apps[id].st === s[0];
+          return apps[id].st === s[0] && visible(id);
         })
         .map(function (id) {
-          return [fuzzy(text, apps[id].n + " " + id), apps[id]] as const;
+          const words = isOwn(id) ? title(apps[id]) + " my own or custom" : apps[id].n + " " + id;
+          return [fuzzy(text, words), apps[id]] as const;
         })
         .filter(function (x) {
           return x[0] > 0;
@@ -296,8 +360,12 @@ export function initHelp() {
           .join("") +
         "</div>";
     });
+    // Building blocks wait behind the switch.
+    const behind = hits ? [] : order.filter((id) => !visible(id) && !isOwn(id) && fuzzy(text, apps[id].n + " " + id));
+    if (behind.length)
+      html = `<p class="empty">Turn on Advanced to see ${esc(behind.map((id) => apps[id].n).join(", "))}.</p>`;
     results.innerHTML = html;
-    nomatch.hidden = hits > 0;
+    nomatch.hidden = hits + behind.length > 0;
   }
   function syncToggles() {
     Array.from(document.querySelectorAll<HTMLElement>("[data-t]")).forEach(function (b) {
@@ -360,7 +428,11 @@ export function initHelp() {
     popEl = $("share-pop"),
     shareUrlEl = $("share-url", HTMLInputElement);
   function shareUrl() {
-    return window.location.origin + window.location.pathname + "#stack=" + cur().join(",");
+    return (
+      window.location.origin +
+      window.location.pathname +
+      stackHash(cur(), { on: adv.checked, names: names() })
+    );
   }
   function pop(on: boolean, copied = false) {
     popEl.hidden = !on;
@@ -372,7 +444,9 @@ export function initHelp() {
       msg.innerHTML =
         "<b>" +
         (copied ? "Link copied." : "Copy this link.") +
-        "</b> Anyone with it sees these apps and where to get help.";
+        "</b> Anyone with it sees these apps" +
+        (cur().some((id) => names()[id]) ? ", the names you gave" : "") +
+        " and where to get help.";
     }, 30);
     shareUrlEl.scrollLeft = 0;
     if (!copied) shareUrlEl.focus();
@@ -426,17 +500,17 @@ export function initHelp() {
   $("clear").addEventListener("click", function () {
     mine = [];
     save();
+    saveAdvanced((own = { ...own, names: {} }));
     render();
     toast("Cleared");
     q.focus();
   });
   $("keep").addEventListener("click", function () {
-    mine = mine.concat(
-      (shared ?? []).filter(function (id) {
-        return mine.indexOf(id) === -1;
-      }),
-    );
+    // What the link showed stays as it was, in its order and with its names. What I had before comes after it.
+    const kept = shared ?? [];
+    mine = [...kept, ...mine.filter((id) => !kept.includes(id))];
     save();
+    saveAdvanced((own = { on: adv.checked, names: { ...own.names, ...sharedOwn.names } }));
     showing = "mine";
     shared = null;
     address("");
@@ -447,6 +521,26 @@ export function initHelp() {
   $("flip").addEventListener("click", function () {
     showing = showing === "shared" ? "mine" : "shared";
     render();
+  });
+  adv.addEventListener("change", function () {
+    own.on = adv.checked;
+    saveAdvanced(own);
+    render();
+  });
+  // Typing a name changes the card's title and the drawing; the field itself stays, so it keeps the focus.
+  page.addEventListener("input", function (e) {
+    const field = e.target;
+    if (!(field instanceof HTMLInputElement) || !field.dataset.own) return;
+    const app = apps[field.dataset.own],
+      box = field.closest(".card") ?? page;
+    own.names[app.id] = field.value.trim();
+    if (!field.value.trim()) delete own.names[app.id];
+    saveAdvanced(own);
+    requireElement(box, ".ct b").textContent = title(app);
+    requireElement(box, ".tog").setAttribute("aria-label", "Add " + title(app) + " to my apps");
+    // In the dialog, the card behind it changes too.
+    if (sheet.contains(field)) renderMine();
+    else renderFlow();
   });
   q.addEventListener("input", function () {
     renderMine();
@@ -465,6 +559,16 @@ export function initHelp() {
         inGrid = t.closest("#mine-grid"),
         cards = inGrid ? Array.from(inGrid.children) : [],
         at = inGrid ? cards.findIndex((card) => card === t.closest(".card")) : -1;
+      // A part from a link brings its name along, and a part that is removed takes its name with it.
+      if (isOwn(id)) {
+        if (mine.includes(id)) delete own.names[id];
+        else if (showing === "shared" && sharedOwn.names[id]) own.names[id] = sharedOwn.names[id];
+      }
+      // A link can turn the switch on without saving that. A part that only shows with it on saves it too.
+      if (apps[id].adv) {
+        if (!mine.includes(id)) own.on = adv.checked;
+        saveAdvanced(own);
+      }
       if (showing === "shared") showing = "mine";
       mine =
         mine.indexOf(id) !== -1
@@ -749,7 +853,10 @@ export function initHelp() {
     const h = parseHash(hash);
     if (h.stack) {
       shared = known(h.stack);
-      showing = shared.length && shared.join() !== mine.join() ? "shared" : "mine";
+      sharedOwn = parseAdvanced(hash);
+      // The link opens the way it was sent; only the visitor's own click on the switch is saved.
+      if (sharedOwn.on || shared.some((id) => apps[id].adv)) adv.checked = true;
+      showing = shared.length && differs() ? "shared" : "mine";
       if (!shared.length) shared = null;
     }
     const f = h.f;
@@ -764,6 +871,7 @@ export function initHelp() {
       gq.value = f.q;
     }
     const target = h.row ? document.getElementById(h.row) : null;
+    if (target?.classList.contains("adv")) adv.checked = true;
     const tabName = h.tab || (target && panels[1].contains(target) ? "guides" : "help");
     if (h.open && !apps[h.open]) {
       window.location.replace("links#" + h.open);
@@ -801,5 +909,7 @@ export function initHelp() {
   window.addEventListener("hashchange", function () {
     land(window.location.hash, false);
   });
+  // The examples make room once there is script to draw the visitor's own apps.
+  $("flow-examples", HTMLDetailsElement).open = false;
   land(window.location.hash, true);
 }
