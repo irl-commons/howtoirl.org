@@ -90,6 +90,14 @@ power.html:
   section: help.html
   next: {href: help.html, label: Help}
 
+first-backpack.html:
+  title: "Build your first backpack · How to IRL"
+  description: "The parts a streaming backpack needs, the checks before you buy them, and how to switch it on, test it at a desk and then outside."
+  section: help.html
+  part: sender
+  share_icon: backpack
+  next: {href: build.html, label: "Build your own backpack"}
+
 phone-setup.html:
   title: How to IRL stream with your phone · How to IRL
   description: "Stream IRL with just your phone: the app, a private test before you go live, adding a second connection with bonding, and a test that proves your stream goes over the second connection."
