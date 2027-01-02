@@ -13,14 +13,17 @@ HINTS = {
     'fix/picture-frozen.html': 'video image freeze freezing froze stuck stopped not moving still live',
     'fix/second-link-idle.html': 'second phone SIM modem dongle hotspot network idle zero traffic nothing unused',
     'fix/live-not-on-platform.html': 'viewers friends people offline not live phone says live nobody sees it nothing black Twitch YouTube',
+    'fix/picture-blocky.html': 'pixelated pixelation blurry walk walking moving blocks artifacts smeared grey bad quality',
+    'fix/sound-out-of-sync.html': 'lips desync synced late early delay',
+    'fix/stuck-on-brb.html': "BRB scene won't go away switch back NOALBS false",
     'something-wrong.html': 'stream cuts out lag laggy buffering choppy drops stopped disconnected',
     'power.html': 'modem restarts',
-    'one-phone.html': 'start first stream beginner not started yet Twitch',
+    'one-phone.html': 'start first stream beginner not started yet Twitch filming outside',
     'hybrid.html': 'desk and away screen mic muted hear chat phone feed broadcast gaming computer walk outside leave house',
     'more.html': 'phone gives up overheats hot sun shuts down dies battery died empty drains cooler fan',
     'satellite.html': 'no signal at all bars reception Starlink mountains forest sea boat countryside remote nowhere',
     'second-network.html': 'another SIM modem dongle Wi-Fi cellular combine both backup',
-    'why-bonding.html': 'full bars reception fast 5G crowd busy festival concert stadium event city',
+    'why-bonding.html': 'full bars reception fast 5G crowd busy festival event city',
     'better-picture.html': 'Sony Canon DSLR dark night quality capture card',
     'several-cameras.html': 'two three multiple second camera angles at once',
     'cloud.html': 'internet router broadband at home went down rent VPS',
@@ -32,6 +35,13 @@ HINTS = {
     'data-plans.html': 'GB per hour data usage calculator',
     'into-obs.html': 'phone video feed computer laptop scene switcher stats URL',
     'glossary.html#stats-url': 'scene switcher',
+    'stream-settings.html': 'best settings quality 1080p 720p 60fps 30fps kbps Mbps keyframe CBR H.264 encoder',
+    'crowds.html': 'concert festival match stadium convention busy venue Wi-Fi no upload full bars',
+    'chat-and-crew.html': 'read chat aloud text to speech TTS mod moderator helper remote OBS driving car',
+    'tips/do-not-disturb.html': 'phone call rings notification silence focus',
+    'tips/put-on-the-wind-cover.html': 'wind noise rumble dead cat windshield outdoors',
+    'tips/crop-out-the-stream-key.html': 'screenshot share leaked key secret reset',
+    'tips/twitch-disconnect-protection.html': 'stream ended by itself reconnect 90 seconds',
     'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input',
     'tips/plug-in-before-live.html': 'add power cable while live unplug change battery',
     'tips/clap-sync.html': 'audio delay out of sync lips mouth match voice late early',
@@ -44,6 +54,7 @@ HINTS = {
 # Direct a specific question to the relevant part of a long guide. Only
 # authored anchors can become destinations. Broader queries open the page.
 SECTIONS = {
+    'power.html': {'flying': 'plane|flight|airport|luggage|carry', 'cables': 'usb', 'runtime': 'last|size|mah|milliamp|hour'},
     'hybrid.html': {'break': 'brb|break|privacy', 'ending': 'end|finish|ending|stop phone|stop feed|stop streaming|still live'},
     'action-camera.html': {'usb-or-wifi': 'gopro|webcam|usb|sound', 'wifi': 'wifi|hotspot'},
     'phone-setup.html': {'test-where': 'inspector|twitch', 'what-counts': 'sim',
@@ -54,7 +65,8 @@ SECTIONS = {
     'one-phone.html': {'one-phone-ios': 'iphone|ipad', 'one-phone-android': 'android'},
     'something-wrong.html': {'show-something': 'tunnel|brb|show', 'ask-for-help': 'ask|write',
                              'drops': 'pixelated|blocky|stutter|walk|move'},
-    'why-bonding.html': {'shared-cell': 'crowd|crowded|busy|event|festival|concert|stadium'},
+    'why-bonding.html': {'shared-cell': 'crowd|crowded|busy|event|festival'},
+    'chat-and-crew.html': {'hear-chat': 'aloud|tts|speech', 'driving': 'driving|car', 'remote-obs': 'remote|tailscale'},
     'protocols.html': {'latency': 'latency'},
 }
 
@@ -74,6 +86,8 @@ APPS = {
     'fix/no-sound-or-alerts.html': ['moblin', 'obs-studio'],
     'fix/second-link-idle.html': ['moblin'],
     'fix/picture-frozen.html': ['obs-studio'],
+    'fix/sound-out-of-sync.html': ['moblin', 'obs-studio'],
+    'chat-and-crew.html': ['moblin', 'obs-studio'],
     'tips/watch-the-mic-meter.html': ['moblin'],
 }
 

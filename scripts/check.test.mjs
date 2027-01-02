@@ -17,7 +17,9 @@ const decode=s=>s.replaceAll('&amp;','&');
 const addr=name=>name==='index.html'?'':name.replace(/\.html$/,'');
 const link=name=>'/'+addr(name);
 // Answers in a folder: the problem answers are at fix/<id>.
-const FIX=['picture-frozen','no-sound-or-alerts','live-not-on-platform','second-link-idle'];
+const FIX=['picture-frozen','no-sound-or-alerts','live-not-on-platform','second-link-idle','picture-blocky','sound-out-of-sync','stuck-on-brb'];
+// Home shows the first four, Fix all of them.
+const HOME_FIX=FIX.slice(0,4);
 const answerFile=id=>FIX.includes(id)?`fix/${id}.html`:`${id}.html`;
 const fileOf=value=>{const p=value.replace(/^\.?\//,'');return !p?'index.html':/\.[a-z0-9]+$/.test(p)?p:`${p}.html`;};
 test('Every page has its canonical URL, metadata, one h1 and unique ids',()=>{
@@ -215,7 +217,8 @@ test('Home leads to the phone setup and checklist, followed by fixes, upgrades a
  assert.equal([...home.matchAll(/<img src="\/assets\/art\/[^"]+" class="day-art" [^>]+loading="lazy" alt=""/g)].length,4);
  const learn=home.split('<ul id="sims">')[1].split('</ul>')[0];
  assert.deepEqual([...learn.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),
-  ['/cloud','/satellite','/several-cameras','/glossary','/help','/data-plans','/why-bonding','/something-wrong','/protocols','/power','/phone-setup','/action-camera']);
+  ['/cloud','/satellite','/several-cameras','/glossary','/help','/data-plans','/why-bonding','/something-wrong','/protocols','/power','/phone-setup','/action-camera',
+   '/stream-settings','/crowds','/chat-and-crew']);
 });
 
 test('The homepage and app directory explain what is free before listing products',()=>{
@@ -493,8 +496,8 @@ test('Help: Guides list the site\'s own pages first, then every IRL Commons guid
  const own=h.slice(h.indexOf('id="g-own"'),h.indexOf('id="g-other"'));
  assert.deepEqual([...own.matchAll(/<a class="tt" href="([^"]+)">/g)].map(m=>m[1]),['/one-phone','/second-network','/hybrid','/better-picture',
   '/several-cameras','/cloud','/more','/satellite','/receiver','/into-obs','/build','/ready-made',
-  '/fix/live-not-on-platform','/fix/picture-frozen','/fix/no-sound-or-alerts','/fix/second-link-idle','/data-plans','/why-bonding',
-  '/something-wrong','/protocols','/power','/phone-setup','/action-camera',...config.pages.filter(n=>n.startsWith('tips/')).map(link)]);
+  '/fix/live-not-on-platform','/fix/picture-frozen','/fix/no-sound-or-alerts','/fix/second-link-idle','/fix/picture-blocky','/fix/sound-out-of-sync','/fix/stuck-on-brb','/data-plans','/why-bonding',
+  '/something-wrong','/protocols','/power','/phone-setup','/action-camera','/stream-settings','/crowds','/chat-and-crew',...config.pages.filter(n=>n.startsWith('tips/')).map(link)]);
  for(const m of own.matchAll(/<a class="tt"[^>]*>([^<]+)<\/a><span class="by">([^<]*)</g)) assert.ok(m[2]&&!m[2].toLowerCase().startsWith(m[1].toLowerCase()),m[1]);
  const guides=JSON.parse(readFileSync('node_modules/@irl-commons/data/data/guides.json','utf8')).guides;
  const other=h.slice(h.indexOf('id="g-other"'));
@@ -609,7 +612,7 @@ test('Each live problem has checks, sources and a way to get more help', ()=>{
  for(const id of FIX){
   const h=answerHtml(home,id);
   assert.ok(h.includes('<details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://'),id);
-  assert.ok(h.includes('Still stuck?')&&h.includes('href="/something-wrong"')&&h.includes('Hide your stream key'),id);
+  assert.ok(h.includes('Still stuck?')&&h.includes('href="/something-wrong"')&&h.includes('Crop your stream key out of screenshots'),id);
   if(id==='picture-frozen'){
    assert.match(h,/<div class="fix-branches"><h2>Is the picture still moving in the preview on your phone\?<\/h2>/);
    assert.match(docs.get('fix.html'),/data-search="[^"]*wi-fi camera[^"]*noalbs[^"]*"><a href="\/fix\/picture-frozen"/);
@@ -624,7 +627,8 @@ test('Each live problem has checks, sources and a way to get more help', ()=>{
 test('Guide pages: each section with claims ends in its Sources, each has a checklist, Home and Help link them', ()=>{
  const sourced={'something-wrong.html':['chain','drops'],'protocols.html':['pick','caller-listener','setups','latency'],'power.html':['runtime','cables','power-or-not','flying'],
   'phone-setup.html':['phone-only','private-test','second-connection','link-test'],
-  'action-camera.html':['usb-or-wifi','wifi']};
+  'action-camera.html':['usb-or-wifi','wifi'],'stream-settings.html':['upload','size','encoder'],'crowds.html':['venue-wifi','when-it-drops'],
+  'chat-and-crew.html':['hear-chat','driving','alerts','helpers','remote-obs']};
  const home=docs.get('index.html');
  for(const [name,ids] of Object.entries(sourced)){
   const text=docs.get(name);
@@ -664,7 +668,7 @@ test('The hybrid guide explains how to check for sound on a break and after the 
 test('Before you go live: a checklist on every answer but the symptom checks, that ticks without script', ()=>{
  const symptoms=FIX;
  const pages=answerPages();
- assert.equal(pages.length,16);
+ assert.equal(pages.length,19);
  for(const [name,text] of pages){
   const id=name.replace(/\.html$/,'').split('/').pop();
   const box=id==='one-phone'
@@ -757,13 +761,14 @@ test('Pages in folders work at any depth: links, assets, canonical, share card, 
  for(const name of FIX.map(answerFile))assert.ok(nav(name).includes('<a href="/fix" data-label="Fix" aria-current="true">'),`${name} marks Fix`);
 });
 
-test('Home and Fix share four symptoms, setup guides and phone shortcuts. Fix adds a copy button per problem',()=>{
+test('Home shows the first four symptoms and Fix all seven. Both share setup guides and phone shortcuts. Fix adds a copy button per problem',()=>{
  for(const name of ['index.html','fix.html']){
   const text=docs.get(name);
   const links=section=>[...section.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
   const symptoms=text.split('<ul class="symptoms">')[1].split('</ul>')[0];
-  const targets=FIX.map(id=>'/fix/'+id);
-  const labels=['Picture frozen','No sound or alerts','Nobody sees my stream','Second connection idle'];
+  const shown=name==='fix.html'?FIX:HOME_FIX;
+  const targets=shown.map(id=>'/fix/'+id);
+  const labels=['Picture frozen','No sound or alerts','Nobody sees my stream','Second connection idle','Picture blocky','Sound out of sync','Stuck on the BRB scene'].slice(0,shown.length);
   assert.deepEqual(links(symptoms).map(m=>m[1]),targets);
   assert.deepEqual(links(symptoms).map(m=>plain(m[2])),labels);
   const buttons=[...symptoms.matchAll(/<button [^>]*class="copy-link" data-copy="([^"]+)" aria-label="([^"]+)"[^>]* hidden>/g)];
@@ -798,9 +803,9 @@ test('/tips lists every tip; each tip has its answer, three steps, a check, its 
   assert.equal((how.match(/<ol class="checklist">(?:\s*<li>[\s\S]*?<\/li>){3}\s*<\/ol>/g)||[]).length,1,`${name}: three steps`);
   assert.ok(how.includes('<p><strong>Check:</strong> '),`${name}: the check`);
   assert.ok(/<ul class="bul">\s*<li/.test(how),`${name}: when it doesn't help`);
-  assert.ok(/<p>More in <a href="\/(?:phone-setup|power|fix\/[a-z-]+)(?:#[a-z-]+)?">/.test(how),`${name}: links the guide it comes from`);
+  assert.ok(/<p>More in <a href="\/(?:phone-setup|one-phone|power|something-wrong|fix\/[a-z-]+)(?:#[a-z-]+)?">/.test(how),`${name}: links the guide it comes from`);
   assert.ok(/<details class="more fold sources" open><summary>Sources<\/summary><p class="tip-src">[^<]*<a href="https:\/\//.test(how),`${name}: Sources`);
-  assert.equal((how.match(/<p class="stamp">Checked <time datetime="2026-11-22">/g)||[]).length,1,`${name}: Checked`);
+  assert.equal((how.match(/<p class="stamp">Checked <time datetime="\d{4}-\d{2}-\d{2}">/g)||[]).length,1,`${name}: Checked`);
  }
  assert.ok(/<li>If the picture looks hazy or lights have halos, gently wipe the lens/.test(docs.get('phone-setup.html'))&&docs.get('phone-setup.html').includes('href="https://support.apple.com/en-us/102514"'),'Phone setup: the sourced lens line');
 });

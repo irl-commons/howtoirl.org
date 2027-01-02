@@ -58,9 +58,19 @@ test('Questions lead to the relevant page in the built Fix index',async()=>{
   ['test on Twitch','/tips/twitch-test-mode'],
   ['Can chat hear me on BRB?','/hybrid'],
   ['My camera is on Wi-Fi. Should I turn Wi-Fi off to test?','/tips/wifi-off-test'],
+  ['5G keeps dropping','/tips/try-4g'],
+  ['How do I turn off 5G?','/tips/try-4g'],
   ['I stopped my phone. Am I still live?','/hybrid'],
   ['two SIMs in one iPhone','/phone-setup'],
   ['How many GB per hour?','/data-plans'],
+  ['my picture is pixelated','/fix/picture-blocky'],
+  ['blurry when I walk','/fix/picture-blocky'],
+  ['lips out of sync','/fix/sound-out-of-sync'],
+  ['stuck on BRB','/fix/stuck-on-brb'],
+  ['what bitrate for 1080p','/stream-settings'],
+  ['stream at a concert','/crowds'],
+  ['read chat aloud','/chat-and-crew'],
+  ['wind noise','/tips/put-on-the-wind-cover'],
  ]) assert.equal(top(q)[0],path,q+' → '+top(q).join(', '));
  for(const {href,title} of rows.filter(r=>r.href.startsWith('/tips/'))) assert.equal(top(title)[0],href,title);
  assert.deepEqual(top('zzzzzz'),[]);

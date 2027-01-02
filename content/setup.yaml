@@ -44,6 +44,7 @@
 # `back: history` says "Back" and returns to the answer the visitor came from, or to the cards.
 #
 # Home and Fix share the symptoms and featured setup guides. A glyph selects a symbol in assets/icons.svg.
+# Home shows the first four symptoms, so keep the most common ones on top.
 # The art and icon fields name illustrations in assets/art. Answers also use icon for link previews.
 # hold_back keeps a catalogue service out of every block on these pages, with the reason. Use it when
 # the site can't point to a public page for what the catalogue says, and take it out once it can.
@@ -58,6 +59,9 @@ groups:
       - {to: no-sound-or-alerts, glyph: volume-x, title: No sound or alerts}
       - {to: live-not-on-platform, glyph: eye-off, title: Nobody sees my stream}
       - {to: second-link-idle, glyph: wifi-off, title: Second connection idle}
+      - {to: picture-blocky, glyph: camera, title: Picture blocky}
+      - {to: sound-out-of-sync, glyph: volume-x, title: Sound out of sync}
+      - {to: stuck-on-brb, glyph: monitor-pause, title: Stuck on the BRB scene}
   - id: improve
     title: Improve your setup
     cards:
@@ -79,6 +83,9 @@ groups:
       - {href: power.html, icon: battery, title: "Power, and taking power banks on a flight", text: "Power banks, cables, flights"}
       - {href: phone-setup.html, icon: phone, title: How to IRL stream with your phone, text: "Set up, then test each connection"}
       - {href: action-camera.html, icon: action, title: Use an action camera in your stream, text: USB or Wi-Fi}
+      - {href: stream-settings.html, icon: meter, title: Pick your resolution and bitrate, text: "Settings that fit your upload"}
+      - {href: crowds.html, icon: tower, title: Stream from a crowd or event, text: "Full bars, but no upload"}
+      - {href: chat-and-crew.html, icon: multicam, title: "Chat, alerts and mods while you're out", text: "Hear chat and share the work"}
 
 answers:
   - id: more
@@ -462,7 +469,7 @@ answers:
           - 'A backpack, for a standalone camera or long days: <a href="#more">build or buy one</a>.'
       - title: Switch scenes while you are away
         before:
-          - "! Remote apps connect straight to OBS. A cloud OBS works from anywhere; OBS at home needs a way in, like the stream."
+          - '! <span id="switch-scenes">Remote apps</span> connect straight to OBS. A cloud OBS works from anywhere; OBS at home needs a way in, like the stream.'
           - Chat commands need no way in, and a mod can type them for you.
         select: [{tags: scene-control}]
         notes:
@@ -785,3 +792,181 @@ answers:
       - {label: "SRTLA sender (source code)", url: "https://github.com/BELABOX/srtla/blob/main/srtla_send.c"}
       - {label: "Moblin: SRT settings (source code)", url: "https://github.com/eerimoq/moblin/blob/main/Moblin/View/Settings/Streams/Stream/Srt/StreamSrtSettingsView.swift"}
       - {label: "Moblink README", url: "https://github.com/eerimoq/moblink"}
+
+  - id: picture-blocky
+    dir: fix
+    back: {href: fix.html, label: All fixes}
+    icon: camera
+    preview: camera
+    title: Picture blocky
+    summary: 'When does it happen: when you move, only in some places, or all the time?'
+    check:
+      text: When does the picture break up?
+      choices:
+        motion:
+          label: When I walk or pan
+          text: Hold the camera still for ten seconds. Does the picture clear up?
+          choices:
+            clears:
+              label: Yes, it clears up
+              text: 'There may be too little bitrate for that much movement. At your next break, go down one size. <a href="stream-settings.html#size">Pick a size that fits your bitrate</a>.'
+            stays:
+              label: No, it stays blocky
+              text: 'Look at the bitrate in your app. If it’s far below what you set, the connection is probably the limit. Try another spot, and go down one size at your next break. <a href="something-wrong.html#lower-bitrate">Why your app lowers it</a>.'
+        places:
+          label: Only in some places
+          text: Does the bitrate in your app drop at the same time?
+          choices:
+            drops:
+              label: Yes, it drops
+              text: 'Your app may be lowering the bitrate to keep the stream going. Walk to another spot, and give the bitrate time to climb again.'
+            holds:
+              label: No, it holds
+              text: 'On SRT or SRTLA, see whether your receiver’s dropped packets go up when the picture breaks up. If they do, <a href="protocols.html#latency">check your SRT latency</a>. Streaming straight to the platform? Compare the same spot on another network in a private test.'
+        always:
+          label: All the time
+          text: Is the preview on your phone sharp?
+          choices:
+            sharp:
+              label: Yes, it’s sharp
+              text: 'Then the problem starts after the camera. Check that the bitrate in your app <a href="stream-settings.html#size">fits the size you picked</a>. If you use OBS, check the same there.'
+            soft:
+              label: No, it’s soft there too
+              text: '<a href="tips/wipe-the-lens.html">Wipe the lens</a>, then check which camera and zoom you’re using.'
+        one-viewer:
+          label: Only one viewer sees it
+          text: 'Ask a second viewer. If theirs looks fine, have the first one reload and pick a higher quality in the player. You don’t need to change anything on stream.'
+    layout: steps
+    blocks:
+      - title: Match the size to your bitrate
+        before:
+          - 'A bigger picture needs more <a class="gl" href="glossary.html#bitrate">bitrate</a>. So do 60 frames per second. With too little, the picture turns blocky, and you often see it first when you walk or pan.'
+          - "At your next break, go down one size: from 1080p to 720p, or from 60 to 30 fps. Then compare the same walk."
+          - '! More bitrate only helps if your upload can carry it. <a href="stream-settings.html#upload">Check your upload first</a>.'
+      - title: Look for lost data
+        before:
+          - "Grey, smeared or torn patches that come and go can mean that parts of the video never arrived, or arrived too late."
+          - 'With SRT or SRTLA, a higher <a class="gl" href="glossary.html#srt-latency">SRT latency</a> gives late pieces more time. It also adds delay. <a href="protocols.html#latency">How to pick it</a>.'
+          - "! Change one setting at a time, in a private test."
+      - title: If you use OBS, compare both sides
+        before:
+          - "Look at your feed in OBS, then at your channel. If it's sharp in OBS and blocky on the channel, check OBS's own resolution and bitrate."
+          - "OBS sends its own stream to the platform. If your feed arrives blocky, OBS can't bring the lost detail back."
+    sources:
+      - {label: "Twitch: Broadcasting Guidelines", url: "https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US"}
+      - {label: "YouTube: encoder settings", url: "https://support.google.com/youtube/answer/2853702"}
+      - {label: "SRT: socket options (late packets)", url: "https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md"}
+
+  - id: sound-out-of-sync
+    dir: fix
+    back: {href: fix.html, label: All fixes}
+    icon: microphone
+    preview: volume-x
+    title: Sound out of sync
+    summary: 'Clap once on camera and watch it back. Is the sound always off by the same amount, or did it start after a dropout?'
+    check:
+      text: What do you notice?
+      choices:
+        dropout:
+          label: It started after a dropout
+          text: Does your feed go through OBS?
+          choices:
+            in-obs:
+              label: Yes
+              text: 'With NOALBS, type <code>!fix</code> in chat while the scene with your feed is on air. Without it, restart the source with your feed in OBS, or ask a helper at the PC. That interrupts the picture for a moment. Then clap again.'
+            direct:
+              label: No, straight to the platform
+              text: 'Ask a second viewer to reload and listen. If they hear it too, stop and restart the stream at a break.'
+        constant:
+          label: It’s always off by the same amount
+          text: Do picture and sound come from two devices, such as an action camera and a mic on your phone?
+          choices:
+            two-devices:
+              label: Yes, from two devices
+              text: 'Do you hear the clap before your hands meet? Delay the mic. Do you hear it after? Then the sound has to come earlier. Change it a little at a time in a private test, and clap again.'
+            one-device:
+              label: No, from one
+              text: 'Look for a delay you set earlier, in your app and in OBS. Set it to zero and clap again. Still off, or no delay there? Set one as in step 3 below.'
+        drifts:
+          label: It gets worse over time
+          text: 'A fixed delay won’t fix that. In a private test, clap at the start and again after ten minutes. Start with one camera and one mic, then add the rest one by one. The device that brings the drift back is the one to change.'
+        headphones:
+          label: I only notice it on Bluetooth headphones
+          text: 'Bluetooth can add a delay of its own. Listen with wired headphones, or ask a viewer, before you change anything.'
+    layout: steps
+    blocks:
+      - title: Find where it starts
+        before:
+          - '<a href="tips/clap-sync.html">Clap once on camera</a>. Check a recording from your phone first, then OBS, then your channel.'
+          - "The first place where the clap is off is the place to fix."
+          - "! Check the channel on a second device with wired headphones. Bluetooth can delay the sound."
+      - title: After a dropout, restart the source
+        before:
+          - "After a bad moment, OBS's own media source can leave the sound glitchy and out of sync until you restart it. That interrupts the feed for a moment."
+          - 'With NOALBS, <code>!fix</code> in chat does it for you, but only in the scene that''s on air. If you''re on a break scene without the feed, restart the source in OBS yourself.'
+          - 'If it keeps happening, try a source made for IRL, such as {obs-irl-source}.'
+      - title: If it's always the same, set a delay
+        before:
+          - "In Moblin, open the audio settings, then Delays. The number is in seconds. A positive number makes the sound later, a negative number makes it earlier."
+          - "In OBS, open Edit, then Advanced Audio Properties, and change the Sync Offset of the source with the sound. Plus and minus work the same way, but OBS counts in milliseconds: 0.10 s in Moblin is 100 ms in OBS."
+          - "In another app, look for a mic or audio delay in its sound settings, and check which unit it uses."
+          - "! Set the delay in one place only. If you change it in the app and in OBS, the two add up."
+    sources:
+      - {label: "BELABOX: audio glitching in OBS", url: "https://belabox.net/obs-audio-glitching.html"}
+      - {label: "NOALBS: chat commands", url: "https://docs.noalbs.com/reference/chat-commands/"}
+      - {label: "Moblin: mic delay (source code)", url: "https://github.com/eerimoq/moblin/blob/66162ede0ae341e3bb7ac66f94c354b5de565cb7/Moblin/View/Settings/Audio/MicsDelaySettingsView.swift"}
+      - {label: "OBS: audio mixer guide", url: "https://obsproject.com/kb/audio-mixer-guide"}
+      - {label: "OBS: Sync Offset (source code)", url: "https://github.com/obsproject/obs-studio/blob/master/frontend/data/locale/en-US.ini"}
+      - {label: "Sony: sound delay over Bluetooth", url: "https://helpguide.sony.net/tv/jusltn1/v1/en-003/04-06_02.html"}
+
+  - id: stuck-on-brb
+    dir: fix
+    back: {href: fix.html, label: All fixes}
+    icon: studio
+    preview: monitor-pause
+    title: Stuck on the BRB scene
+    summary: 'First find out whether your video reaches the receiver. If it does, check the picture in OBS and go back on air by hand.'
+    check:
+      text: 'Open your receiver’s <a href="glossary.html#stats-url">statistics page</a>. Does it show a bitrate for your stream right now?'
+      choices:
+        arriving:
+          label: Yes, it’s arriving
+          text: 'Turn off automatic switching, and check in OBS that BRB is still on air. Turn on Studio Mode and click your live scene once. Look at the preview, or ask a helper to. If the picture moves and is safe to show, click Transition, then turn automatic switching back on. What happens?'
+          choices:
+            frozen:
+              label: The picture in OBS is frozen or black
+              text: 'Leave automatic switching off, so BRB stays up. Restart the source with your feed in OBS. Check picture and sound, switch to your live scene, then turn automatic switching back on.'
+            stays:
+              label: My live scene stays on
+              text: 'Check your channel to make sure viewers see you. Later, check that automatic switching is on and that it reads the right receiver.'
+            returns:
+              label: It jumps back to BRB
+              text: 'The scene switcher still thinks your feed is gone or weak. Turn automatic switching off for now and switch by hand. Later, compare its limits with your normal bitrate, then turn it back on.'
+        nothing:
+          label: No, nothing arrives
+          text: 'Then BRB is doing its job. Check that your app is still sending, then <a href="something-wrong.html#drops">check the connection</a>.'
+        unknown:
+          label: I can’t see the receiver
+          text: 'Follow step 1 below, or ask someone who already has access to your OBS to do it. Never send anyone the link to your statistics: it can contain your stream key.'
+    layout: steps
+    blocks:
+      - title: Go back on air by hand
+        before:
+          - 'Turn off automatic switching first, so your live scene can''t go on air before you''ve checked it. NOALBS calls it "Auto switch".'
+          - "In OBS, check that BRB is still on air. Turn on Studio Mode and click your live scene once. It opens in the preview, and viewers don't see it yet."
+          - "Is the picture moving and safe to show? Click Transition and look at your channel. Then turn automatic switching back on."
+          - 'With NOALBS, you can type <code>!switch</code> and the scene name in chat. In NOALBS Cloud, only you and the members of your workspace can use it, unless you open it to your mods.'
+      - title: Check that the switcher sees your feed
+        before:
+          - 'Is automatic switching on?'
+          - 'Is it reading the right <a class="gl" href="glossary.html#stats-url">stats URL</a>, with the right stream name or key? A switcher in the cloud can''t reach an address inside your home, such as 192.168.1.20.'
+          - 'Which scene is on air? NOALBS switches between LIVE, LOW and BRB by itself, even if you picked one of them by hand. It doesn''t switch away from a separate Privacy scene. It switches away from Starting only if "Then switch to LIVE" is on.'
+      - title: Check the limits
+        before:
+          - 'If the limit for LOW or BRB is above your normal bitrate, the switcher leaves your live scene although the feed is fine. NOALBS Cloud starts with LOW at 800 kbps, and BRB only when there''s no feed.'
+          - 'Test it: stop the phone feed, wait for BRB, start it again, and check that your live scene comes back. NOALBS Cloud only switches while OBS is streaming. To test without going live, turn off "Only while streaming" first, and turn it back on afterwards.'
+    sources:
+      - {label: "NOALBS: troubleshooting", url: "https://docs.noalbs.com/guides/troubleshooting/"}
+      - {label: "NOALBS: scenes", url: "https://docs.noalbs.com/guides/scenes/"}
+      - {label: "NOALBS: switching", url: "https://docs.noalbs.com/guides/switching/"}
+      - {label: "NOALBS: chat commands", url: "https://docs.noalbs.com/reference/chat-commands/"}
