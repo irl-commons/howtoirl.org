@@ -375,6 +375,8 @@ test('Fix search works by keyboard, dismisses results and opens the selected gui
   await input.fill('zzzzzz');
   assert.match(await results.innerText(),/No matches/);
   await input.fill('wind noise');
+  assert.equal(await results.locator('a').first().getAttribute('href'),'/tips/put-on-the-wind-cover');
+  await input.fill('jacket rubbing on mic');
   assert.equal(await results.locator('a').first().getAttribute('href'),'/tips/watch-the-mic-meter#walking');
   await input.fill('frozen');
   await input.press('Enter');
@@ -416,6 +418,9 @@ test('Guided fixes work with and without script on a small phone',async()=>{
     ['fix/no-sound-or-alerts',['check','voice','silent-meter'],/USB webcam/],
     ['fix/live-not-on-platform',['check','missing','direct'],/test mode/],
     ['fix/second-link-idle',['check','listed','zero'],/private test/],
+    ['fix/picture-blocky',['check','motion','clears'],/go down one size/],
+    ['fix/sound-out-of-sync',['check','constant','two-devices'],/before your hands meet\? Delay the mic/],
+    ['fix/stuck-on-brb',['check','arriving','returns'],/switch by hand/],
    ];
    for (const [path,ids,expected] of scenarios) {
     await page.goto(server.origin+'/'+path+'?ref=example');

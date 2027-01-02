@@ -497,6 +497,8 @@ details.more > p { font-size: 16px; padding-left: calc(1ch + 10px); }
 
 
 .step { padding: var(--s3) 0 var(--s4); border-top: 2px solid var(--fg); scroll-margin-top: var(--s2); }
+/* A link to this line also shows the step heading above it. */
+#switch-scenes { scroll-margin-top: 96px; }
 .step + .step { margin-top: var(--s4); }
 .step :is(h1, h2) { font-size: var(--t-h2); line-height: 1.15; margin: 8px 0 var(--s3); }
 .step h3, .step.result h2, .step.question h2 { font-size: 17px; margin: var(--s3) 0 6px; }
