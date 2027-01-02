@@ -8,6 +8,7 @@ import phoneStyles from '../styles/phone.css?url';
 import fixStyles from '../styles/fix-detail.css?url';
 import linksStyles from '../../.generated/links-filters.css?url';
 import share from '../../.generated/share.json';
+import structuredData from '../../.generated/structured-data.json';
 const {page} = Astro.props;
 const sectionStyles = page.stylesheet ? linksStyles
   : ['index.html', 'fix.html'].includes(page.name) ? hubStyles
@@ -19,6 +20,7 @@ const file = share.pages[page.name];
 const image = `https://${site.domain}/${file}?v=${share.images[file].v}`;
 const alt = share.images[file].alt;
 const other = {en: 'de', de: 'en'}[page.lang];
+const jsonLd = structuredData[page.name];
 ---
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,3 +47,4 @@ const other = {en: 'de', de: 'en'}[page.lang];
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href={siteStyles}>
 {sectionStyles && <link rel="stylesheet" href={sectionStyles}>}
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
