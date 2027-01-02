@@ -9,7 +9,8 @@
 #           in this block only. A note starting with "'s" follows the name directly.
 #           {service-id} in any text becomes a link to that service.
 #   check: a question with choices for live troubleshooting. Each choice has a stable
-#          fragment id, a label, text and optional follow-up choices.
+#          fragment id, a label and text. End with follow-up choices or a short
+#          message a reader can share. Include only what the answers establish.
 #   before / after: plain lines above or below the services.
 # The build fails on a key or value IRL Commons doesn't know, on a tagged service that no
 # block with that tag picks up, and on a note for a service the block no longer selects.
@@ -603,6 +604,7 @@ answers:
       choices:
         arriving:
           label: Yes, the picture moves
+          message: The dashboard shows moving video on the right channel, but viewers can’t see the stream.
           text: 'Check the audience setting. A private stream or a preview can receive video without showing it publicly. Keep it private if you’re testing. Ready to broadcast? Check the scene and sound before you go live.'
         missing:
           label: No video arrives
@@ -610,15 +612,19 @@ answers:
           choices:
             direct:
               label: Straight to the platform
+              message: The phone sends straight to the platform. No video shows up in the channel dashboard.
               text: 'Check the channel and the upload rate in the app. On Twitch, check for <a href="tips/twitch-test-mode.html">bandwidth test mode</a>. Keep the key off screen. Only leave test mode when you mean to broadcast.'
             via-hub:
               label: Through OBS or a cloud hub
+              message: The stream goes through a hub. No video shows up in the channel dashboard. Can you check the hub preview?
               text: 'Look for motion in the hub. No picture there? <a href="something-wrong.html#where-to-look">Trace the incoming feed</a>. If it moves, check whether the hub is sending to the intended channel. Starting its output can put you on air.'
             destination:
               label: I’m not sure
+              message: No video shows up in the channel dashboard. Can you help me check where the phone is sending it?
               text: 'Check the <a href="phone-setup.html#where-it-sends">destination in the app</a> privately. Ask your helper which device sends to the platform. Keep the address and key to yourself.'
         viewer:
           label: I can only see the public channel
+          message: I can’t see the stream on the public channel. Can you check the channel dashboard?
           text: 'Ask a second viewer to open the channel in a fresh player. If neither sees you, ask whoever runs the stream to check where the picture stops.'
     layout: steps
     blocks:
@@ -656,9 +662,11 @@ answers:
           choices:
             phone-camera:
               label: The phone camera
+              message: I’m using the phone camera. I waved, but the phone preview stayed frozen.
               text: 'Check the selected camera. If the phone is hot, <a href="#more">move it into shade</a>. Restarting the app interrupts the feed.'
             external-camera:
               label: A separate camera
+              message: I’m using a separate camera. I waved, but the phone preview stayed frozen.
               text: 'Check the camera’s screen and power. Keep cables and Wi-Fi connected until you know <a href="action-camera.html#usb-or-wifi">which link carries the picture</a>.'
         moving:
           label: I see it on my phone, but viewers don’t
@@ -666,6 +674,7 @@ answers:
           choices:
             direct:
               label: Straight to the platform
+              message: I’m streaming straight to the platform. I see my wave on the phone, but viewers don’t see it.
               text: 'Check the upload rate and platform preview. If the wave arrives, ask another viewer to check. If the rate drops, <a href="something-wrong.html#drops">check the connection</a>.'
             via-hub:
               label: Through a receiver or OBS
@@ -673,12 +682,15 @@ answers:
               choices:
                 hub-moving:
                   label: Yes, the wave arrives
+                  message: My wave shows up on the phone and in the hub preview, but viewers don’t see it.
                   text: 'Does the scene on air move too? If so, check the hub output and platform dashboard. Ask a viewer to confirm a new wave.'
                 hub-frozen:
                   label: No, or I only have statistics
+                  message: I see my wave on the phone, but viewers don’t see it. I can’t confirm motion at the hub. Can you check there?
                   text: 'A bitrate alone can’t confirm motion. <a href="something-wrong.html#where-to-look">Compare upload and receiver readings</a> at the same time. Ask a helper to watch the preview.'
             unknown-route:
               label: I’m not sure
+              message: My wave shows up on the phone, but viewers don’t see it. Where does the feed go after the phone?
               text: 'Ask someone to check the dashboard while you <a href="phone-setup.html#where-it-sends">identify the destination</a>. Keep the address and key private.'
     layout: branches
     blocks:
@@ -718,22 +730,26 @@ answers:
           choices:
             silent-meter:
               label: No, it stays still
+              message: Viewers can’t hear my voice. The mic meter stays still when I speak.
               text: 'Check mute and the mic selected in this scene. Using a GoPro as a USB webcam? <a href="action-camera.html#usb-or-wifi">Check which device provides the sound</a>.'
             active-meter:
               label: Yes, it moves
+              message: Viewers can’t hear my voice. The mic meter moves when I speak.
               text: 'Streaming directly? Have a helper listen on the channel with headphones. With OBS, check the source meter and mute button in the live scene first. Speak again and have the helper repeat what they heard.'
         alerts:
           label: Only alerts are missing
+          message: Viewers can hear me, but not the alerts. Can you check the alert source?
           text: 'Can you see the alert? If it appears silently, check its audio in the mixer. If it never appears, check that the alert source is visible in the current scene. Save test alerts for a private rehearsal.'
         one-viewer:
           label: Only one viewer reports a problem
+          message: One viewer reported a sound problem. Can you listen on the channel too?
           text: 'Ask another viewer to listen. If they hear you, have the first viewer check the player mute button, device volume and connected headphones before changing anything on stream.'
     layout: steps
     blocks:
       - title: Check the mic
         before:
           - 'Hearing an echo? Mute the player on your second device. If viewers still hear two copies, check whether <a href="#several-cameras">two feeds carry the same sound</a>.'
-          - "Speak into the mic. Check that the right input is selected and its level moves with your words."
+          - 'Speak into the mic. Check that the right input is selected and its level moves with your words. If your voice gets hard to understand outside, <a href="tips/watch-the-mic-meter.html#walking">try a short walking test</a> before your next stream.'
           - '! A scene can switch to another mic. In Moblin that''s a scene''s Override setting (a <a class="gl" href="glossary.html#mic-override">mic override</a>). Check the mic of the scene you''re in.'
       - title: If you use OBS, check the mixer
         before:
@@ -761,6 +777,7 @@ answers:
       choices:
         absent:
           label: No, it’s missing
+          message: The second connection is missing from the bonding list in the app.
           text: 'Check that your spare phone or hotspot has signal and mobile data, and that your streaming phone is still connected to it. <a href="phone-setup.html#what-counts">Check what counts as a second connection</a>.'
         listed:
           label: Yes, both are listed
@@ -768,12 +785,15 @@ answers:
           choices:
             some-traffic:
               label: Yes, the share changes
+              message: Both connections are listed. The second one is carrying some traffic.
               text: 'The links can carry different amounts. If viewers still see fresh video, leave the setup alone. Test each link privately later to see if it can carry the stream by itself.'
             zero:
               label: It stays at zero
+              message: Both connections are listed. The second one stayed at zero for a minute.
               text: 'Keep the working link on while live. Later, in a <a href="phone-setup.html#link-test">private test</a>, check each link separately and watch for fresh motion on another device. Keep any camera connection intact.'
         unsure:
           label: I can’t see those numbers
+          message: I can’t see how much traffic each connection carries. Can you check the receiver statistics?
           text: 'Ask your helper to check the receiver statistics. If you only have a combined bitrate, it can’t tell you which link is working. Plan a <a href="phone-setup.html#link-test">private test</a>.'
     layout: steps
     blocks:
@@ -809,9 +829,11 @@ answers:
           choices:
             clears:
               label: Yes, it clears up
+              message: The picture breaks up when I move. It cleared up when I held the camera still for ten seconds.
               text: 'There may be too little bitrate for that much movement. At your next break, go down one size. <a href="stream-settings.html#size">Pick a size that fits your bitrate</a>.'
             stays:
               label: No, it stays blocky
+              message: The picture stayed blocky even with the camera still for ten seconds. Can you check the bitrate?
               text: 'Look at the bitrate in your app. If it’s far below what you set, the connection is probably the limit. Try another spot, and go down one size at your next break. <a href="something-wrong.html#lower-bitrate">Why your app lowers it</a>.'
         places:
           label: Only in some places
@@ -819,9 +841,11 @@ answers:
           choices:
             drops:
               label: Yes, it drops
+              message: The picture breaks up in certain places and the bitrate drops at the same time.
               text: 'Your app may be lowering the bitrate to keep the stream going. Walk to another spot, and give the bitrate time to climb again.'
             holds:
               label: No, it holds
+              message: The picture breaks up in certain places but the bitrate holds. Can you check for dropped packets?
               text: 'On SRT or SRTLA, see whether your receiver’s dropped packets go up when the picture breaks up. If they do, <a href="protocols.html#latency">check your SRT latency</a>. Streaming straight to the platform? Compare the same spot on another network in a private test.'
         always:
           label: All the time
@@ -829,12 +853,15 @@ answers:
           choices:
             sharp:
               label: Yes, it’s sharp
+              message: The picture is always blocky for viewers. The preview on my phone looks sharp.
               text: 'Then the problem starts after the camera. Check that the bitrate in your app <a href="stream-settings.html#size">fits the size you picked</a>. If you use OBS, check the same there.'
             soft:
               label: No, it’s soft there too
+              message: The picture is always soft, even in the preview on my phone.
               text: '<a href="tips/wipe-the-lens.html">Wipe the lens</a>, then check which camera and zoom you’re using.'
         one-viewer:
           label: Only one viewer sees it
+          message: One viewer reports a blocky picture. Does it look clear for you?
           text: 'Ask a second viewer. If theirs looks fine, have the first one reload and pick a higher quality in the player. You don’t need to change anything on stream.'
     layout: steps
     blocks:
@@ -873,9 +900,11 @@ answers:
           choices:
             in-obs:
               label: Yes
+              message: Sound and picture went out of sync after a dropout. The feed goes through OBS. Can you check the source?
               text: 'With NOALBS, type <code>!fix</code> in chat while the scene with your feed is on air. Without it, restart the source with your feed in OBS, or ask a helper at the PC. That interrupts the picture for a moment. Then clap again.'
             direct:
               label: No, straight to the platform
+              message: Sound and picture went out of sync after a dropout. I stream straight to the platform. Is it still off after you reload?
               text: 'Ask a second viewer to reload and listen. If they hear it too, stop and restart the stream at a break.'
         constant:
           label: It’s always off by the same amount
@@ -883,15 +912,19 @@ answers:
           choices:
             two-devices:
               label: Yes, from two devices
+              message: The sound is always off by the same amount. Sound and picture come from separate devices.
               text: 'Do you hear the clap before your hands meet? Delay the mic. Do you hear it after? Then the sound has to come earlier. Change it a little at a time in a private test, and clap again.'
             one-device:
               label: No, from one
+              message: The sound is always off by the same amount. Sound and picture come from the same device.
               text: 'Look for a delay you set earlier, in your app and in OBS. Set it to zero and clap again. Still off, or no delay there? Set one as in step 3 below.'
         drifts:
           label: It gets worse over time
+          message: The sound drifts further out of sync over time. Do you hear it too?
           text: 'A fixed delay won’t fix that. In a private test, clap at the start and again after ten minutes. Start with one camera and one mic, then add the rest one by one. The device that brings the drift back is the one to change.'
         headphones:
           label: I only notice it on Bluetooth headphones
+          message: I only hear a delay on Bluetooth headphones. Can you listen on a different device?
           text: 'Bluetooth can add a delay of its own. Listen with wired headphones, or ask a viewer, before you change anything.'
     layout: steps
     blocks:
@@ -935,18 +968,23 @@ answers:
           choices:
             frozen:
               label: The picture in OBS is frozen or black
+              message: The receiver shows a bitrate but the picture in OBS is frozen or black. Please keep BRB up.
               text: 'Leave automatic switching off, so BRB stays up. Restart the source with your feed in OBS. Check picture and sound, switch to your live scene, then turn automatic switching back on.'
             stays:
               label: My live scene stays on
+              message: The receiver shows a bitrate and the live scene stayed on after I switched back. Can you see me?
               text: 'Check your channel to make sure viewers see you. Later, check that automatic switching is on and that it reads the right receiver.'
             returns:
               label: It jumps back to BRB
+              message: The receiver shows a bitrate but the switcher keeps going back to BRB. Can you check its limits?
               text: 'The scene switcher still thinks your feed is gone or weak. Turn automatic switching off for now and switch by hand. Later, compare its limits with your normal bitrate, then turn it back on.'
         nothing:
           label: No, nothing arrives
+          message: The stream is on BRB and the receiver shows no incoming bitrate. Can you check the connection?
           text: 'Then BRB is doing its job. Check that your app is still sending, then <a href="something-wrong.html#drops">check the connection</a>.'
         unknown:
           label: I can’t see the receiver
+          message: I can’t see the receiver. Can you check whether my feed is arriving?
           text: 'Follow step 1 below, or ask someone who already has access to your OBS to do it. Never send anyone the link to your statistics: it can contain your stream key.'
     layout: steps
     blocks:

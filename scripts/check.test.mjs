@@ -580,6 +580,11 @@ test('Each fix gives a guided route and keeps the full checks in the page',()=>{
  for(const id of FIX) {
   const page=docs.get('fix/'+id+'.html');
   assert.match(page,/<details class="more fold" id="check"><summary>Check one step at a time<\/summary>/);
+  // Each route ends in one message, and the link in it opens the advice it came from.
+  const messages=[...page.matchAll(/data-copy="([^"]+) https:\/\/howtoirl\.org\/fix\/([a-z-]+)#([a-z-]+)"/g)];
+  assert.equal(messages.length,page.match(/<summary>Message for a helper<\/summary>/g)?.length,id);
+  assert.ok(messages.length>=4,id);
+  for(const [,,on,step] of messages){assert.equal(on,id);assert.ok(page.includes(`<p id="${step}">`),step);}
   assert.ok(page.match(/name="check"/g).length>=2,id);
   assert.ok(page.includes('Still stuck?'),id);
  }
@@ -593,7 +598,7 @@ test('Every answer has its own page, title, description and share image; old hom
   const title=plain(text.match(/<h1 id="[^"]+">[\s\S]*?<\/h1>/)[0]);
   assert.ok(text.includes(`<title>${title.replaceAll("'",'&#39;')} · How to IRL</title>`)||text.includes(`<title>${title} · How to IRL</title>`),name);
   assert.ok(text.includes(`<meta property="og:image" content="https://howtoirl.org/assets/share/${flat}.png?v=`),name);
-  assert.equal((text.match(/class="copy-link"/g)||[]).length,1,name);
+  assert.equal((text.match(/class="copy-link" data-copy="https:/g)||[]).length,1,name);
   assert.ok(text.includes(`class="copy-link" data-copy="https://howtoirl.org/${id}" hidden>`),name);
   const fallback=id==='one-phone'||id.startsWith('fix/')?
    `<a class="send-link" href="/${id}">Link to send</a>`:

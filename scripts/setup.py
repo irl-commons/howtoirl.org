@@ -512,23 +512,39 @@ def fix_branches(a: dict, by_id: dict) -> str:
     return f'<div class="fix-branches"><h3>{a["summary"]}</h3>\n' + '\n'.join(cards) + '</div>'
 
 
-def guided_check(check: dict, by_id: dict, key: str = 'check', group: str = '') -> str:
+def guided_check(check: dict, by_id: dict, path: str, key: str = 'check', group: str = '') -> str:
     """Native disclosures keep one answer open per question, even without script.
     Stable ids let a helper link to a specific answer via the site's normal fold handling."""
     if not re.fullmatch(r'[a-z][a-z0-9-]*', key) or (group and not check.get('label')):
         raise ValueError(f'Invalid guided check id or label: {key}')
     name = f' name="{group}"' if group else ''
     body = link_services(check['text'], by_id)
-    children = ''.join(guided_check(child, by_id, child_id, key)
-                       for child_id, child in check.get('choices', {}).items())
+    choices = check.get('choices', {})
+    message = check.get('message')
+    if bool(choices) == bool(message):
+        raise ValueError(f'Expected either more choices or a message for {key}')
+    if choices:
+        step = ''
+        children = ''.join(guided_check(child, by_id, path, child_id, key)
+                           for child_id, child in choices.items())
+    else:
+        # Target the advice inside the disclosure so browsers open it even
+        # without script. Both links use the published path, never a query string.
+        anchor = f'{key}-step'
+        step = f' id="{anchor}"'
+        copy = html.escape(f'{message} {SITE}{address(path)}#{anchor}')
+        children = (f'<details class="more"><summary>Message for a helper</summary>'
+                    f'<p>{esc(message)} <a href="{path}#{anchor}">Link to this step</a></p>'
+                    f'<button type="button" class="copy-link" data-copy="{copy}" hidden>'
+                    f'<span>Copy message and link</span></button></details>')
     return (f'<details class="more fold" id="{key}"{name}>'
             f'<summary>{esc(check.get("label", "Check one step at a time"))}</summary>'
-            f'<p>{body}</p>{children}</details>')
+            f'<p{step}>{body}</p>{children}</details>')
 
 
 def fix_detail_html(a: dict, services: list[dict], by_id: dict) -> str:
     aid = a['id']
-    guided = f'<div class="fix-checks">{guided_check(a["check"], by_id)}</div>'
+    guided = f'<div class="fix-checks">{guided_check(a["check"], by_id, page(aid))}</div>'
     if a.get('layout') == 'branches':
         # The summary is the question both cards answer. Keep them together.
         summary = ''

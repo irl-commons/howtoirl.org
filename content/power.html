@@ -40,7 +40,7 @@
             </svg>
           </figure>
         </div>
-        <p>Watts (W) are how fast your setup uses power. Watt-hours (Wh) are how much a battery holds. A 50 Wh battery runs a 10 W setup for about 5 hours.</p>
+        <p>Watts (W) are how fast your setup uses power. Watt-hours (Wh) are how much a battery holds. If 50 Wh reach the USB port, a 10 W setup runs for about 5 hours.</p>
 
         <p>A 20,000 mAh bank gives you about 52 to 59 Wh at the USB port, not the 74 Wh on the label.</p>
         <details class="nerd" id="mah"><summary>Nerd corner: why 20,000 mAh gives less than it says</summary>
@@ -63,11 +63,32 @@
         <h3 id="measure">Measure your own draw</h3>
         <p>What your setup draws depends on the phone, the camera, the bitrate, the signal and the heat. No table gets it right for yours, so measure it:</p>
         <ol class="checklist">
-          <li>Before you start, put a USB power meter between the power bank and your phone or backpack. It shows volts, amps and watts.</li>
-          <li>Run a practice stream for 20 minutes with your real settings, outside if that's where you stream.</li>
-          <li>Note the watts. Then divide the bank's usable watt-hours by it.</li>
+          <li>Before you start, put a USB power meter between the power bank and your phone or backpack. If it counts Wh, reset the counter.</li>
+          <li>Run a practice stream for 20 minutes with your real settings, outside if that's where you stream. Check the phone's battery level before and after. If it changes a lot, repeat with a charged phone.</li>
+          <li>Read the average watts. If the meter counts Wh, multiply the 20-minute reading by 3 to get watts. Add up the draws of all devices on the bank.</li>
         </ol>
-        <p>Say the meter shows 8 W, with a 20,000 mAh bank: 52 to 59 Wh ÷ 8 W is about 6½ to 7½ hours. Plan for less: a phone heats up more easily where the signal is weak, and a phone that gets too hot slows or stops charging.</p>
+
+        <h3 id="estimate">Estimate your power bank's runtime</h3>
+        <p>Divide usable watt-hours by <a href="#measure">average watts</a>. At 8 W, a bank labelled 74 Wh delivers about 52 to 59 Wh, enough for roughly 6½ to 7½ hours. If you measured the USB output from full to empty, use those Wh directly.</p>
+        <div class="calc" id="power-calc" role="group" aria-labelledby="estimate" hidden>
+          <div class="calc-grid">
+            <p class="calc-field">
+              <label for="power-wh">Bank capacity (Wh)</label>
+              <input id="power-wh" type="text" inputmode="decimal" autocomplete="off" value="74">
+            </p>
+            <p class="calc-field">
+              <label for="power-w">Average draw (W)</label>
+              <input id="power-w" type="text" inputmode="decimal" autocomplete="off" value="8">
+            </p>
+          </div>
+          <p class="calc-check">
+            <input id="power-measured" type="checkbox">
+            <label for="power-measured">I measured the USB output from full to empty.</label>
+          </p>
+          <p class="calc-out" id="power-result"></p>
+          <span class="vh" id="power-status" role="status"></span>
+        </div>
+        <p>Leave a margin. If your phone keeps losing charge while plugged in, it may run out before the bank. A phone heats up more easily where the signal is weak, and a phone that gets too hot slows or stops charging.</p>
         <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf">IATA lithium battery guidance</a> (Wh = V × Ah), <a href="https://www.anker.com/uk/blogs/power-banks/20000mah-power-bank-how-many-charges">Anker: how many charges from 20,000 mAh</a> (3.6 to 3.7 V, about 74 Wh, 70 to 80 %), <a href="https://www.samsung.com/in/support/mobile-devices/what-to-do-when-your-samsung-galaxy-device-heats-up-while-in-use/">Samsung on weak signal and heat</a>, <a href="https://support.apple.com/en-us/118431">Apple: if your iPhone gets too hot</a>. The 52 to 59 Wh and the mAh at 5 V are worked out from Anker's numbers. The 8 W is an example, not a measurement.</p></details>
       </div>
     </section>

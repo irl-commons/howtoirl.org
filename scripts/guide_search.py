@@ -17,7 +17,7 @@ HINTS = {
     'fix/sound-out-of-sync.html': 'lips desync synced late early delay',
     'fix/stuck-on-brb.html': "BRB scene won't go away switch back NOALBS false",
     'something-wrong.html': 'stream cuts out lag laggy buffering choppy drops stopped disconnected',
-    'power.html': 'modem restarts',
+    'power.html': 'modem restarts battery capacity wh',
     'one-phone.html': 'start first stream beginner not started yet Twitch',
     'hybrid.html': 'desk and away screen mic muted hear chat phone feed broadcast',
     'more.html': 'phone gives up overheats shuts down battery died',
@@ -34,7 +34,7 @@ HINTS = {
     'tips/put-on-the-wind-cover.html': 'wind noise rumble dead cat windshield outdoors',
     'tips/crop-out-the-stream-key.html': 'screenshot share leaked key secret reset',
     'tips/twitch-disconnect-protection.html': 'stream ended by itself reconnect 90 seconds',
-    'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input',
+    'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input understand voice outside jacket rubbing',
     'tips/plug-in-before-live.html': 'add power cable while live unplug change battery',
     'tips/clap-sync.html': 'audio delay out of sync',
 }
@@ -42,6 +42,8 @@ HINTS = {
 # Direct a specific question to the relevant part of a long guide. Only
 # authored anchors can become destinations. Broader queries open the page.
 SECTIONS = {
+    'power.html': {'flying': 'fly|flight|plane|airport|flying', 'mah': 'mah',
+                   'estimate': 'runtime|long|last|lasts|calculator|hour|life', 'measure': 'draw|watts'},
     'hybrid.html': {'break': 'brb|break|privacy', 'ending': 'end|finish|ending|stop phone|stop feed|stop streaming|still live'},
     'action-camera.html': {'usb-or-wifi': 'gopro|webcam|usb|sound', 'wifi': 'wifi|hotspot'},
     'phone-setup.html': {'test-where': 'inspector|twitch', 'what-counts': 'sim',
@@ -49,6 +51,7 @@ SECTIONS = {
     'chat-and-crew.html': {'hear-chat': 'aloud|tts|speech', 'driving': 'driving|car', 'remote-obs': 'remote|tailscale'},
     'data-plans.html': {'calculator': 'gb|hour|calculator'},
     'protocols.html': {'latency': 'latency'},
+    'tips/watch-the-mic-meter.html': {'walking': 'walking|walk|rustle|clothes|jacket|rubbing'},
 }
 
 

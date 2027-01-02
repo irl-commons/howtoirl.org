@@ -305,6 +305,8 @@ test('Help ranks matching tips and guides, supports app filters and restores edi
   assert.equal(await first.getAttribute('href'),'/hybrid#break');
   await input.fill('I stopped my phone. Am I still live?');
   assert.equal(await first.getAttribute('href'),'/hybrid#ending');
+  await input.fill('battery runtime');
+  assert.equal(await first.getAttribute('href'),'/power#estimate');
   await input.fill('bitra');
   assert.ok(await page.locator('#h-phone-setup').isVisible());
   await input.fill('mobl');
@@ -313,6 +315,8 @@ test('Help ranks matching tips and guides, supports app filters and restores edi
   assert.equal(await first.getAttribute('href'),'/tips/twitch-test-mode');
   await input.fill('no audio');
   assert.equal(await first.getAttribute('href'),'/fix/no-sound-or-alerts');
+  await input.fill('test mic while walking');
+  assert.equal(await first.getAttribute('href'),'/tips/watch-the-mic-meter#walking');
   await input.fill('zzzzzz');
   assert.ok(await page.locator('#gnone').isVisible());
   await input.fill('');
@@ -353,6 +357,15 @@ test('Fix search works by keyboard, dismisses results and opens the selected gui
   assert.equal(await input.evaluate(el=>document.activeElement===el),true);
   await input.fill('GoPro has video but no audio');
   assert.equal(await results.locator('a').first().getAttribute('href'),'/action-camera#usb-or-wifi');
+  for(const [question,target] of [
+   ['battery life','/power#estimate'],
+   ['How long will a power bank last?','/power#estimate'],
+   ['mAh to Wh','/power#mah'],
+   ['power bank hours on a plane','/power#flying'],
+  ]){
+   await input.fill(question);
+   assert.equal(await results.locator('a').first().getAttribute('href'),target,question);
+  }
   await input.fill('audio');
   await input.press('ArrowDown');
   assert.equal(await results.locator('a:focus').getAttribute('href'),'/fix/no-sound-or-alerts');
@@ -361,6 +374,10 @@ test('Fix search works by keyboard, dismisses results and opens the selected gui
   assert.equal(await input.evaluate(el=>document.activeElement===el),true);
   await input.fill('zzzzzz');
   assert.match(await results.innerText(),/No matches/);
+  await input.fill('wind noise');
+  assert.equal(await results.locator('a').first().getAttribute('href'),'/tips/put-on-the-wind-cover');
+  await input.fill('jacket rubbing on mic');
+  assert.equal(await results.locator('a').first().getAttribute('href'),'/tips/watch-the-mic-meter#walking');
   await input.fill('frozen');
   await input.press('Enter');
   await page.waitForURL(server.origin+'/fix/picture-frozen');
@@ -393,6 +410,9 @@ test('Guided fixes work with and without script on a small phone',async()=>{
   for (const javaScriptEnabled of [true,false]) {
    const page=await browser.newPage({javaScriptEnabled, viewport:{width:320,height:640}});
    page.setDefaultTimeout(4000);
+   await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{
+    value:{writeText:async text=>{window.copied=text;}},
+   }));
    const scenarios=[
     ['fix/picture-frozen',['check','moving','via-hub','hub-frozen'],/bitrate alone/],
     ['fix/no-sound-or-alerts',['check','voice','silent-meter'],/USB webcam/],
@@ -403,11 +423,22 @@ test('Guided fixes work with and without script on a small phone',async()=>{
     ['fix/stuck-on-brb',['check','arriving','returns'],/switch by hand/],
    ];
    for (const [path,ids,expected] of scenarios) {
-    await page.goto(server.origin+'/'+path);
+    await page.goto(server.origin+'/'+path+'?ref=example');
     for(const id of ids) await page.locator('#'+id+' > summary').click();
     const result=page.locator('#'+ids.at(-1)+' > p');
     assert.ok(await result.isVisible(),path);
     assert.match(await result.innerText(),expected);
+    const message=page.locator('#'+ids.at(-1)+' > details'), step='/'+path+'#'+ids.at(-1)+'-step';
+    await message.locator('summary').click();
+    assert.equal(await message.locator('a').getAttribute('href'),step);
+    const text=await message.locator('p').evaluate(p=>p.firstChild.textContent.trim());
+    assert.ok(text && await message.locator('p').isVisible(),path);
+    assert.equal(await message.locator('button').isVisible(),javaScriptEnabled);
+    if(javaScriptEnabled){
+     assert.equal(await page.evaluate(()=>window.copied),undefined);
+     await message.locator('button').click();
+     assert.equal(await page.evaluate(()=>window.copied),text+' https://howtoirl.org'+step);
+    }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=320),path);
     if(path==='fix/picture-frozen'){
      await page.locator('#direct > summary').click();
@@ -415,7 +446,14 @@ test('Guided fixes work with and without script on a small phone',async()=>{
      assert.match(await page.locator('#direct > p').innerText(),/platform preview/);
     }
    }
+   await page.goto(server.origin+'/fix/picture-frozen#hub-moving-step');
+   assert.ok(await page.locator('#hub-moving > p').isVisible());
    if(javaScriptEnabled){
+    await page.locator('#hub-moving details > summary').click();
+    await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('denied');};});
+    await page.locator('#hub-moving button').click();
+    assert.equal(await page.locator('#hub-moving button').innerText(),'Copy failed');
+    assert.ok(await page.locator('#hub-moving details p').isVisible());
     await page.goto(server.origin+'/fix/picture-frozen#hub-moving');
     assert.ok(await page.locator('#hub-moving > p').isVisible());
    }
@@ -489,6 +527,42 @@ test('Power and Wi-Fi precautions work with and without script on a small phone'
     assert.match(await result.innerText(),expected);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=320),path);
    }
+   await page.close();
+  }
+ }finally{await browser.close();await server.close();}
+});
+
+test('The runtime estimate separates the label from measured output, and the example stays without script',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  for(const javaScriptEnabled of [true,false]){
+   const page=await browser.newPage({javaScriptEnabled, viewport:{width:320,height:640}});
+   page.setDefaultTimeout(4000);
+   await page.goto(server.origin+'/power#estimate');
+   assert.match(await page.locator('#estimate + p').innerText(),/52 to 59 Wh/);
+   assert.equal(await page.locator('#power-calc').isVisible(),javaScriptEnabled);
+   if(javaScriptEnabled){
+    const wh=page.locator('#power-wh'), watts=page.locator('#power-w'), result=page.locator('#power-result');
+    assert.match(await result.innerText(),/6 h 30 min to 7 h 25 min/);
+    await wh.fill('52.5');
+    await watts.fill('7,5');
+    await page.locator('#power-measured').check();
+    assert.match(await result.innerText(),/7 h using the measured/);
+    for(const invalid of ['','1,024','2,000','20.000','20000','-1','1e2']){
+     await wh.fill(invalid);
+     assert.equal(await wh.getAttribute('aria-invalid'),'true',invalid);
+     assert.match(await result.innerText(),/^Enter the capacity/,invalid);
+    }
+    await wh.fill('1024');
+    await watts.fill('0');
+    assert.equal(await watts.getAttribute('aria-invalid'),'true');
+    assert.match(await result.innerText(),/^Enter an average draw/);
+    await watts.fill('8');
+    await watts.blur();
+    assert.match(await result.innerText(),/128 h/);
+    assert.equal(await page.locator('#power-status').textContent(),await result.textContent());
+   }
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=320));
    await page.close();
   }
  }finally{await browser.close();await server.close();}

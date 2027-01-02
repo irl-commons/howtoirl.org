@@ -82,7 +82,7 @@ export function initMoved() {
   return !!a;
 }
 
-// "Copy link for chat": copies the answer's address, and says so where the button was.
+// Copies an answer's address, or a message with the address of one step, and says so where the button was.
 export function initCopy() {
   Array.from(document.querySelectorAll<HTMLElement>("button.copy-link[data-copy]")).forEach(
     function (b) {
@@ -99,11 +99,11 @@ export function initCopy() {
         try {
           await navigator.clipboard.writeText(b.getAttribute("data-copy") ?? "");
           caption.textContent = caption === b ? "Copied. Paste it in chat." : "Copied";
-          said.textContent = "Link copied.";
+          said.textContent = "Copied to clipboard.";
           b.classList.add("is-copied");
         } catch {
           caption.textContent = "Copy failed";
-          said.textContent = "Could not copy the link.";
+          said.textContent = "Could not copy to clipboard.";
           b.classList.remove("is-copied");
         }
         clearTimeout(timer);
