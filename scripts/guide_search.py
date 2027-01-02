@@ -17,6 +17,7 @@ HINTS = {
     'power.html': 'modem restarts',
     'one-phone.html': 'start first stream beginner not started yet Twitch',
     'hybrid.html': 'desk and away screen mic muted hear chat phone feed broadcast',
+    'chat-and-crew.html': 'text to speech TTS read chat mod moderator remote control Tailscale alerts crew',
     'more.html': 'phone gives up overheats shuts down battery died',
     'satellite.html': 'no signal at all',
     'multistream.html': 'multistream simulcast restream TikTok portrait 9:16 same time two platforms',

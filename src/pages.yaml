@@ -54,6 +54,14 @@ something-wrong.html:
   section: help.html
   next: {href: protocols.html, label: "RTMP, SRT or SRTLA?"}
 
+chat-and-crew.html:
+  title: "Chat, alerts and your crew · How to IRL"
+  description: "Hear chat without looking at a screen, choose where alerts show up, and let someone you trust switch scenes while you walk."
+  section: help.html
+  part: tools
+  share_icon: phone
+  next: {href: into-obs.html, label: "Into OBS"}
+
 protocols.html:
   title: RTMP, SRT or SRTLA? · How to IRL
   description: What RTMP, SRT and SRTLA each do, which one fits your connection, caller and listener, three working setups into OBS, and how to pick SRT latency.
