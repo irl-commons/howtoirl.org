@@ -28,6 +28,14 @@ glossary.html:
   description: Words you will meet around IRL streaming, explained in plain language.
   next: {href: index.html, label: How to IRL}
 
+solo-pro.html:
+  title: "LiveU Solo PRO compared · How to IRL"
+  description: "What you can connect to the Solo PRO, how it joins connections and what it needs for that, next to other encoders, kits you build and phone apps."
+  section: help.html
+  part: sender
+  share_icon: kit
+  next: {href: ready-made.html, label: "A ready-made backpack, with support"}
+
 data-plans.html:
   title: Data plans and SIMs · How to IRL
   description: 'What to look for in a data plan or SIM for an IRL stream: upload speed, how much data a stream uses, the limits behind "unlimited", coverage maps, testing a spot, and roaming abroad.'

@@ -30,6 +30,7 @@ HINTS = {
     'data-plans.html': 'GB per hour data usage calculator',
     'stream-settings.html': '720p 1080p 60 fps blurry pixelated quality keyframe HEVC H.265 CBR settings',
     'into-obs.html': 'scene switcher stats URL',
+    'solo-pro.html': 'liveu solo pro lrt versus vs belabox yolobox teradek alternative compare buy',
     'glossary.html#stats-url': 'scene switcher',
     'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input',
     'tips/plug-in-before-live.html': 'add power cable while live unplug change battery',
