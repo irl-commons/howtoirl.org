@@ -14,7 +14,7 @@ HINTS = {
     'fix/second-link-idle.html': 'second phone SIM network idle zero traffic',
     'fix/live-not-on-platform.html': 'viewers offline not live phone says live nobody sees it Twitch YouTube',
     'something-wrong.html': 'stream cuts out lag laggy buffering choppy drops stopped disconnected',
-    'power.html': 'modem restarts',
+    'power.html': 'modem restarts battery capacity wh',
     'one-phone.html': 'start first stream beginner not started yet Twitch',
     'hybrid.html': 'desk and away screen mic muted hear chat phone feed broadcast',
     'more.html': 'phone gives up overheats shuts down battery died',
@@ -32,6 +32,8 @@ HINTS = {
 # Direct a specific question to the relevant part of a long guide. Only
 # authored anchors can become destinations. Broader queries open the page.
 SECTIONS = {
+    'power.html': {'flying': 'fly|flight|plane|airport|flying', 'mah': 'mah',
+                   'estimate': 'runtime|long|last|lasts|calculator|hour|life', 'measure': 'draw|watts'},
     'hybrid.html': {'break': 'brb|break|privacy', 'ending': 'end|finish|ending|stop phone|stop feed|stop streaming|still live'},
     'action-camera.html': {'usb-or-wifi': 'gopro|webcam|usb|sound', 'wifi': 'wifi|hotspot'},
     'phone-setup.html': {'test-where': 'inspector|twitch', 'what-counts': 'sim',

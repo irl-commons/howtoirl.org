@@ -305,6 +305,8 @@ test('Help ranks matching tips and guides, supports app filters and restores edi
   assert.equal(await first.getAttribute('href'),'/hybrid#break');
   await input.fill('I stopped my phone. Am I still live?');
   assert.equal(await first.getAttribute('href'),'/hybrid#ending');
+  await input.fill('battery runtime');
+  assert.equal(await first.getAttribute('href'),'/power#estimate');
   await input.fill('bitra');
   assert.ok(await page.locator('#h-phone-setup').isVisible());
   await input.fill('mobl');
@@ -353,6 +355,15 @@ test('Fix search works by keyboard, dismisses results and opens the selected gui
   assert.equal(await input.evaluate(el=>document.activeElement===el),true);
   await input.fill('GoPro has video but no audio');
   assert.equal(await results.locator('a').first().getAttribute('href'),'/action-camera#usb-or-wifi');
+  for(const [question,target] of [
+   ['battery life','/power#estimate'],
+   ['How long will a power bank last?','/power#estimate'],
+   ['mAh to Wh','/power#mah'],
+   ['power bank hours on a plane','/power#flying'],
+  ]){
+   await input.fill(question);
+   assert.equal(await results.locator('a').first().getAttribute('href'),target,question);
+  }
   await input.fill('audio');
   await input.press('ArrowDown');
   assert.equal(await results.locator('a:focus').getAttribute('href'),'/fix/no-sound-or-alerts');
@@ -486,6 +497,42 @@ test('Power and Wi-Fi precautions work with and without script on a small phone'
     assert.match(await result.innerText(),expected);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=320),path);
    }
+   await page.close();
+  }
+ }finally{await browser.close();await server.close();}
+});
+
+test('The runtime estimate separates the label from measured output, and the example stays without script',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  for(const javaScriptEnabled of [true,false]){
+   const page=await browser.newPage({javaScriptEnabled, viewport:{width:320,height:640}});
+   page.setDefaultTimeout(4000);
+   await page.goto(server.origin+'/power#estimate');
+   assert.match(await page.locator('#estimate + p').innerText(),/52 to 59 Wh/);
+   assert.equal(await page.locator('#power-calc').isVisible(),javaScriptEnabled);
+   if(javaScriptEnabled){
+    const wh=page.locator('#power-wh'), watts=page.locator('#power-w'), result=page.locator('#power-result');
+    assert.match(await result.innerText(),/6 h 30 min to 7 h 25 min/);
+    await wh.fill('52.5');
+    await watts.fill('7,5');
+    await page.locator('#power-measured').check();
+    assert.match(await result.innerText(),/7 h using the measured/);
+    for(const invalid of ['','1,024','2,000','20.000','20000','-1','1e2']){
+     await wh.fill(invalid);
+     assert.equal(await wh.getAttribute('aria-invalid'),'true',invalid);
+     assert.match(await result.innerText(),/^Enter the capacity/,invalid);
+    }
+    await wh.fill('1024');
+    await watts.fill('0');
+    assert.equal(await watts.getAttribute('aria-invalid'),'true');
+    assert.match(await result.innerText(),/^Enter an average draw/);
+    await watts.fill('8');
+    await watts.blur();
+    assert.match(await result.innerText(),/128 h/);
+    assert.equal(await page.locator('#power-status').textContent(),await result.textContent());
+   }
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=320));
    await page.close();
   }
  }finally{await browser.close();await server.close();}

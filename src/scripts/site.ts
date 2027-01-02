@@ -4,6 +4,7 @@ import { initBeta, initFold, initNav, initPermalinks, landTarget } from "./page-
 import { initClear, initWords } from "./search.ts";
 import { initBack, initChecklists, initCopy, initMoved, initPlatforms } from "./answers.ts";
 import { initCalc } from "./data-calculator.ts";
+import { initPowerCalc } from "./power-calculator.ts";
 import { initHelp } from "./help.ts";
 import { initGuideSearch } from "./guide-search.ts";
 
@@ -37,6 +38,7 @@ function start() {
     initGuideSearch();
     initPermalinks();
     initCalc();
+    initPowerCalc();
     landTarget();
   }
   initHelp();
