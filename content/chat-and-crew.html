@@ -1,49 +1,81 @@
 <div class="wrap page plans-page guide-page">
   <header class="page-head">
-    <h1>Chat, alerts and your crew</h1>
-    <p class="lede">You can't film, walk and read chat at the same time. Let the phone read chat to you, and let someone you trust look after the rest.</p>
+    <h1>Chat, alerts and mods while you're out</h1>
+    <p class="lede">Have chat read out to you, so you can keep your eyes up. Give one person you trust the job of watching the stream. Agree on a few signals before you leave.</p>
   </header>
-
-  <nav class="toc" aria-label="On this page">
-    <ul>
-      <li><a href="#hear-chat">Hear chat instead of reading it</a></li>
-      <li><a href="#alerts">Put alerts where they belong</a></li>
-      <li><a href="#switch-scenes">Let someone else switch scenes</a></li>
-      <li><a href="#reach-obs">Reach OBS at home</a></li>
-      <li><a href="#reach-you">When your crew has to reach you</a></li>
-      <li><a href="#moderators">Moderators</a></li>
-      <li><a href="#next-steps">Where next</a></li>
-    </ul>
-  </nav>
 
   <div class="parts">
     <section class="part" id="hear-chat" aria-labelledby="hear-chat-h" data-checked="2027-01-01">
-      <h2 id="hear-chat-h"><!--art:microphone-->Hear chat instead of reading it</h2>
+      <h2 id="hear-chat-h"><!--art:phone-->Hear your chat</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> switch on text to speech and wear one earbud. Choose who gets read aloud, or chat takes over your ear.</p>
+        <p class="short-answer"><strong>In short:</strong> use an app that reads chat aloud, and put one earbud in.</p>
         <ul class="bul">
-          <li><strong>On an iPhone:</strong> Moblin reads chat aloud. You can pick the voice, and on some platforms keep it to subscribers.</li>
-          <li><strong>On Android:</strong> IRL+ Chat and pocketChat read chat aloud. IRL Pro shows chat on the screen. Its site doesn't say if the app can read it aloud.</li>
-          <li><strong>Only in your ear:</strong> if chat comes out of the phone's speaker, your microphone picks it up. Moblin has a switch that reads chat only when a Bluetooth speaker or headset is connected.</li>
-          <li><strong>Keep one ear free</strong> when you walk near traffic. You can sometimes hear a car before you see it.</li>
-          <li class="w"><span class="vh">Watch out: </span>On a bike or at the wheel there are laws for this. France bans earphones for both, even in one ear. In California, one ear has to stay free. Twitch lets you listen to chat and answer out loud while driving, but not read it.</li>
+          <li><strong>In your streaming app:</strong> Moblin can show chat and read it to you. Turn it on under Settings, Chat, Text to speech.</li>
+          <li><strong>On its own:</strong> <a href="https://www.irlplus.uk/chat/">IRL+ Chat</a> (Android) and <a href="https://pocketchat.romestylez.dev/">pocketChat</a> (Android, iPhone and web) bring Twitch, Kick and YouTube chat together and read it out.</li>
+          <li><strong>Too much chat?</strong> In Moblin you can filter out likely spam and bot commands, or have only subscribers read out where the platform supports it.</li>
+          <li><strong>Keep one ear free</strong> so you can hear traffic and the people around you.</li>
+          <li class="w"><span class="vh">Watch out: </span>If chat plays on the phone's speaker, your mic can pick it up. Use an earbud, and listen to a private test. In Moblin, "Bluetooth speaker only" in the same menu keeps chat quiet if the earbud disconnects.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://github.com/eerimoq/moblin">Moblin README</a> ("Optional text to speech (TTS).", "Optionally subscribers only."), <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift">Moblin: chat settings, source code</a> ("Only say messages when a Bluetooth speaker or headset is the audio output.", "Subscribers only is not available for all platforms."), <a href="https://www.irlplus.uk/chat/">IRL+ Chat</a> ("Hear your chat without looking at your phone."), <a href="https://pocketchat.romestylez.dev/">pocketChat, in German</a> ("Chat und Donations vorlesen lassen"), <a href="https://irlpro.app/">IRL Pro</a> ("Chat overlay"), <a href="https://www.gov.uk/guidance/the-highway-code/rules-for-pedestrians-1-to-35">UK Highway Code</a> ("you can sometimes hear traffic before you see it"), <a href="https://www.securite-routiere.gouv.fr/reglementation-liee-aux-modes-de-deplacements/velo/regles-de-circulation-pour-les-cyclistes">French road safety office, in French</a> ("il est interdit de porter à l’oreille tout dispositif susceptible d’émettre un son"), <a href="https://www.securite-routiere.gouv.fr/reglementation-liee-aux-risques/reglementation-du-telephone-au-volant">French road safety office: at the wheel, in French</a> ("écouteur porté à une oreille"), <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&amp;sectionNum=27400">California Vehicle Code, § 27400</a> ("both ears"), <a href="https://safety.twitch.tv/articles/en_US/Knowledge/Community-Guidelines">Twitch: community guidelines</a> ("Listening to text-to-speech chat messages and responding verbally out loud.").</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Moblin: <a href="https://github.com/eerimoq/moblin">README</a> (chat with "Optional text to speech") and its <a href="https://github.com/eerimoq/moblin/blob/66162ede0ae341e3bb7ac66f94c354b5de565cb7/Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift">speech settings in the source code</a> ("Do not say messages that are likely spam or bot commands"; "Only say messages when a Bluetooth speaker or headset is the audio output"). <a href="https://www.irlplus.uk/chat/">IRL+ Chat</a>, <a href="https://pocketchat.romestylez.dev/">pocketChat</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="driving" aria-labelledby="driving-h" data-checked="2027-01-01">
+      <h2 id="driving-h"><!--art:signpost-->In a car</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> set everything up while you're parked. Don't read chat or touch the phone while you drive.</p>
+        <ul class="bul">
+          <li>Twitch never allows you to take your eyes off the road or your hands off the controls for your stream.</li>
+          <li>Twitch's own examples of what's fine: set up the camera while you're parked, listen to chat read aloud, and answer by voice.</li>
+          <li class="w"><span class="vh">Watch out: </span>Local law comes first, and it can be stricter. Better still, let a passenger handle the stream.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Twitch: <a href="https://safety.twitch.tv/s/article/Community-Guidelines?language=en_US">Community Guidelines</a> ("Dangerous or distracted driving" is "never acceptable on Twitch").</p></details>
       </div>
     </section>
 
     <section class="part" id="alerts" aria-labelledby="alerts-h" data-checked="2027-01-01">
-      <h2 id="alerts-h"><!--art:phone-->Put alerts where they belong</h2>
+      <h2 id="alerts-h"><!--art:limit-->Where do your alerts play?</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> alerts for your viewers go into OBS. Alerts for you go to your phone. Add each alert for viewers in one place only, or they see it twice.</p>
+        <p class="short-answer"><strong>In short:</strong> add alerts in one place only, or your viewers get them twice.</p>
         <ul class="bul">
-          <li><strong>For your viewers:</strong> an alert box is a web page. Add its address as a <a href="glossary.html#browser-source">browser source</a> in the OBS that builds your picture.</li>
-          <li><strong>No OBS?</strong> Moblin can put a web page or an alert box into the picture by itself.</li>
+          <li><strong>You stream through OBS:</strong> add the alerts there as a <a href="glossary.html#browser-source">browser source</a>. Your viewers see and hear them. You don't, unless an app on your phone tells you too.</li>
+          <li><strong>You stream straight from the phone:</strong> your app has to show them. Moblin has alerts built in.</li>
           <li><strong>Keep it awake:</strong> leave “Shutdown source when not visible” and “Refresh browser when scene becomes active” off in OBS. That's how OBS starts out, and the alert page then stays loaded while another scene is on.</li>
           <li><strong>For you:</strong> pocketChat can play alert sounds in your ear, even when another app is open.</li>
           <li class="w"><span class="vh">Watch out: </span>The address of an alert box is like a key. Whoever has it can look at the box and sometimes change it. Don't show it on stream, and don't show your stream key either.</li>
+          <li>No sound from your alerts? <a href="fix/no-sound-or-alerts.html">Check these first</a>.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://docs.streamelements.com/overlays/broadcast-software">StreamElements: browser source</a> ("Every StreamElements overlay is a web page.", "anyone with the URL can view (and on some pages, edit) your overlay"), <a href="https://github.com/eerimoq/moblin">Moblin README</a> ("Show a web page on stream"), <a href="https://github.com/obsproject/obs-browser/blob/master/obs-browser-plugin.cpp">OBS: browser source, source code</a>, <a href="https://pocketchat.romestylez.dev/">pocketChat, in German</a> ("auch im Hintergrund"), <a href="https://help.twitch.tv/s/article/twitch-stream-key-faq">Twitch: stream key</a> ("Never share your stream key with anyone.").</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/browser-source">browser source</a>. Moblin: <a href="https://github.com/eerimoq/moblin">README</a> ("Alerts"). <a href="https://docs.streamelements.com/overlays/broadcast-software">StreamElements: browser source</a>. <a href="https://github.com/obsproject/obs-browser/blob/master/obs-browser-plugin.cpp">OBS: browser source, source code</a>. <a href="https://pocketchat.romestylez.dev/">pocketChat, in German</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="helpers" aria-labelledby="helpers-h" data-checked="2027-01-01">
+      <h2 id="helpers-h"><!--art:multicam-->What can a helper do?</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> pick people you trust, and give each of them only the access they need.</p>
+        <ul class="bul">
+          <li><strong>Look after chat:</strong> make them a moderator. On Twitch, type <code>/mod</code> and their username in your chat. On YouTube, open the menu on one of their chat messages and add them as a moderator.</li>
+          <li><strong>Restart a stuck feed:</strong> with the scene switcher <a href="glossary.html#noalbs">NOALBS</a>, a mod can type <code>!fix</code> in your chat. That reconnects the feed in the scene that's on air. In NOALBS Cloud, connect your channel under Chat &amp; commands first.</li>
+          <li><strong>Switch scenes:</strong> in NOALBS Cloud, only you and the members of your workspace can use <code>!switch</code> at first. You can open it to moderators before you leave, but then all your mods can switch scenes.</li>
+          <li><strong>Watch the stream:</strong> ask someone to keep it open on another device and tell you what viewers see and hear.</li>
+          <li class="w"><span class="vh">Watch out: </span>A helper never needs your stream key or your password to do any of this.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Twitch: <a href="https://help.twitch.tv/s/article/Managing-Roles-for-your-Channel?language=en_US">managing roles for your channel</a>. YouTube: <a href="https://support.google.com/youtube/answer/9826490">live chat moderators</a>. NOALBS: <a href="https://docs.noalbs.com/reference/chat-commands/">chat commands</a> and <a href="https://docs.noalbs.com/guides/chat-bot/">who can use them</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="moderators" aria-labelledby="moderators-h" data-checked="2027-01-01">
+      <h2 id="moderators-h"><!--art:checklist-->Moderators</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> give out the roles at home, not on the street. A moderator looks after chat, and on Twitch an editor can also start a raid.</p>
+        <ul class="bul">
+          <li><strong>Twitch:</strong> in the Creator Dashboard, go to Community, then Roles Manager. Moderators can time out and ban people and slow chat down.</li>
+          <li><strong>Raids and titles:</strong> on Twitch that's for editors. Editors can do a lot more as well, so choose them with care.</li>
+          <li><strong>Shield Mode on Twitch:</strong> strict chat settings that you prepare once. When people attack your chat, your moderators switch them on with <code>/shield</code> and off with <code>/shieldoff</code>.</li>
+          <li><strong>Kick:</strong> type <code>/mod</code> and the name in your chat.</li>
+          <li><strong>YouTube:</strong> in YouTube Studio, go to Settings, then Community moderation. On the User management tab, enter the address of the person's channel under “Standard moderator” and save. A managing moderator can do more, so choose that one with care.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.twitch.tv/s/article/Managing-Roles-for-your-Channel?language=en_US">Twitch: roles</a> ("go to your Creator Dashboard", "Adds the mod role to the user.", "Editors can access a channel’s Creator Dashboard"), <a href="https://help.twitch.tv/s/article/how-to-manage-harassment-in-chat">Twitch: harassment in chat</a> ("a tool to customize and pre-set powerful safety settings", "We recommend that you customize Shield Mode's settings prior to activation"), <a href="https://help.kick.com/en/articles/7109164-how-to-moderate-your-kick-chat">Kick: moderate your chat</a> ("In your stream chat, enter the following command"), <a href="https://support.google.com/youtube/answer/9826490?hl=en">YouTube: live chat moderators</a> ("From the User management tab, enter the channel URL", "A managing moderator has more permissions than a standard moderator.", "Next to a chat message").</p></details>
       </div>
     </section>
 
@@ -53,7 +85,6 @@
         <p class="short-answer"><strong>In short:</strong> your picture and your crew's commands take two different ways to the <a href="glossary.html#hub">hub</a>, the OBS or server that goes live for you. So a friend can put up the <a href="glossary.html#brb">BRB scene</a> even when your signal is gone.</p>
         <div class="why-step">
           <div class="why-text">
-            <p>Give each person only what they need. Someone who switches scenes doesn't need your password, your stream key or the whole computer.</p>
             <p>Try it once before the day: switch your phone off and let your friend change the <a href="glossary.html#scene">scene</a>.</p>
           </div>
           <figure class="line-fig why-fig guide-fig">
@@ -92,67 +123,61 @@
       </div>
     </section>
 
-    <section class="part" id="reach-obs" aria-labelledby="reach-obs-h" data-checked="2027-01-01">
-      <h2 id="reach-obs-h"><!--art:network-->Reach OBS at home</h2>
+    <section class="part" id="remote-obs" aria-labelledby="remote-obs-h" data-checked="2027-01-01">
+      <h2 id="remote-obs-h"><!--art:desktop-->Reach OBS at home from your phone</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> don't open a port on your router for OBS. Anyone on the internet could then try to control it. Use a private network such as Tailscale, or a service that OBS connects to by itself.</p>
+        <p class="short-answer"><strong>In short:</strong> chat commands are the easiest way. For a remote app, use a private network such as Tailscale and don't open a port on your router.</p>
         <ul class="bul">
-          <li><strong>What OBS has built in:</strong> since version 28 it can be controlled from other apps. In the Tools menu, open WebSocket Server Settings. It's off until you switch it on. Keep the password on.</li>
-          <li><strong>Don't forward port 4455 on your router.</strong> Your OBS is then on the open internet, and only the password keeps strangers out. Tunnel services such as ngrok do the same.</li>
-          <li><strong>With Tailscale:</strong> your phone and your computer find each other without an open port. You can give a friend access to just that one computer, and end that access at any time.</li>
-          <li><strong>With a service:</strong> NOALBS Cloud and OBS Blade Pro don't need an open port either.</li>
-          <li><strong>With a <a href="cloud.html">hub in the cloud</a>:</strong> nobody has to reach your home.</li>
-          <li class="w"><span class="vh">Watch out: </span>A friend you share the computer with may reach more than OBS, because Tailscale's ready-made rule lets everyone in, guests too. In its rules, change <code>"src": ["*"]</code> to <code>"src": ["autogroup:member"]</code>. Then add a rule for guests: <code>{"src": ["autogroup:shared"], "dst": ["*"], "ip": ["4455"]}</code></li>
-          <li class="w"><span class="vh">Watch out: </span>Tailscale is a VPN, and a phone runs only one VPN at a time. If your bonding app is a VPN too, only one of the two can be on. Tailscale also signs a device out after 180 days unless you switch that off.</li>
+          <li><strong>Chat commands or a web dashboard:</strong> tools such as NOALBS Cloud switch scenes for you. You don't have to open a port at home.</li>
+          <li><strong>A remote app,</strong> such as <a href="https://obs-blade.kounex.com/">OBS Blade</a>, connects to the WebSocket server in OBS. It's built in since version 28. Turn it on under Tools, WebSocket Server Settings, and keep its password on.</li>
+          <li><strong>From outside your home:</strong> install Tailscale on your phone and your PC, and sign in to the same account on both. In the remote app, enter the PC's address from Tailscale, and the port and password that OBS shows under Show Connect Info. Open that while you're off air, so nobody sees the password. Then check that the app lists your scenes. In most homes you don't have to open a port for this.</li>
+          <li>If you share the PC with a friend through Tailscale, check which services they can reach. Limit their access to OBS, then remove the share after the stream.</li>
+          <li>Test Tailscale with your bonding app before you leave. If both need a VPN, your phone may only run one at a time. Check that the PC is still signed in too.</li>
+          <li>More apps to switch scenes: <a href="hybrid.html#switch-scenes">Step 4 of Desktop and IRL in one stream</a>.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://github.com/obsproject/obs-websocket">OBS WebSocket README</a> ("now included by default with OBS Studio 28.0.0 and above"), <a href="https://github.com/obsproject/obs-websocket/blob/master/src/Config.h">OBS WebSocket: settings, source code</a>, <a href="https://github.com/obsproject/obs-websocket/wiki/SSL-Tunneling">OBS WebSocket: tunnels</a> ("doing this will expose your OBS instance to the open Internet"), <a href="https://tailscale.com/docs/reference/faq/firewall-ports">Tailscale: firewall ports</a> ("Most of the time, you don't need to open any firewall ports"), <a href="https://tailscale.com/docs/features/sharing">Tailscale: sharing</a> ("access to only the shared machine in your tailnet", "Be careful of rules like", "including invited users", "to restrict invited users to only access web server ports"), <a href="https://tailscale.com/docs/reference/examples/grants">Tailscale: examples of rules</a> ("Provides the default policy that lets all connections between devices in your tailnet."), <a href="https://tailscale.com/docs/reference/targets-and-selectors">Tailscale: names for its rules</a> ("Includes all devices that belong to users who have accepted a sharing invitation"), <a href="https://tailscale.com/docs/how-to/run-unattended">Tailscale: unattended devices</a> ("node keys expire after 180 days"), <a href="https://tailscale.com/docs/reference/faq/other-vpns">Tailscale: other VPNs</a> ("only one VPN at a time"), <a href="https://docs.noalbs.com/getting-started/introduction/">NOALBS Cloud: introduction</a> ("there are no ports to open"), <a href="https://obs-blade.kounex.com/guides/remote-control-obs-over-internet">OBS Blade: over the internet</a> ("nothing to open on your router", "Please don't", "A password is the only barrier").</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/remote-control-guide">remote control guide</a> ("highly recommended to keep the WebSocket protected with a password") and the <a href="https://github.com/obsproject/obs-websocket/blob/master/data/locale/en-US.ini">names in the WebSocket settings</a>. Tailscale: <a href="https://tailscale.com/docs/concepts/what-is-tailscale">what is Tailscale</a> ("without requiring port forwarding") and <a href="https://tailscale.com/docs/reference/faq/firewall-ports">firewall ports</a> ("Most of the time, you don't need to open any firewall ports"). <a href="https://docs.noalbs.com/guides/switching/">NOALBS Cloud</a>. <a href="https://tailscale.com/docs/features/sharing">Tailscale: sharing</a>. <a href="https://tailscale.com/docs/reference/examples/grants">Tailscale: examples of rules</a>. <a href="https://tailscale.com/docs/how-to/run-unattended">Tailscale: unattended devices</a>. <a href="https://tailscale.com/docs/reference/faq/other-vpns">Tailscale: other VPNs</a>.</p></details>
       </div>
     </section>
 
-    <section class="part" id="reach-you" aria-labelledby="reach-you-h" data-checked="2027-01-01">
-      <h2 id="reach-you-h"><!--art:timer-->When your crew has to reach you</h2>
+    <section class="part" id="signals" aria-labelledby="signals-h">
+      <h2 id="signals-h"><!--art:checklist-->Agree on a few signals</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> agree on one way that gets through even when your phone is silent, and try it while you stream.</p>
+        <p class="short-answer"><strong>In short:</strong> short words that mean one thing each, and a way to reach you that isn't chat.</p>
+        <table class="ask-table maker-table">
+          <caption class="vh">Example signals between you and a helper</caption>
+          <thead><tr><th scope="col">Signal</th><th scope="col">It means</th><th scope="col">What you do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">"No sound"</th><td data-label="It means">Viewers can't hear you</td><td data-label="What you do">Check the mic and say a test sentence</td></tr>
+            <tr><th scope="row">"Frozen"</th><td data-label="It means">The picture stands still</td><td data-label="What you do">Stop walking and look at your app</td></tr>
+            <tr><th scope="row">"Hide"</th><td data-label="It means">Something private is on screen</td><td data-label="What you do">Point the camera away and switch to your break scene</td></tr>
+            <tr><th scope="row">"Call me"</th><td data-label="It means">It can't wait</td><td data-label="What you do">Switch to your break scene, check that it's up and silent, then call</td></tr>
+          </tbody>
+        </table>
+        <p>These are examples. Use words you'd both say anyway.</p>
         <ul class="bul">
-          <li><strong>Silence the rest:</strong> switch on Do Not Disturb. In Twitch's own app, viewers can otherwise hear your messages come in, if Device volume is turned up there.</li>
-          <li><strong>Let your crew through:</strong> allow their numbers, or repeated calls. An iPhone lets the second call within 3 minutes through, Android the second within 15. Agree that a call only means “look at your phone”, and don't answer it.</li>
+          <li>Pick one way to reach you that isn't chat, such as a call or one messaging app. <a href="tips/do-not-disturb.html">Let that person through Do Not Disturb</a>.</li>
           <li><strong>With Moblin:</strong> turn on its chat bot under Settings, Chat, Bot. <code>!moblin vibrate on 5</code> makes the phone vibrate for 5 seconds. Without a number it goes on until someone types <code>!moblin vibrate off</code>. <code>!moblin say</code> speaks a message, and everyone in chat can read it. You choose who may use the commands.</li>
-          <li><strong>Agree on a few short messages:</strong> “picture gone”, “sound gone”, “stop, something private is in the picture”.</li>
-          <li class="w"><span class="vh">Watch out: </span>Answering a call can end your stream. EventLive, another streaming app, says so for the iPhone. If you don't touch the call, its stream goes on. Dejero, who make gear for live video, wrote in 2020 that an incoming call alone interrupts it. We found nothing about calls for Moblin or IRL Pro. Ask a friend to call you during a test.</li>
-          <li class="w"><span class="vh">Watch out: </span>In Moblin, the stream ends when you open another app, unless background streaming is on. Check that before you look at a map.</li>
+          <li>Test a call during a private stream. Answering it can interrupt the feed. In Moblin, check that background streaming is on before you switch to another app.</li>
+          <li>No hub, so no break scene? Mute the mic in your app and point the camera away, or end the stream before you call.</li>
+          <li class="w"><span class="vh">Watch out: </span>BRB isn't private. It can switch back to your camera by itself, and your mic may still be on. Make <a href="hybrid.html#break">a separate break scene</a> with no camera and no mic. In OBS, your mic and the PC's sound under Settings, Audio are heard in every scene, so mute those too. Not sure it's working? End the stream before you call.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.twitch.tv/articles/en_US/Knowledge/mobile-irl-broadcasting">Twitch: IRL from a phone</a> ("Put your phone in Do Not Disturb mode", "notification sounds will be audible on your stream"), <a href="https://support.apple.com/guide/iphone/allow-or-silence-notifications-for-a-focus-iph21d43af5b/ios">Apple: Focus</a> ("two or more calls from the same person within 3 minutes"), <a href="https://support.google.com/android/answer/9069335?hl=en">Android: Do Not Disturb</a> ("if the same person calls twice in 15 minutes"), <a href="https://moblin.app/chat-bot/">Moblin: chat bot</a> ("Turn the bot on under Settings, Chat, Bot", "Until turned off if no seconds is given.", "Say given message.", "pick who may use each command"), <a href="https://help.eventlive.pro/en/articles/11593190-what-happens-if-you-receive-a-phone-call-during-a-livestream-on-iphone">EventLive: calls during a stream</a> ("this will stop your livestream", "your stream will not be interrupted as long as you do not answer or interact with the call"), <a href="https://blog.dejero.com/dont-let-a-call-interrupt-your-mobile-stream">Dejero: calls, 2020</a> ("Will an incoming call interrupt the stream if you’re live on a smartphone or tablet? The answer is yes"), <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/Various/Model/Model.swift">Moblin: background streaming, source code</a>.</p></details>
-      </div>
-    </section>
-
-    <section class="part" id="moderators" aria-labelledby="moderators-h" data-checked="2027-01-01">
-      <h2 id="moderators-h"><!--art:checklist-->Moderators</h2>
-      <div class="read">
-        <p class="short-answer"><strong>In short:</strong> give out the roles at home, not on the street. A moderator looks after chat, and on Twitch an editor can also start a raid.</p>
-        <ul class="bul">
-          <li><strong>Twitch:</strong> in the Creator Dashboard, go to Community, then Roles Manager. Typing <code>/mod</code> and the name in chat works too. Moderators can time out and ban people and slow chat down.</li>
-          <li><strong>Raids and titles:</strong> on Twitch that's for editors. Editors can do a lot more as well, so choose them with care.</li>
-          <li><strong>Shield Mode on Twitch:</strong> strict chat settings that you prepare once. When people attack your chat, your moderators switch them on with <code>/shield</code> and off with <code>/shieldoff</code>.</li>
-          <li><strong>Kick:</strong> type <code>/mod</code> and the name in your chat.</li>
-          <li><strong>YouTube:</strong> in YouTube Studio, go to Settings, then Community moderation. On the User management tab, enter the address of the person's channel under “Standard moderator” and save. A managing moderator can do more, so choose that one with care. During a stream, the menu next to one of their chat messages works too.</li>
-        </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.twitch.tv/s/article/Managing-Roles-for-your-Channel?language=en_US">Twitch: roles</a> ("go to your Creator Dashboard", "Adds the mod role to the user.", "Editors can access a channel’s Creator Dashboard"), <a href="https://help.twitch.tv/s/article/how-to-manage-harassment-in-chat">Twitch: harassment in chat</a> ("a tool to customize and pre-set powerful safety settings", "We recommend that you customize Shield Mode's settings prior to activation"), <a href="https://help.kick.com/en/articles/7109164-how-to-moderate-your-kick-chat">Kick: moderate your chat</a> ("In your stream chat, enter the following command"), <a href="https://support.google.com/youtube/answer/9826490?hl=en">YouTube: live chat moderators</a> ("From the User management tab, enter the channel URL", "A managing moderator has more permissions than a standard moderator.", "Next to a chat message").</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://moblin.app/chat-bot/">Moblin: chat bot</a>. <a href="https://help.eventlive.pro/en/articles/11593190-what-happens-if-you-receive-a-phone-call-during-a-livestream-on-iphone">EventLive: calls during a stream</a>. <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/Various/Model/Model.swift">Moblin: background streaming, source code</a>.</p></details>
       </div>
     </section>
 
     <section class="part" id="go-live" aria-labelledby="go-live-h">
-      <h2 id="go-live-h" class="vh">Before you go live</h2>
+      <h2 id="go-live-h" class="vh">Try it together</h2>
       <div class="read">
         <div class="golive" id="before-you-go-live" role="group" aria-labelledby="chat-and-crew-go-h" data-checklist="guide-chat-and-crew">
-          <h3 id="chat-and-crew-go-h">Before you go live</h3>
+          <h3 id="chat-and-crew-go-h">Try it together at home</h3>
           <p class="golive-count" hidden></p>
           <ul class="golive-list">
-            <li><label><input type="checkbox" value="0" data-nojs-ok> I hear chat in my ear, and not through the phone's speaker.</label></li>
-            <li><label><input type="checkbox" value="1" data-nojs-ok> A test alert showed up once, not twice.</label></li>
-            <li><label><input type="checkbox" value="2" data-nojs-ok> Someone else put up the BRB scene while my phone was off.</label></li>
-            <li><label><input type="checkbox" value="3" data-nojs-ok> Only people I trust can change the scene.</label></li>
-            <li><label><input type="checkbox" value="4" data-nojs-ok> My crew's call got through, and the stream went on.</label></li>
-            <li><label><input type="checkbox" value="5" data-nojs-ok> My moderators have their role and know what it's for.</label></li>
+            <li><label><input type="checkbox" value="0" data-nojs-ok> Chat is read out in your ear, and viewers don't hear it unless you want them to.</label></li>
+            <li><label><input type="checkbox" value="1" data-nojs-ok> Send a test alert. It plays once.</label></li>
+            <li><label><input type="checkbox" value="2" data-nojs-ok> Your helper switches to your break scene and back while you're on mobile data.</label></li>
+            <li><label><input type="checkbox" value="5" data-nojs-ok> The break scene stays up when your feed stops and comes back, and viewers can't hear you.</label></li>
+            <li><label><input type="checkbox" value="3" data-nojs-ok> Your helper can call you, even with Do Not Disturb on.</label></li>
+            <li><label><input type="checkbox" value="4" data-nojs-ok> You both know what to do when the stream drops.</label></li>
           </ul>
           <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>
         </div>
@@ -163,10 +188,9 @@
       <h2 id="next-steps-h">Where next</h2>
       <div class="read">
         <ul class="bul">
-          <li><a href="into-obs.html">Into OBS</a>: get the picture there first.</li>
-          <li><a href="cloud.html">Move the hub to the cloud</a>: then your crew never has to reach your home.</li>
-          <li><a href="hybrid.html">Desktop and IRL in one stream</a>: for streams that start at your desk.</li>
-          <li><a href="something-wrong.html">Find what broke while you're live</a>: send it to your crew before the day.</li>
+          <li>BRB won't go away? <strong><a href="fix/stuck-on-brb.html">Stuck on the BRB scene</a></strong>.</li>
+          <li>Want your phone quiet, but still let your helper through? See <strong><a href="tips/do-not-disturb.html">Turn on Do Not Disturb</a></strong>.</li>
+          <li>Going to an event? <strong><a href="crowds.html">Stream from a crowd or event</a></strong>.</li>
         </ul>
       </div>
     </section>

@@ -42,41 +42,17 @@ data-plans.html:
   section: help.html
   next: {href: links.html, label: Apps and services}
 
-stream-settings.html:
-  title: "Stream settings: bitrate, resolution and frame rate · How to IRL"
-  description: "Pick a bitrate your upload can hold, then a resolution and frame rate that fit it. What Twitch, YouTube and Kick accept, and when HEVC helps."
-  section: help.html
-  part: sender
-  share_icon: meter
-  next: {href: data-plans.html, label: "Data plans and SIMs"}
-
 why-bonding.html:
   title: Why more than one network? · How to IRL
   description: Why one modem or phone, even a fast one, isn't enough for an IRL stream, how a second network helps, and what bonding can't fix.
   section: help.html
   next: {href: data-plans.html, label: Data plans and SIMs}
 
-events.html:
-  title: "Stream at events and in crowds · How to IRL"
-  description: "Why a full place slows your upload, how to test the spot, what venue Wi-Fi does to your setup, and what events allow."
-  section: help.html
-  part: connections
-  share_icon: tower
-  next: {href: second-network.html, label: "Add a second network"}
-
 something-wrong.html:
   title: Find what broke while you're live · How to IRL
   description: When your IRL stream misbehaves, follow it from the camera to your viewers, find the part that stopped, and know what to note before you ask for help.
   section: help.html
   next: {href: protocols.html, label: "RTMP, SRT or SRTLA?"}
-
-chat-and-crew.html:
-  title: "Chat, alerts and your crew · How to IRL"
-  description: "Hear chat without looking at a screen, choose where alerts show up, and let someone you trust switch scenes while you walk."
-  section: help.html
-  part: tools
-  share_icon: phone
-  next: {href: into-obs.html, label: "Into OBS"}
 
 protocols.html:
   title: RTMP, SRT or SRTLA? · How to IRL
@@ -135,6 +111,30 @@ filming-in-public.html:
   share_icon: signpost
   next: {href: help.html, label: "Help"}
 
+stream-settings.html:
+  title: Pick your resolution and bitrate · How to IRL
+  description: "Which resolution and bitrate fit your mobile upload: one rule, the numbers for Twitch, YouTube and Kick, and a test."
+  section: help.html
+  share_icon: meter
+  share_line: Start with your upload, then pick the picture size that fits it.
+  next: {href: crowds.html, label: Stream from a crowd or event}
+
+crowds.html:
+  title: Stream from a crowd or event · How to IRL
+  description: "Full signal bars and still no upload? How to prepare, test on site and keep a stream going at a concert, match or festival."
+  section: help.html
+  share_icon: tower
+  share_line: Full signal bars and still no upload? Test on site, start lower and have a plan.
+  next: {href: chat-and-crew.html, label: "Chat, alerts and mods"}
+
+chat-and-crew.html:
+  title: Chat, alerts and mods while you're out · How to IRL
+  description: "Hear your chat while you walk, play alerts in the right place, and let a friend help with your stream without giving away your keys."
+  section: help.html
+  share_icon: multicam
+  share_line: Hear your chat while you walk, and let someone you trust watch the stream.
+  next: {href: hybrid.html, label: Hybrid streaming}
+
 fix.html:
   title: Something not working? · How to IRL
   description: "Trying to stream and something isn't working: the problems asked most, each with its checks in order and a link to send to whoever helps you."
@@ -151,6 +151,14 @@ tips/wifi-off-test.html:
   description: "Check whether a camera or spare phone needs Wi-Fi before testing on mobile data."
   section: tips.html
   share_icon: hotspot
+
+tips/try-4g.html:
+  part: connections
+  title: 5G keeps dropping? Try 4G · How to IRL
+  description: "How to turn 5G off on iPhone, Pixel and Samsung phones, and how to test whether 4G gives your stream a steadier picture."
+  section: tips.html
+  share_icon: tower
+  share_line: Turn 5G off in your phone's settings, test 4G at the same spot, and keep the steadier one.
 
 tips/twitch-test-mode.html:
   part: receiver
@@ -209,6 +217,38 @@ tips/check-the-local-preview.html:
   section: tips.html
   share_icon: phone
   share_line: Look at the preview on the phone you stream from while something moves in front of it.
+
+tips/do-not-disturb.html:
+  part: sender
+  title: "Turn on Do Not Disturb before you go live · How to IRL"
+  description: "Calls and loud notifications can interrupt your stream. How to keep them quiet and still let the right people through."
+  section: tips.html
+  share_icon: phone
+  share_line: Keep calls and notifications quiet while you stream.
+
+tips/put-on-the-wind-cover.html:
+  part: sender
+  title: "Windy? Put the fur cover on your mic · How to IRL"
+  description: "Wind can bury your voice. A furry cover made for your mic helps, and a short recording shows you how much."
+  section: tips.html
+  share_icon: microphone
+  share_line: A furry cover takes a lot of the wind out of your sound.
+
+tips/crop-out-the-stream-key.html:
+  part: tools
+  title: "Asking for help? Crop out your stream key · How to IRL"
+  description: "Before you share a screenshot of your settings, cut out the key and the address. Anyone who has the key can stream on your channel."
+  section: tips.html
+  share_icon: tools
+  share_line: Anyone who has your key can go live on your channel.
+
+tips/twitch-disconnect-protection.html:
+  part: tools
+  title: "On Twitch, turn on Disconnect Protection · How to IRL"
+  description: "Twitch can keep your stream up for up to 90 seconds while you reconnect. Where to turn it on, and how to test it."
+  section: tips.html
+  share_icon: timer
+  share_line: Your stream can stay up for up to 90 seconds while you reconnect.
 
 links.html:
   title: Apps and services · How to IRL

@@ -1,97 +1,104 @@
 <div class="wrap page plans-page guide-page">
   <header class="page-head">
-    <h1>Stream settings: bitrate, resolution and frame rate</h1>
-    <p class="lede">The bitrate is how much data your stream sends every second. Start from the upload you really get outside, then pick a resolution and frame rate that look good at the bitrate it allows.</p>
+    <h1>Pick your resolution and bitrate</h1>
+    <p class="lede">Start with your upload, then pick the picture size that fits it. A steady 720p stream looks better than a 1080p stream that keeps breaking up.</p>
   </header>
 
-  <nav class="toc" aria-label="On this page">
-    <ul>
-      <li><a href="#start-with-bitrate">Start with the bitrate</a></li>
-      <li><a href="#picture">Resolution and frame rate</a></li>
-      <li><a href="#platforms">What each platform accepts</a></li>
-      <li><a href="#codec">H.264 or HEVC?</a></li>
-      <li><a href="#weak-signal">When the signal gets weak</a></li>
-      <li><a href="#recording">Record a better copy</a></li>
-      <li><a href="#next-steps">Where next</a></li>
-    </ul>
-  </nav>
-
   <div class="parts">
-    <section class="part" id="start-with-bitrate" aria-labelledby="start-with-bitrate-h" data-checked="2027-01-01">
-      <h2 id="start-with-bitrate-h"><!--art:meter-->Start with the bitrate</h2>
+    <section class="part" id="upload" aria-labelledby="upload-h" data-checked="2027-01-01">
+      <h2 id="upload-h"><!--art:meter-->Start with your upload</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> test your upload where you'll stream, take the lowest result and set about half of it as your <a href="glossary.html#bitrate">bitrate</a>. A stable picture is worth more than a sharp one that stutters.</p>
-        <div class="why-step">
-          <div class="why-text">
-            <ul class="bul">
-              <li><strong>Test on the spot:</strong> run a few speed tests where you'll stream and at the same time of day. Look at the upload, not the download.</li>
-              <li><strong>How much of it to use:</strong> Kick says less than half. The help pages of OBS suggest 75% as a start and YouTube says to keep 20% free, but a connection that moves with you changes more than one at a desk. Start with half.</li>
-              <li><strong>Two ways to write it:</strong> 1,000 kbps is 1 Mbps. OBS wants kbps, but most speed tests show Mbps.</li>
-              <li><strong>Keyframes:</strong> set the keyframe interval in your app or in OBS to 2 seconds. Twitch, YouTube and Kick all ask for that. A keyframe is a complete picture, and it cleans up errors that are still on the screen.</li>
-              <li><strong>Constant bitrate (CBR):</strong> set it in OBS or in your cloud <a href="glossary.html#hub">hub</a>. The platforms ask for it. Your phone app may still lower the bitrate when the signal gets weak, see <a href="#weak-signal">below</a>.</li>
-              <li><strong>Sound:</strong> AAC. Twitch recommends 96 kbps and accepts up to 160.</li>
-            </ul>
-          </div>
-          <figure class="line-fig why-fig guide-fig">
-            <svg class="line-svg" viewBox="0 0 400 250" role="img" aria-labelledby="half-t half-d">
-              <title id="half-t">The bitrate stays below the worst moment</title>
-              <desc id="half-d">A wavy line is the upload over time. It goes up and down and has one low point. A straight line far below it is the bitrate. It sits at half the height of that low point, so the upload never falls under it.</desc>
-              <text class="lb" x="16" y="28">What you can upload</text>
-              <path class="tw-line" d="M16 76C44 48 64 58 92 84S146 118 174 88 222 44 250 64 292 138 318 132 360 70 386 78"/>
-              <path class="tw-thin" d="M306 142V184"/>
-              <path class="tw-line acc" d="M16 184H386"/>
-              <text class="lb acc-text" x="16" y="212">Your bitrate: half of the lowest point</text>
-            </svg>
-          </figure>
-        </div>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.kick.com/en/articles/15159752-settings-and-stream-quality-on-the-kick-go-live-app">Kick: settings for its app</a> ("Your bitrate should be less than half your upload speed"), <a href="https://obsproject.com/kb/stream-connection-troubleshooting">OBS: connection problems</a> ("set your bitrate to 75% of your total upload speed"), <a href="https://support.google.com/youtube/answer/2853856">YouTube: streaming tips</a> ("Leave a bit of room (20% recommended)."), <a href="https://help.twitch.tv/s/article/broadcasting-guidelines">Twitch: broadcasting guidelines</a> ("Keyframe Interval: 2 seconds", "it's always better to have a stable stream", "Maximum audio bit rate: 160 kbps"), <a href="https://support.google.com/youtube/answer/2853702">YouTube: encoder settings</a> ("Keyframe frequency: Recommended 2 seconds", "Bitrate encoding: CBR"), <a href="https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com">Kick: streaming with OBS</a> ("Keyframe Interval 2s"), <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs">MDN: video codecs</a> ("The key frames are full frames, which are used to repair any damage or artifact residue").</p></details>
+        <p class="short-answer"><strong>In short:</strong> keep your bitrate at or below three quarters of the lowest upload you measure.</p>
+        <ol class="checklist">
+          <li><strong>Run a speed test</strong> where you'll stream, on mobile data, at the time of day you'll stream. <a href="data-plans.html#spot-check">Do it three times and note the lowest upload</a>.</li>
+          <li><strong>Take three quarters</strong> of that number. OBS gives this as a starting point. With 6 Mbps of upload, that's 4.5 Mbps.</li>
+          <li><strong>Pick a size</strong> from the table below that needs no more than that. Then set that size and its bitrate in your app. In Moblin: Settings, Streams, your stream, then Video.</li>
+        </ol>
+        <ul class="bul">
+          <li><strong>Walking or driving?</strong> Your upload changes all the time, so leave more room. Start lower and go up after a good test.</li>
+          <li>Kick suggests leaving more room on its phone app. It recommends using less than half your upload.</li>
+          <li><strong>Mbps or kbps?</strong> Apps use both. 4.5 Mbps is 4500 kbps.</li>
+          <li class="w"><span class="vh">Watch out: </span>A higher number doesn't give you a better picture if your connection can't carry it. Twitch puts it like this: "it's always better to have a stable stream".</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/stream-connection-troubleshooting">stream connection troubleshooting</a> ("A good starting point is to set your bitrate to 75% of your total upload speed"). Twitch: <a href="https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US">Broadcasting Guidelines</a>. <a href="https://help.kick.com/en/articles/15159752-settings-and-stream-quality-on-the-kick-go-live-app">Kick: settings for its app</a>.</p></details>
       </div>
     </section>
 
-    <section class="part" id="picture" aria-labelledby="picture-h" data-checked="2027-01-01">
-      <h2 id="picture-h"><!--art:camera-->Resolution and frame rate</h2>
+    <section class="part" id="size" aria-labelledby="size-h" data-checked="2027-01-01">
+      <h2 id="size-h"><!--art:studio-->Which size fits?</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> 720p at 30 frames per second is a good start for a walk on mobile data. Go up when your upload has room for it.</p>
-        <table class="ask-table maker-table even-table">
-          <thead><tr><th scope="col">Your lowest upload</th><th scope="col">Bitrate</th><th scope="col">Resolution</th></tr></thead>
+        <p class="short-answer"><strong>In short:</strong> start with 720p at 30 fps and 3 Mbps if your lowest upload is 4 Mbps or more. Go up one step when that runs without trouble and the next size still fits your upload.</p>
+        <table class="ask-table maker-table">
+          <caption class="vh">Bitrate per picture size on Twitch and YouTube</caption>
+          <thead><tr><th scope="col">Size</th><th scope="col">Twitch</th><th scope="col">YouTube, H.264 (Mbps)</th></tr></thead>
           <tbody>
-            <tr><th scope="row">3 to 5 Mbps</th><td data-label="Bitrate">1,500 to 2,500 kbps</td><td data-label="Resolution">480p</td></tr>
-            <tr><th scope="row">5 to 9 Mbps</th><td data-label="Bitrate">2,500 to 4,500 kbps</td><td data-label="Resolution">720p at 30 fps</td></tr>
-            <tr><th scope="row">9 to 12 Mbps</th><td data-label="Bitrate">4,500 to 6,000 kbps</td><td data-label="Resolution">1080p at 30 fps, or 720p at 60 fps</td></tr>
-            <tr><th scope="row">More than 12 Mbps</th><td data-label="Bitrate">6,000 kbps</td><td data-label="Resolution">1080p at 60 fps</td></tr>
+            <tr><th scope="row">720p, 30 fps</th><td data-label="Twitch">3 Mbps</td><td data-label="YouTube, H.264 (Mbps)">3 at least, 8 recommended</td></tr>
+            <tr><th scope="row">720p, 60 fps</th><td data-label="Twitch">4.5 Mbps</td><td data-label="YouTube, H.264 (Mbps)">3 at least, 8 recommended</td></tr>
+            <tr><th scope="row">1080p, 30 fps</th><td data-label="Twitch">4.5 Mbps</td><td data-label="YouTube, H.264 (Mbps)">5 at least, 14 recommended</td></tr>
+            <tr><th scope="row">1080p, 60 fps</th><td data-label="Twitch">6 Mbps</td><td data-label="YouTube, H.264 (Mbps)">6 at least, 17 recommended</td></tr>
           </tbody>
         </table>
-        <p>The bitrates are half of the upload. The resolutions and frame rates follow what Kick suggests for its phone app, and Twitch recommends much the same. YouTube asks for more: at least 3,000 kbps for 720p and 5,000 for 1080p, both at 30 fps.</p>
         <ul class="bul">
+          <li><strong>Measured less than 4 Mbps?</strong> Try another spot or another network first.</li>
+          <li><strong>Two numbers for YouTube?</strong> The first is the least YouTube asks for. The second is what it recommends. On a phone, stay near the first until a walking test looks clean.</li>
+          <li><strong>Kick:</strong> 1 to 8 Mbps, up to 1080p at 60 fps. Kick gives no number per size.</li>
+          <li><strong>Lots of movement?</strong> Walking and panning need more bitrate than a still shot. If the picture turns blocky when you move, <a href="fix/picture-blocky.html">go down one size</a>.</li>
+          <li><strong>30 or 60 fps?</strong> 60 looks smoother. It also needs more bitrate, and more work from your phone.</li>
           <li><strong>Sharper or smoother?</strong> Twitch recommends the same 4,500 kbps for 1080p at 30 fps and for 720p at 60 fps. At one bitrate you get more detail or smoother motion, not both.</li>
-          <li><strong>Walking and talking:</strong> 30 fps is fine. 60 fps takes more bandwidth and more battery.</li>
           <li><strong>Sports and fast rides:</strong> 60 fps looks smoother. It can take up to 50% more bitrate for the same quality, says BELABOX.</li>
           <li><strong>Trees and grass:</strong> they need more bitrate than a street or a room. If the picture breaks up in a park, lower the resolution before you raise the bitrate.</li>
+          <li><strong>Data:</strong> an hour at 3 Mbps uses about 1.6 GB, at 6 Mbps about 3.0 GB, with the usual extra for sending. <a href="data-plans.html#calculator">Work out yours</a>.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.kick.com/en/articles/15159752-settings-and-stream-quality-on-the-kick-go-live-app">Kick: settings for its app</a> ("480p 1,500–2,500 kbps", "720p (30 fps) 2,500–4,500 kbps", "1080p (30 fps) 4,500–6,000 kbps", "720p (more stable than 1080p)", "30 fps is fine for most streams", "60 fps uses more bandwidth and battery"), <a href="https://help.twitch.tv/s/article/broadcasting-guidelines">Twitch: broadcasting guidelines</a> ("720p 60fps Resolution: 1280x720 Bitrate: 4500 kbps", "Framerate: 25 or 30 fps"), <a href="https://support.google.com/youtube/answer/2853702">YouTube: encoder settings</a> ("Minimum Bitrate Setting (Mbps)"), <a href="https://github.com/BELABOX/tutorial/blob/main/bitrate_guide.md">BELABOX: bitrate guide</a> ("it can require up to 50% higher bitrate to match the video quality of a 25/30 fps stream", "nature / foliage").</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Twitch: <a href="https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US">Broadcasting Guidelines</a>. YouTube: <a href="https://support.google.com/youtube/answer/2853702">encoder settings, bitrates and resolutions</a>. Kick: <a href="https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com">how to stream on Kick</a>. The data use is bitrate times time, with sound at 128 kbps and <a href="data-plans.html#overhead">the extra for sending</a>. <a href="https://github.com/BELABOX/tutorial/blob/main/bitrate_guide.md">BELABOX: bitrate guide</a>.</p></details>
       </div>
     </section>
 
     <section class="part" id="platforms" aria-labelledby="platforms-h" data-checked="2027-01-01">
-      <h2 id="platforms-h"><!--art:globe-->What each platform accepts</h2>
+      <h2 id="platforms-h"><!--art:globe-->What viewers can watch on each platform</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> for Twitch, stay at or below 6,000 kbps. Kick refuses more than 8,000. YouTube accepts more, but your upload decides.</p>
-        <p>The <a href="glossary.html#codec">codec</a> is the method that shrinks your video. There's more on it <a href="#codec">below</a>.</p>
+        <p class="short-answer"><strong>In short:</strong> check which picture sizes your viewers can choose. If they only get the size you send, a smaller stream is easier to watch on a weak connection.</p>
+        <ul class="bul">
+          <li><strong>Twitch:</strong> Partners always get lower qualities. Other channels get them when Twitch has room or when OBS sends them with Enhanced Broadcasting.</li>
+          <li><strong>YouTube:</strong> it makes lower qualities for you. If HEVC fails over <a href="protocols.html">RTMP</a>, try H.264.</li>
+          <li><strong>Kick:</strong> viewers on a small channel may not get 1080p yet.</li>
+          <li><strong>2K (1440p) on Twitch:</strong> it's for Partners and Affiliates with Enhanced Broadcasting. Twitch says most mobile setups don't meet the requirements, but some <a href="glossary.html#cloud-obs">cloud OBS</a> servers can do it. At IRLToolkit that takes the Advanced plan.</li>
+        </ul>
+        <p>Two more platforms, both at 30 fps:</p>
         <table class="ask-table maker-table even-table">
           <thead><tr><th scope="col">Platform</th><th scope="col">Bitrate</th><th scope="col">Codec</th><th scope="col">Good to know</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Twitch</th><td data-label="Bitrate">Up to 6,000 kbps</td><td data-label="Codec">H.264. HEVC only for 2K (1440p).</td><td data-label="Good to know">Viewers of a Partner can always pick a lower quality. On other channels they can when Twitch has room for it, or when OBS sends the lower qualities itself with Enhanced Broadcasting. If not, everyone has to load what you send.</td></tr>
-            <tr><th scope="row">YouTube</th><td data-label="Bitrate">With H.264, at least 3,000 kbps for 720p and 5,000 for 1080p, both at 30 fps. It recommends 8,000 and 14,000.</td><td data-label="Codec">H.264, HEVC and AV1</td><td data-label="Good to know">It makes lower qualities for every viewer by itself. One of Google's own pages lists only H.264 for <a href="protocols.html">RTMP</a>, so send that if HEVC fails.</td></tr>
-            <tr><th scope="row">Kick</th><td data-label="Bitrate">1,000 to 8,000 kbps</td><td data-label="Codec">H.264 only</td><td data-label="Good to know">It refuses a stream with other settings. On a small channel, viewers may not get 1080p yet.</td></tr>
             <tr><th scope="row">Facebook</th><td data-label="Bitrate">1,500 to 4,000 kbps for 720p, 3,000 to 6,000 for 1080p, both at 30 fps</td><td data-label="Codec">H.264</td><td data-label="Good to know">It may refuse anything else.</td></tr>
             <tr><th scope="row">TikTok</th><td data-label="Bitrate">4,000 kbps for 1080p at 30 fps</td><td data-label="Codec">Not stated</td><td data-label="Good to know">That's for its desktop app. We found no current numbers for the phone app or for a stream key.</td></tr>
           </tbody>
         </table>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.twitch.tv/s/article/transcoding-options-faq">Twitch: quality options</a>. <a href="https://blog.twitch.tv/en/2026/06/17/introducing-dual-format-and-2k-streaming-on-twitch/">Twitch: 2K streaming</a>. <a href="https://help.twitch.tv/s/article/stream-quality">Twitch: 2K help</a>. <a href="https://kb.irltoolkit.com/cloudobs/3-Destinations/99-TEB">IRLToolkit: Enhanced Broadcasting</a>. <a href="https://support.google.com/youtube/answer/2853702">YouTube: encoder settings</a>. <a href="https://developers.google.com/youtube/v3/live/guides/ingestion-protocol-comparison">Google: ingestion protocols</a>. <a href="https://help.kick.com/en/articles/15638073-why-1080p-may-not-be-available-on-your-channel">Kick: why 1080p may be missing</a>. <a href="https://developers.facebook.com/documentation/live-video-api/reference">Meta: live video reference</a>. <a href="https://www.facebook.com/business/help/162540111070395">Meta: live specifications</a>. <a href="https://www.tiktok.com/live/studio/help/article/Before-you-go-LIVE/Set-up-LIVE-Studio-in-10-minutes?lang=en">TikTok: LIVE Studio</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="two-bitrates" aria-labelledby="two-bitrates-h">
+      <h2 id="two-bitrates-h"><!--art:cloud-->With a hub, you have two bitrates</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> the numbers in the table are for the last step, to the platform. If you stream straight from your phone, that's the only step.</p>
         <ul class="bul">
-          <li><strong>2K (1440p) on Twitch:</strong> it's for Partners and Affiliates with Enhanced Broadcasting. Twitch says most mobile setups don't meet the requirements, but some <a href="glossary.html#cloud-obs">cloud OBS</a> servers can do it. At IRLToolkit that takes the Advanced plan.</li>
-          <li><strong>Viewers on a weak connection:</strong> if your Twitch viewers can't pick a lower quality, 720p at 3,000 kbps is easier for them to load than 1080p.</li>
+          <li><strong>Phone to <a href="glossary.html#hub">hub</a>:</strong> set this one in your phone app. Keep it at or below three quarters of your lowest mobile upload, as above.</li>
+          <li><strong>Hub to platform:</strong> set this one in OBS. The hub's own internet carries it, so pick it from the table.</li>
+          <li class="w"><span class="vh">Watch out: </span>The hub can't add detail that never arrived. If your phone sends a blocky 2 Mbps, 6 Mbps from OBS won't fix it.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.twitch.tv/s/article/guide-to-broadcast-health">Twitch: broadcast health</a> ("Remember to adhere to a maximum of 6000"), <a href="https://help.twitch.tv/s/article/transcoding-options-faq">Twitch: quality options</a> ("Partners receive transcodes on every broadcast", "standard transcodes are available as server resources allow", "If you want guaranteed quality options, use Enhanced Broadcasting", "viewers must watch at whatever quality you broadcast"), <a href="https://blog.twitch.tv/en/2026/06/17/introducing-dual-format-and-2k-streaming-on-twitch/">Twitch: 2K streaming</a> ("compared to AVC (used for 1080p streams and lower)"), <a href="https://help.twitch.tv/s/article/stream-quality">Twitch: 2K help</a> ("limited to Partners and Affiliates", "2k streaming is possible on mobile with the use of 3p tools like IRLToolkit"), <a href="https://kb.irltoolkit.com/cloudobs/3-Destinations/99-TEB">IRLToolkit: Enhanced Broadcasting</a> ("HEVC 1440p60 streaming to Twitch on Advanced Plan servers"), <a href="https://support.google.com/youtube/answer/2853702">YouTube: encoder settings</a> ("Recommended Bitrate setting (Mbps)", "1080p @30fps 4 Mbps 10 Mbps 5 Mbps 14 Mbps", "H.264 H.265 (HEVC) AV1", "YouTube will automatically transcode your live stream"), <a href="https://developers.google.com/youtube/v3/live/guides/ingestion-protocol-comparison">Google: ingestion protocols</a> ("RTMPS Yes H.264"), <a href="https://help.kick.com/en/articles/14994318-obs-or-streamlabs-not-connecting-to-kick">Kick: OBS doesn't connect</a> ("Maximum bitrate 8,000 kbps", "your stream will fail to connect or be rejected"), <a href="https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com">Kick: streaming with OBS</a> ("1,000kbps to 8,000kbps"), <a href="https://help.kick.com/en/articles/15638073-why-1080p-may-not-be-available-on-your-channel">Kick: why 1080p may be missing</a> ("may not display 1080p to viewers until your channel becomes eligible"), <a href="https://developers.facebook.com/documentation/live-video-api/reference">Meta: live video reference</a> ("1,500-4,000 Kbps", "3,000-6,000 Kbps"), <a href="https://www.facebook.com/business/help/162540111070395">Meta: live specifications</a> ("Other formats may be rejected"), <a href="https://www.tiktok.com/live/studio/help/article/Before-you-go-LIVE/Set-up-LIVE-Studio-in-10-minutes?lang=en">TikTok: LIVE Studio</a> ("Video bitrate 4,000 kbps").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="encoder" aria-labelledby="encoder-h" data-checked="2027-01-01">
+      <h2 id="encoder-h"><!--art:tools-->The other settings</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> H.264, a keyframe every 2 seconds and AAC sound work on Twitch and YouTube. Kick asks for H.264 and 2 seconds too.</p>
+        <ul class="bul">
+          <li><strong><a href="glossary.html#codec">Codec</a>:</strong> H.264 is the safe choice. YouTube also takes H.265 and AV1. Kick doesn't.</li>
+          <li><strong>Keyframe interval:</strong> 2 seconds. A keyframe is a full picture. The frames after it only store what changed.</li>
+          <li><strong>Sound:</strong> AAC at 128 kbps. That's what YouTube recommends for stereo, and Twitch takes up to 160.</li>
+          <li><strong>Rate control in OBS:</strong> CBR, a constant bitrate. All three platforms ask for it.</li>
+          <li><strong><a href="glossary.html#adaptive-bitrate">Adaptive bitrate</a> in your phone app:</strong> leave it on. It goes below your number when the connection gets weak, and back up later. <a href="something-wrong.html#lower-bitrate">Why it matters</a>.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">YouTube: <a href="https://support.google.com/youtube/answer/2853702">encoder settings</a> ("Do not exceed 4 seconds" for keyframes). Twitch: <a href="https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US">Broadcasting Guidelines</a>. Kick: <a href="https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com">how to stream on Kick</a>. Moblin: <a href="https://github.com/eerimoq/moblin">README</a> ("Adaptive bitrate for SRT(LA), RIST and RTMP").</p></details>
       </div>
     </section>
 
@@ -102,7 +109,6 @@
         <ul class="bul">
           <li><strong>What it saves:</strong> YouTube's own table asks for 20 to 33% less with HEVC. When the standard came out in 2013, its makers promised half.</li>
           <li><strong>To OBS or a cloud hub:</strong> use HEVC over <a href="glossary.html#srt">SRT</a> if both ends accept it. OBS encodes the finished picture again, so your viewers still get H.264.</li>
-          <li><strong>Straight to Twitch or Kick:</strong> H.264. Kick accepts nothing else, and Twitch uses HEVC only for 2K.</li>
           <li class="w"><span class="vh">Watch out: </span>Some hubs pass your picture on as it is and accept only H.264. doink.tv and SimpleStreamer are two of them. Look at your hub's page before you switch the codec.</li>
         </ul>
         <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://support.google.com/youtube/answer/2853702">YouTube: encoder settings</a> ("720p @30fps 2 Mbps 6 Mbps 3 Mbps 8 Mbps"), <a href="https://www.itu.int/net/pressoffice/press_releases/2013/01.aspx">ITU, 2013</a> ("will need only half the bit rate of its predecessor"), <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/View/Settings/Streams/Stream/Video/StreamVideoSettingsView.swift">Moblin: video settings</a> ("H.265/HEVC generally requires less bandwidth for same image quality"), <a href="https://docs.obsproject.com/backend-design">OBS: how it works inside</a> ("it encodes the frame and sends the encoded packet off to the outputs"), <a href="https://help.kick.com/en/articles/14994318-obs-or-streamlabs-not-connecting-to-kick">Kick: OBS doesn't connect</a> ("x264 or H.264 only"), <a href="https://blog.twitch.tv/en/2026/06/17/introducing-dual-format-and-2k-streaming-on-twitch/">Twitch: 2K streaming</a> ("2k streaming uses HEVC"), <a href="https://doink.tv/srtla">doink.tv: SRTLA</a> ("Why does doink require H.264 instead of HEVC/H.265?"), <a href="https://irlhosting.com/plans/simplestreamer/">SimpleStreamer</a> ("HEVC isn't supported yet").</p></details>
@@ -112,7 +118,7 @@
     <section class="part" id="weak-signal" aria-labelledby="weak-signal-h" data-checked="2027-01-01">
       <h2 id="weak-signal-h"><!--art:tower-->When the signal gets weak</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> switch on <a href="glossary.html#adaptive-bitrate">adaptive bitrate</a> in your app. It lowers the bitrate for a while, so the stream stays up.</p>
+        <p class="short-answer"><strong>In short:</strong> check which part of your setup can lower the bitrate when the connection slows down.</p>
         <ul class="bul">
           <li><strong>Phone apps:</strong> Moblin can do it with SRT, SRTLA, RIST and RTMP. IRL Pro and Larix have it too. In Larix you have to turn it on.</li>
           <li><strong>Backpacks:</strong> BELABOX lowers the bitrate by itself to stay connected.</li>
@@ -138,18 +144,17 @@
     </section>
 
     <section class="part" id="go-live" aria-labelledby="go-live-h">
-      <h2 id="go-live-h" class="vh">Before you go live</h2>
+      <h2 id="go-live-h" class="vh">Test your settings</h2>
       <div class="read">
         <div class="golive" id="before-you-go-live" role="group" aria-labelledby="stream-settings-go-h" data-checklist="guide-stream-settings">
-          <h3 id="stream-settings-go-h">Before you go live</h3>
+          <h3 id="stream-settings-go-h">Test your settings</h3>
           <p class="golive-count" hidden></p>
           <ul class="golive-list">
-            <li><label><input type="checkbox" value="0" data-nojs-ok> Upload tested where you'll stream, at the same time of day.</label></li>
-            <li><label><input type="checkbox" value="1" data-nojs-ok> Bitrate set to about half of the lowest result.</label></li>
-            <li><label><input type="checkbox" value="2" data-nojs-ok> Keyframe interval set to 2 seconds.</label></li>
-            <li><label><input type="checkbox" value="3" data-nojs-ok> H.264 if the app sends straight to the platform.</label></li>
-            <li><label><input type="checkbox" value="4" data-nojs-ok> Adaptive bitrate on, if your app has it.</label></li>
-            <li><label><input type="checkbox" value="5" data-nojs-ok> Test walk done, and the recording watched afterwards.</label></li>
+            <li><label><input type="checkbox" value="0" data-nojs-ok> Stream in private for 15 minutes, on mobile data, where you'll really be.</label></li>
+            <li><label><input type="checkbox" value="1" data-nojs-ok> Walk, turn and pan. Talk while you do it.</label></li>
+            <li><label><input type="checkbox" value="2" data-nojs-ok> Watch the bitrate in your app. It can dip when you walk. Does it come back up, and does the picture stay watchable?</label></li>
+            <li><label><input type="checkbox" value="3" data-nojs-ok> Watch the result on a second device. Is it sharp when you move?</label></li>
+            <li><label><input type="checkbox" value="4" data-nojs-ok> Write down the settings that worked.</label></li>
           </ul>
           <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>
         </div>
@@ -160,10 +165,8 @@
       <h2 id="next-steps-h">Where next</h2>
       <div class="read">
         <ul class="bul">
-          <li><a href="data-plans.html#calculator">Data calculator</a>: how many GB your bitrate uses in an hour.</li>
-          <li><a href="why-bonding.html">Why more than one network?</a> What helps when one connection isn't steady enough.</li>
-          <li><a href="protocols.html">RTMP, SRT or SRTLA?</a> How the stream gets to your hub or the platform.</li>
-          <li><a href="more.html">Keep the phone going</a>: heat and battery, when the phone is the weak point.</li>
+          <li>Going somewhere busy? <strong><a href="crowds.html">Stream from a crowd or event</a></strong>.</li>
+          <li>Not sure how to test in private? See <strong><a href="phone-setup.html#private-test">A private five-minute test</a></strong>.</li>
         </ul>
       </div>
     </section>
