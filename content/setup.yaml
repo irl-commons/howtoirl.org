@@ -931,11 +931,11 @@ answers:
       choices:
         arriving:
           label: Yes, it’s arriving
-          text: 'In OBS, turn on Studio Mode. Pick your live scene and look at it in the preview, or ask a helper to. Viewers still see BRB. If the picture moves and is safe to show, click Transition. What happens?'
+          text: 'Turn off automatic switching, and check in OBS that BRB is still on air. Turn on Studio Mode and click your live scene once. Look at the preview, or ask a helper to. If the picture moves and is safe to show, click Transition, then turn automatic switching back on. What happens?'
           choices:
             frozen:
               label: The picture in OBS is frozen or black
-              text: 'Turn automatic switching off, so BRB stays up. Restart the source with your feed in OBS. Check picture and sound, switch to your live scene, then turn automatic switching back on.'
+              text: 'Leave automatic switching off, so BRB stays up. Restart the source with your feed in OBS. Check picture and sound, switch to your live scene, then turn automatic switching back on.'
             stays:
               label: My live scene stays on
               text: 'Check your channel to make sure viewers see you. Later, check that automatic switching is on and that it reads the right receiver.'
@@ -947,16 +947,18 @@ answers:
           text: 'Then BRB is doing its job. Check that your app is still sending, then <a href="something-wrong.html#drops">check the connection</a>.'
         unknown:
           label: I can’t see the receiver
-          text: 'Turn on Studio Mode in OBS and look at your live scene in the preview, or ask someone who already has access. Never send anyone the link to your statistics: it can contain your stream key.'
+          text: 'Follow step 1 below, or ask someone who already has access to your OBS to do it. Never send anyone the link to your statistics: it can contain your stream key.'
     layout: steps
     blocks:
       - title: Go back on air by hand
         before:
-          - "Turn on Studio Mode in OBS, so that picking a scene doesn't put it on air yet. Check in the preview that the feed is moving and safe to show. Then click Transition and look at your channel."
+          - 'Turn off automatic switching first, so your live scene can''t go on air before you''ve checked it. NOALBS calls it "Auto switch".'
+          - "In OBS, check that BRB is still on air. Turn on Studio Mode and click your live scene once. It opens in the preview, and viewers don't see it yet."
+          - "Is the picture moving and safe to show? Click Transition and look at your channel. Then turn automatic switching back on."
           - 'With NOALBS, you can type <code>!switch</code> and the scene name in chat. In NOALBS Cloud, only you and the members of your workspace can use it, unless you open it to your mods.'
       - title: Check that the switcher sees your feed
         before:
-          - 'Is automatic switching on? NOALBS calls it "Auto switch".'
+          - 'Is automatic switching on?'
           - 'Is it reading the right <a class="gl" href="glossary.html#stats-url">stats URL</a>, with the right stream name or key? A switcher in the cloud can''t reach an address inside your home, such as 192.168.1.20.'
           - 'Which scene is on air? NOALBS switches between LIVE, LOW and BRB by itself, even if you picked one of them by hand. It doesn''t switch away from a separate Privacy scene. It switches away from Starting only if "Then switch to LIVE" is on.'
       - title: Check the limits
