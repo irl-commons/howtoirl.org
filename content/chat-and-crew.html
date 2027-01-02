@@ -40,9 +40,12 @@
         <ul class="bul">
           <li><strong>You stream through OBS:</strong> add the alerts there as a <a href="glossary.html#browser-source">browser source</a>. Your viewers see and hear them. You don't, unless an app on your phone tells you too.</li>
           <li><strong>You stream straight from the phone:</strong> your app has to show them. Moblin has alerts built in.</li>
+          <li><strong>Keep it awake:</strong> leave “Shutdown source when not visible” and “Refresh browser when scene becomes active” off in OBS. That's how OBS starts out, and the alert page then stays loaded while another scene is on.</li>
+          <li><strong>For you:</strong> pocketChat can play alert sounds in your ear, even when another app is open.</li>
+          <li class="w"><span class="vh">Watch out: </span>The address of an alert box is like a key. Whoever has it can look at the box and sometimes change it. Don't show it on stream, and don't show your stream key either.</li>
           <li>No sound from your alerts? <a href="fix/no-sound-or-alerts.html">Check these first</a>.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/browser-source">browser source</a>. Moblin: <a href="https://github.com/eerimoq/moblin">README</a> ("Alerts").</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/browser-source">browser source</a>. Moblin: <a href="https://github.com/eerimoq/moblin">README</a> ("Alerts"). <a href="https://docs.streamelements.com/overlays/broadcast-software">StreamElements: browser source</a>. <a href="https://github.com/obsproject/obs-browser/blob/master/obs-browser-plugin.cpp">OBS: browser source, source code</a>. <a href="https://pocketchat.romestylez.dev/">pocketChat, in German</a>.</p></details>
       </div>
     </section>
 
@@ -61,6 +64,65 @@
       </div>
     </section>
 
+    <section class="part" id="moderators" aria-labelledby="moderators-h" data-checked="2027-01-01">
+      <h2 id="moderators-h"><!--art:checklist-->Moderators</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> give out the roles at home, not on the street. A moderator looks after chat, and on Twitch an editor can also start a raid.</p>
+        <ul class="bul">
+          <li><strong>Twitch:</strong> in the Creator Dashboard, go to Community, then Roles Manager. Moderators can time out and ban people and slow chat down.</li>
+          <li><strong>Raids and titles:</strong> on Twitch that's for editors. Editors can do a lot more as well, so choose them with care.</li>
+          <li><strong>Shield Mode on Twitch:</strong> strict chat settings that you prepare once. When people attack your chat, your moderators switch them on with <code>/shield</code> and off with <code>/shieldoff</code>.</li>
+          <li><strong>Kick:</strong> type <code>/mod</code> and the name in your chat.</li>
+          <li><strong>YouTube:</strong> in YouTube Studio, go to Settings, then Community moderation. On the User management tab, enter the address of the person's channel under “Standard moderator” and save. A managing moderator can do more, so choose that one with care.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.twitch.tv/s/article/Managing-Roles-for-your-Channel?language=en_US">Twitch: roles</a> ("go to your Creator Dashboard", "Adds the mod role to the user.", "Editors can access a channel’s Creator Dashboard"), <a href="https://help.twitch.tv/s/article/how-to-manage-harassment-in-chat">Twitch: harassment in chat</a> ("a tool to customize and pre-set powerful safety settings", "We recommend that you customize Shield Mode's settings prior to activation"), <a href="https://help.kick.com/en/articles/7109164-how-to-moderate-your-kick-chat">Kick: moderate your chat</a> ("In your stream chat, enter the following command"), <a href="https://support.google.com/youtube/answer/9826490?hl=en">YouTube: live chat moderators</a> ("From the User management tab, enter the channel URL", "A managing moderator has more permissions than a standard moderator.", "Next to a chat message").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="switch-scenes" aria-labelledby="switch-scenes-h" data-checked="2027-01-01">
+      <h2 id="switch-scenes-h"><!--art:desktop-->Let someone else switch scenes</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> your picture and your crew's commands take two different ways to the <a href="glossary.html#hub">hub</a>, the OBS or server that goes live for you. So a friend can put up the <a href="glossary.html#brb">BRB scene</a> even when your signal is gone.</p>
+        <div class="why-step">
+          <div class="why-text">
+            <p>Try it once before the day: switch your phone off and let your friend change the <a href="glossary.html#scene">scene</a>.</p>
+          </div>
+          <figure class="line-fig why-fig guide-fig">
+            <svg class="line-svg" viewBox="0 0 400 250" role="img" aria-labelledby="crew-t crew-d">
+              <title id="crew-t">Two ways to the hub</title>
+              <desc id="crew-d">Your picture goes from your phone to the hub over mobile data. Your crew's commands go to the same hub over their own internet. The hub sends the stream to your viewers.</desc>
+              <rect class="tw-line" x="8" y="8" width="160" height="54" rx="10"/>
+              <text class="lb mid" x="88" y="42">Your phone</text>
+              <rect class="tw-line" x="232" y="8" width="160" height="54" rx="10"/>
+              <text class="lb mid" x="312" y="42">Your crew</text>
+              <path class="tw-line" d="M88 62 170 134"/>
+              <path class="tw-line acc" d="M312 62 230 134"/>
+              <text class="lb" x="8" y="108">picture</text>
+              <text class="lb acc-text" x="286" y="108">commands</text>
+              <rect class="tw-line" x="115" y="134" width="170" height="54" rx="10"/>
+              <text class="lb mid" x="200" y="168">Your hub</text>
+              <path class="tw-thin" d="M200 188V216"/>
+              <text class="lb mid" x="200" y="240">your viewers</text>
+            </svg>
+          </figure>
+        </div>
+        <table class="ask-table maker-table even-table">
+          <thead><tr><th scope="col">Way</th><th scope="col">Your crew needs</th><th scope="col">What they can do</th><th scope="col">Watch out</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="glossary.html#noalbs">NOALBS</a> on your own computer or server</th><td data-label="Your crew needs">Your Twitch or Kick chat</td><td data-label="What they can do">Commands such as !switch and !live change the scene</td><td data-label="Watch out">In the settings file that comes with it, all your moderators may already use !switch. Only admins may use !live. The file also has other people's names in it. Put in your own.</td></tr>
+            <tr><th scope="row">NOALBS Cloud</th><td data-label="Your crew needs">An invitation link and a browser</td><td data-label="What they can do">As Operator: switch scenes, start, stop and <a href="glossary.html#fix-feed">fix the feed</a></td><td data-label="Watch out">Whoever gets the link first can join with it. Send it in private.</td></tr>
+            <tr><th scope="row">Streamer Tools, OBS Remote</th><td data-label="Your crew needs">A link and a browser</td><td data-label="What they can do">Switch scenes and run your OBS setup</td><td data-label="Watch out">It asks for the address and password of your OBS, and its pages don't say if you have to open a port for that. Ask them first. You can turn a link off at any time. Do that after the stream.</td></tr>
+            <tr><th scope="row">OBS Blade Pro</th><td data-label="Your crew needs">The app</td><td data-label="What they can do">Control OBS from anywhere</td><td data-label="Watch out">Install OBS Blade Remote on the computer first. Then your friend's phone has to be on your Wi-Fi once, to be set up.</td></tr>
+            <tr><th scope="row">Moblin's remote control</th><td data-label="Your crew needs">Moblin on a device of their own, or one of the websites Moblin links to</td><td data-label="What they can do">Change scene, microphone and bitrate on your phone</td><td data-label="Watch out">This one does go through your phone. Without signal it can't help. If your friend is somewhere else, it goes through a server in between. Moblin already has one filled in.</td></tr>
+          </tbody>
+        </table>
+        <ul class="bul">
+          <li class="w"><span class="vh">Watch out: </span>If you use Streamer.bot, a program that switches scenes from chat commands: everyone in chat may use a new command until you limit it. Test that with a second account, because yours is always allowed.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching">NOALBS README</a> ("Twitch and Kick are currently supported", "null = Administrators/Default"), <a href="https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching/blob/v2/config.json">NOALBS: example file</a> ("userPermissions"), <a href="https://docs.noalbs.com/guides/workspaces/">NOALBS Cloud: workspaces</a> ("Operator", "A good fit for moderators.", "Anyone with the link can join once, with that role, until it expires."), <a href="https://streamertools.dev/terms">Streamer Tools: terms</a> ("You can turn off a link at any time."), <a href="https://streamertools.dev/remote">Streamer Tools: OBS Remote</a> ("Switch scenes and run your OBS setup from another room or another city."), <a href="https://obs-blade.kounex.com/guides/remote-control-obs-over-internet">OBS Blade: over the internet</a> ("install OBS Blade Remote on the PC running OBS and set it up once in the app"), <a href="https://github.com/eerimoq/moblin">Moblin README</a> ("Change scene. - Change mic. - Change bitrate."), <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/View/Settings/RemoteControl/RemoteControlSettingsView.swift">Moblin: remote control, source code</a> ("Alternatively, use a website as assistant."), <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/Various/Settings/SettingsRemoteControl.swift">Moblin: the server it starts with, source code</a>, <a href="https://streamertools.dev/privacy">Streamer Tools: privacy</a> ("your OBS WebSocket address and password"), <a href="https://docs.streamer.bot/guide/core/commands">Streamer.bot: commands</a> ("By default, commands can be executed by anyone in chat.").</p></details>
+      </div>
+    </section>
+
     <section class="part" id="remote-obs" aria-labelledby="remote-obs-h" data-checked="2027-01-01">
       <h2 id="remote-obs-h"><!--art:desktop-->Reach OBS at home from your phone</h2>
       <div class="read">
@@ -69,9 +131,11 @@
           <li><strong>Chat commands or a web dashboard:</strong> tools such as NOALBS Cloud switch scenes for you. You don't have to open a port at home.</li>
           <li><strong>A remote app,</strong> such as <a href="https://obs-blade.kounex.com/">OBS Blade</a>, connects to the WebSocket server in OBS. It's built in since version 28. Turn it on under Tools, WebSocket Server Settings, and keep its password on.</li>
           <li><strong>From outside your home:</strong> install Tailscale on your phone and your PC, and sign in to the same account on both. In the remote app, enter the PC's address from Tailscale, and the port and password that OBS shows under Show Connect Info. Open that while you're off air, so nobody sees the password. Then check that the app lists your scenes. In most homes you don't have to open a port for this.</li>
+          <li>If you share the PC with a friend through Tailscale, check which services they can reach. Limit their access to OBS, then remove the share after the stream.</li>
+          <li>Test Tailscale with your bonding app before you leave. If both need a VPN, your phone may only run one at a time. Check that the PC is still signed in too.</li>
           <li>More apps to switch scenes: <a href="hybrid.html#switch-scenes">Step 4 of Desktop and IRL in one stream</a>.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/remote-control-guide">remote control guide</a> ("highly recommended to keep the WebSocket protected with a password") and the <a href="https://github.com/obsproject/obs-websocket/blob/master/data/locale/en-US.ini">names in the WebSocket settings</a>. Tailscale: <a href="https://tailscale.com/docs/concepts/what-is-tailscale">what is Tailscale</a> ("without requiring port forwarding") and <a href="https://tailscale.com/docs/reference/faq/firewall-ports">firewall ports</a> ("Most of the time, you don't need to open any firewall ports"). <a href="https://docs.noalbs.com/guides/switching/">NOALBS Cloud</a>.</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">OBS: <a href="https://obsproject.com/kb/remote-control-guide">remote control guide</a> ("highly recommended to keep the WebSocket protected with a password") and the <a href="https://github.com/obsproject/obs-websocket/blob/master/data/locale/en-US.ini">names in the WebSocket settings</a>. Tailscale: <a href="https://tailscale.com/docs/concepts/what-is-tailscale">what is Tailscale</a> ("without requiring port forwarding") and <a href="https://tailscale.com/docs/reference/faq/firewall-ports">firewall ports</a> ("Most of the time, you don't need to open any firewall ports"). <a href="https://docs.noalbs.com/guides/switching/">NOALBS Cloud</a>. <a href="https://tailscale.com/docs/features/sharing">Tailscale: sharing</a>. <a href="https://tailscale.com/docs/reference/examples/grants">Tailscale: examples of rules</a>. <a href="https://tailscale.com/docs/how-to/run-unattended">Tailscale: unattended devices</a>. <a href="https://tailscale.com/docs/reference/faq/other-vpns">Tailscale: other VPNs</a>.</p></details>
       </div>
     </section>
 
@@ -92,9 +156,12 @@
         <p>These are examples. Use words you'd both say anyway.</p>
         <ul class="bul">
           <li>Pick one way to reach you that isn't chat, such as a call or one messaging app. <a href="tips/do-not-disturb.html">Let that person through Do Not Disturb</a>.</li>
+          <li><strong>With Moblin:</strong> turn on its chat bot under Settings, Chat, Bot. <code>!moblin vibrate on 5</code> makes the phone vibrate for 5 seconds. Without a number it goes on until someone types <code>!moblin vibrate off</code>. <code>!moblin say</code> speaks a message, and everyone in chat can read it. You choose who may use the commands.</li>
+          <li>Test a call during a private stream. Answering it can interrupt the feed. In Moblin, check that background streaming is on before you switch to another app.</li>
           <li>No hub, so no break scene? Mute the mic in your app and point the camera away, or end the stream before you call.</li>
           <li class="w"><span class="vh">Watch out: </span>BRB isn't private. It can switch back to your camera by itself, and your mic may still be on. Make <a href="hybrid.html#break">a separate break scene</a> with no camera and no mic. In OBS, your mic and the PC's sound under Settings, Audio are heard in every scene, so mute those too. Not sure it's working? End the stream before you call.</li>
         </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://moblin.app/chat-bot/">Moblin: chat bot</a>. <a href="https://help.eventlive.pro/en/articles/11593190-what-happens-if-you-receive-a-phone-call-during-a-livestream-on-iphone">EventLive: calls during a stream</a>. <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/Various/Model/Model.swift">Moblin: background streaming, source code</a>.</p></details>
       </div>
     </section>
 

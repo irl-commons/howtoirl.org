@@ -98,6 +98,12 @@ Home and Fix share their list of live problems and setup guides from `content/se
 The Fix search index comes from page metadata, apps with support links and the published glossary
 (`scripts/guide_search.py`). Search runs in the browser. The guide links work without JavaScript.
 
+Receivers and hubs (`/hosting`) is built from `content/hosting.yaml`
+(`scripts/hosting.py`). Every fact there names its page and quotes it. It has no
+prices. A receiver or hub that is new in the data package is named on the page as
+"not described here yet" until it is in that file, or in its `left_out` list with
+a reason.
+
 Edit prose in `content/` and each page's title, description, language and pager
 link in `src/pages.yaml`. The head, header with the site navigation, drawings,
 pager and footer are Astro components in `src/components/`, put together by
@@ -110,6 +116,9 @@ update job follows npm’s `latest` tag and opens a release pull request.
 `site.json` lists the published glossary words in `glossaryWords`. Adding a word
 to the data package does not automatically publish it on this site; add its id
 to that list when the page change is ready. The build rejects missing ids.
+`realTerms` lists the words that other services and streamers call something else. The
+first mention on each page then shows that name too, "receiver (relay server)", as
+part of its link (`scripts/real_terms.py`); the name comes from the data package.
 
 `shared/` is the same versioned folder in both site repositories: rendering
 functions, calculator formula, thumbnail attribution and the data-use model.
@@ -117,7 +126,10 @@ Shared version: 1.2.11. Changes should be copied to the sibling site in the same
 review. Vendoring this small folder keeps either repository independently
 buildable without a third package release. Styles and self-hosted fonts are
 identical; one first-party script adds theme choice, search, the calculator and
-the Help page's app list (My apps).
+the Help page's app list (My apps). With Advanced on, the same page draws how the
+traffic flows through those apps. What each app can send or accept is read from
+the data package (`standards.json` and the app's own entry). The few exceptions are
+in `scripts/help_advanced.py`.
 The site also works without script. Quick checks are not published.
 
 Tests cover the build, local links and anchors, metadata, HTML validation,

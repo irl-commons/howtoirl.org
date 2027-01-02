@@ -10,7 +10,7 @@
 #   share               site: use the site's share card instead of one of its own (scripts/share.py)
 #   share_icon          the drawing on the page's share card, where the page has none of its own
 #   share_line          the line on the share card, where the page's own first sentence is too long
-#   part            filter for tips in Help → Guides
+#   part            lists the page in Help → Guides, under this filter
 #   category            fix, guide or tip for the badge (scripts/category.py), where the folder or section doesn't say
 
 index.html:
@@ -27,6 +27,14 @@ glossary.html:
   title: Glossary · How to IRL
   description: Words you will meet around IRL streaming, explained in plain language.
   next: {href: index.html, label: How to IRL}
+
+solo-pro.html:
+  title: "LiveU Solo PRO compared · How to IRL"
+  description: "What you can connect to the Solo PRO, how it joins connections and what it needs for that, next to other encoders, kits you build and phone apps."
+  section: help.html
+  part: sender
+  share_icon: kit
+  next: {href: ready-made.html, label: "A ready-made backpack, with support"}
 
 data-plans.html:
   title: Data plans and SIMs · How to IRL
@@ -52,11 +60,27 @@ protocols.html:
   section: help.html
   next: {href: power.html, label: "Power, and taking power banks on a flight"}
 
+multistream.html:
+  title: "Stream to several platforms, and vertical video · How to IRL"
+  description: "Send one stream up from the street and let a hub pass it on to several platforms. What Twitch, Kick and TikTok allow, and two ways to make a vertical picture."
+  section: help.html
+  part: receiver
+  share_icon: cloud
+  next: {href: cloud.html, label: "Move the hub to the cloud"}
+
 power.html:
   title: Power, and taking power banks on a flight · How to IRL
   description: How long a power bank really runs your IRL stream, measuring your setup's draw, USB-C cables and voltages, and the rules for taking power banks on a flight.
   section: help.html
   next: {href: help.html, label: Help}
+
+first-backpack.html:
+  title: "Build your first backpack · How to IRL"
+  description: "The parts a streaming backpack needs, the checks before you buy them, and how to switch it on, test it at a desk and then outside."
+  section: help.html
+  part: sender
+  share_icon: backpack
+  next: {href: build.html, label: "Build your own backpack"}
 
 phone-setup.html:
   title: How to IRL stream with your phone · How to IRL
@@ -64,12 +88,28 @@ phone-setup.html:
   section: help.html
   next: {href: protocols.html, label: "RTMP, SRT or SRTLA?"}
 
+bike.html:
+  title: "Stream from a bike · How to IRL"
+  description: "Set everything up while you stand still, keep both hands on the bars, keep wind out of the microphone and know what to do when the stream drops."
+  section: help.html
+  part: sender
+  share_icon: action
+  next: {href: action-camera.html, label: "Use an action camera in your stream"}
+
 action-camera.html:
   title: Use an action camera in your stream · How to IRL
   description: "How to get live video from a DJI, GoPro or similar camera to your phone, over USB or Wi-Fi: what the camera and the app need, 2.4 or 5 GHz, and a test at home."
   section: help.html
   share_icon: action
   next: {href: better-picture.html, label: A standalone camera}
+
+filming-in-public.html:
+  title: "Filming in public: people, places and the rules · How to IRL"
+  description: "What to know before you film strangers, record sound, enter a shop or a station, show where you are, drive or fly a drone."
+  section: help.html
+  part: sender
+  share_icon: signpost
+  next: {href: help.html, label: "Help"}
 
 stream-settings.html:
   title: Pick your resolution and bitrate · How to IRL
@@ -217,6 +257,14 @@ links.html:
   next: {href: help.html, label: Help}
   share_icon: book
   share_line: Phone apps, bonding and receivers, backpacks, cloud production and more for IRL streaming.
+
+hosting.html:
+  title: "Receivers and hubs: hosted or your own · How to IRL"
+  description: What hosted receivers, hubs and cloud OBS services accept and do with your stream, and the programs you can run on a server of your own.
+  section: links.html
+  next: {href: receiver.html, label: A receiver for your bonded stream}
+  share_icon: cloud
+  share_line: What each hosted service does with your stream, and what you can run on a server of your own.
 
 contact.html:
   title: Contact · How to IRL

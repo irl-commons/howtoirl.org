@@ -6,12 +6,14 @@ import siteStyles from '../styles/site.css?url';
 import hubStyles from '../styles/hubs.css?url';
 import phoneStyles from '../styles/phone.css?url';
 import fixStyles from '../styles/fix-detail.css?url';
+import helpStyles from '../styles/help-advanced.css?url';
 import linksStyles from '../../.generated/links-filters.css?url';
 import share from '../../.generated/share.json';
 const {page} = Astro.props;
 const sectionStyles = page.stylesheet ? linksStyles
   : ['index.html', 'fix.html'].includes(page.name) ? hubStyles
   : page.name === 'one-phone.html' ? phoneStyles
+  : page.name === 'help.html' ? helpStyles
   : page.name.startsWith('fix/') ? fixStyles
   : null;
 const url = `https://${site.domain}/${page.name === 'index.html' ? '' : page.name}`;

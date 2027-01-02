@@ -1,0 +1,182 @@
+<div class="wrap page plans-page guide-page">
+  <header class="page-head">
+    <h1>Stream to several platforms, and vertical video</h1>
+    <p class="lede">Send one stream up from the street and let a hub pass it on to every platform. Your phone then uploads one stream, not three.</p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#one-up">One stream up, many out</a></li>
+      <li><a href="#pass-on-or-rebuild">A plain copy, or your scenes?</a></li>
+      <li><a href="#other-platforms">What Twitch, Kick and TikTok allow</a></li>
+      <li><a href="#who-can-go-live">What each platform asks for first</a></li>
+      <li><a href="#vertical">Make a vertical picture</a></li>
+      <li><a href="#one-fails">One platform stopped, or all?</a></li>
+      <li><a href="#next-steps">Where next</a></li>
+    </ul>
+  </nav>
+
+  <div class="parts">
+    <section class="part" id="one-up" aria-labelledby="one-up-h" data-checked="2027-01-01">
+      <h2 id="one-up-h"><!--art:cloud-->One stream up, many out</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> send one stream to your <a href="glossary.html#hub">hub</a>, and let the hub send it on. Your mobile upload is the part you can't easily make bigger.</p>
+        <div class="why-step">
+          <div class="why-text">
+            <ul class="bul">
+              <li><strong>Straight from the phone:</strong> every platform needs an upload of its own. Three platforms at 4,000 kbps are 12 Mbps. YouTube says your upload should be 1.5 to 2 times the bitrate of all your streams together.</li>
+              <li><strong>It also takes more data and heats the phone.</strong> That's what Moblin warns of. It can send to several platforms straight from the phone if the stream uses <a href="protocols.html">RTMP</a>.</li>
+              <li><strong>Through a hub:</strong> your phone sends once. The hub makes the copies and sends them over its own connection, so a weak mobile signal only hits the one upload from your phone.</li>
+            </ul>
+          </div>
+          <figure class="line-fig why-fig guide-fig">
+            <svg class="line-svg" viewBox="0 0 400 296" role="img" aria-labelledby="many-t many-d">
+              <title id="many-t">One stream up, three streams out</title>
+              <desc id="many-d">Your phone sends one stream to your hub. The hub sends three streams on, to Twitch, YouTube and Kick.</desc>
+              <rect class="tw-line" x="115" y="8" width="170" height="54" rx="10"/>
+              <text class="lb mid" x="200" y="42">Your phone</text>
+              <path class="tw-line acc" d="M200 62V118"/>
+              <text class="lb acc-text" x="216" y="98">one stream</text>
+              <rect class="tw-line" x="115" y="118" width="170" height="54" rx="10"/>
+              <text class="lb mid" x="200" y="152">Your hub</text>
+              <path class="tw-thin" d="M150 172 68 234M200 172V234M250 172l82 62"/>
+              <rect class="tw-line" x="8" y="234" width="120" height="54" rx="10"/>
+              <text class="lb mid" x="68" y="268">Twitch</text>
+              <rect class="tw-line" x="140" y="234" width="120" height="54" rx="10"/>
+              <text class="lb mid" x="200" y="268">YouTube</text>
+              <rect class="tw-line" x="272" y="234" width="120" height="54" rx="10"/>
+              <text class="lb mid" x="332" y="268">Kick</text>
+            </svg>
+          </figure>
+        </div>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://support.google.com/youtube/answer/16404722">YouTube: bitrate for several streams</a> ("adding up the target bitrates for each live stream", "1.5 to 2 times that total", "Send one high-quality live stream to a cloud service"), <a href="https://github.com/eerimoq/moblin/blob/main/Moblin/View/Settings/Streams/Stream/MultiStreaming/StreamMultiStreamingSettingsView.swift">Moblin: multi streaming, source code</a> ("This will increase network bandwidth usage, system load and device heat.", "Only RTMP streams can have additional destinations.").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="pass-on-or-rebuild" aria-labelledby="pass-on-or-rebuild-h" data-checked="2027-01-01">
+      <h2 id="pass-on-or-rebuild-h"><!--art:studio-->A plain copy, or your scenes?</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> some hubs pass on exactly what your phone sends. A hub with OBS builds a new picture with your scenes and alerts, and sends that.</p>
+        <table class="ask-table maker-table even-table">
+          <thead><tr><th scope="col">Way</th><th scope="col">For example</th><th scope="col">What viewers get</th><th scope="col">Watch out</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A hub that passes it on</th><td data-label="For example">doink.tv, SimpleStreamer</td><td data-label="What viewers get">Exactly what your phone sends. Both can show a <a href="glossary.html#brb">BRB</a> screen when your signal drops.</td><td data-label="Watch out">Both accept H.264 only. SimpleStreamer sends to up to 3 platforms at once, doink.tv to 2 or 6, depending on your account.</td></tr>
+            <tr><th scope="row">OBS in the cloud</th><td data-label="For example">IRLToolkit, IRLhosting's Cloud OBS</td><td data-label="What viewers get">Your scenes, alerts and a BRB scene</td><td data-label="Watch out">There's a limit here too. IRLToolkit includes 2 or 5 at once, depending on the plan, and you can buy more. With IRLhosting's Cloud OBS, only the two larger plans send to several platforms.</td></tr>
+            <tr><th scope="row">OBS at home with a plugin</th><td data-label="For example">Aitum Multistream, obs-multi-rtmp</td><td data-label="What viewers get">Your scenes, alerts and a BRB scene</td><td data-label="Watch out">Your internet at home has to carry a copy for every platform.</td></tr>
+          </tbody>
+        </table>
+        <ul class="bul">
+          <li class="w"><span class="vh">Watch out: </span>OBS 33.1 from December 2026 doesn't load old versions of some plugins. Aitum Multistream has to be 1.1.0 or newer, Aitum Vertical 1.6.9 or newer. The newest obs-multi-rtmp is made for OBS 32.2.1, so look at its release page first. Update the plugins before you update OBS.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://doink.tv/multistream">doink.tv: multistream</a> ("with no watermarks or overlays added", "or 6 with plus", "doink keeps every active multistream target live on your fallback screen"), <a href="https://doink.tv/srtla">doink.tv: SRTLA</a> ("Why does doink require H.264 instead of HEVC/H.265?"), <a href="https://irlhosting.com/plans/simplestreamer/">IRLhosting: SimpleStreamer</a> ("viewers get exactly what your phone sends", "HEVC isn't supported yet", "when the signal dies it puts up a BRB screen", "Up to 3 platforms", "Up to 5 on Intermediate, 12 on Professional"), <a href="https://irlhosting.com/plans/">IRLhosting: services</a> ("Cloud OBS runs a full OBS that builds your stream"), <a href="https://kb.irltoolkit.com/cloudobs/0-QuickStart">IRLToolkit: Cloud OBS</a> ("Standard provides 2 destination slots by default while Advanced provides 5.", "You can purchase additional destination slots"), <a href="https://aitum.tv/">Aitum</a> ("for going live on several platforms at once"), <a href="https://github.com/sorayuki/obs-multi-rtmp/releases">obs-multi-rtmp: releases</a> ("Targets OBS 32.2.1"), <a href="https://github.com/obsproject/obs-studio/blob/33.1.0/libobs/obs-module.c">OBS 33.1: plugin versions, source code</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="other-platforms" aria-labelledby="other-platforms-h" data-checked="2027-01-01">
+      <h2 id="other-platforms-h"><!--art:checklist-->What Twitch, Kick and TikTok allow</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> Twitch and Kick both let you stream on other platforms at the same time, unless you have a contract with Twitch to stream only there. Twitch has rules for what its viewers see, and Kick pays its partners less for it.</p>
+        <h3>Twitch</h3>
+        <ul class="bul">
+          <li><strong>As good as elsewhere:</strong> your Twitch viewers must get at least what the others get. That applies to the picture and to how you talk with chat.</li>
+          <li><strong>Don't send people away:</strong> no links, QR codes, titles or chat commands that lead to your stream on another platform. A plain link to your profile there is fine in your bio or panels, as long as it doesn't ask people to watch you there.</li>
+          <li><strong>No shared chat in the picture:</strong> a chat that mixes all platforms may not be on your Twitch stream. On your own screen you can use one.</li>
+        </ul>
+        <h3>Kick</h3>
+        <ul class="bul">
+          <li><strong>Partners:</strong> switch on Multistreaming as soon as you're live, if you also stream to Twitch or YouTube. Kick then pays a lower rate for that stream. Look at the switch again when you change your category, because that can turn it off.</li>
+          <li><strong>TikTok and Instagram:</strong> Kick's help page says you don't need the switch for them. Its partner terms make no such exception. If you're a partner, ask Kick.</li>
+        </ul>
+        <h3>TikTok</h3>
+        <ul class="bul">
+          <li><strong>If you sell through TikTok Shop:</strong> in some countries its rules ban streaming on several platforms at the same time. We found no such rule for a normal LIVE.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://www.twitch.tv/p/en/legal/terms-of-service/">Twitch: terms of service</a> ("no less than the experience on other platforms or services", "such as merging chat or other features"), <a href="https://help.twitch.tv/s/article/simulcasting-guidelines">Twitch: simulcasting guidelines</a> ("you cannot use Twitch to encourage viewers to alternative live streaming services", "you are free to use tools that are for your personal use", "unless you have an agreement with Twitch that requires exclusivity", "You may not use your bio (About Me) or panels to actively promote other live streaming platforms"), <a href="https://help.kick.com/en/articles/11091744-how-to-multistream-on-kick">Kick: multistreaming</a> ("turn the multistreaming toggle on as soon as you go live", "apply a reduced KPP rate", "Changing your stream category while live can reset your toggles", "You don't need the toggle for these"), <a href="https://kick.com/partner-terms-and-conditions">Kick: partner terms</a>, <a href="https://seller-sg.tiktok.com/university/essay?knowledge_id=7651420422014721&amp;lang=en">TikTok Shop: content policy, Singapore</a> ("We prohibit livestreaming on multiple platforms or accounts simultaneously").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="who-can-go-live" aria-labelledby="who-can-go-live-h" data-checked="2027-01-01">
+      <h2 id="who-can-go-live-h"><!--art:signpost-->What each platform asks for first</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> look this up early. Facebook wants an account that's 60 days old. Other platforms want a minimum age, a number of followers or a day of waiting before your first stream.</p>
+        <table class="ask-table maker-table even-table">
+          <thead><tr><th scope="col">Platform</th><th scope="col">Before you can go live</th><th scope="col">Good to know</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Twitch</th><td data-label="Before you can go live">Two-factor login (2FA) is switched on.</td><td data-label="Good to know">You need a verified e-mail address and a phone number for it. Use a computer if you can: Twitch's pages disagree on whether it works in the app.</td></tr>
+            <tr><th scope="row">YouTube</th><td data-label="Before you can go live">You're 16 or older, the channel is verified and had no live restrictions in the last 90 days.</td><td data-label="Good to know">The first time, it can take a day until you can start. Streaming with YouTube's own phone app also needs 50 subscribers.</td></tr>
+            <tr><th scope="row">TikTok</th><td data-label="Before you can go live">You're 18 or older and have enough followers. The number depends on your country.</td><td data-label="Good to know">TikTok has a server address and a stream key for OBS, but what you can use depends on your account and region.</td></tr>
+            <tr><th scope="row">Instagram</th><td data-label="Before you can go live">A public account with 1,000 followers.</td><td data-label="Good to know">You get a new stream key every time, so copy it again before each stream. You're only live once you click Go live on Instagram's website.</td></tr>
+            <tr><th scope="row">Facebook</th><td data-label="Before you can go live">An account that's 60 days old, and a page or professional profile with 100 followers.</td><td data-label="Good to know">A stream key is only good for one stream. Here too, you have to click Go live on the website, and Facebook says that only works on a computer. If you're already outside, somebody at home has to do it.</td></tr>
+          </tbody>
+        </table>
+        <p>For Kick we found no number of followers and no waiting time. You have to be at least 13, in some countries older. If you're under 18, a parent or guardian has to agree and supervise.</p>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://safety.twitch.tv/s/article/Two-Factor-Authentication?language=en_US">Twitch: two-factor login</a> ("it is required to start streaming", "A verified email address associated with your Twitch account", "2FA can only be enabled via web"), <a href="https://help.twitch.tv/s/article/two-factor-authentication?language=en_US">Twitch help: two-factor login</a> ("SMS verification is always required first", "on the Twitch mobile app, you will need to use SMS"), <a href="https://support.google.com/youtube/answer/2474026">YouTube: start a live stream</a> ("no live streaming restrictions in the past 90 days", "You must be at least 16 years old"), <a href="https://support.google.com/youtube/answer/2907883">YouTube: with an encoder</a> ("may take up to 24 hours"), <a href="https://support.google.com/youtube/answer/9228390">YouTube: on a phone</a> ("At least 50 subscribers."), <a href="https://www.tiktok.com/safety/en/tools-and-guides/live-safety-guide">TikTok: LIVE safety</a> ("at least 18 years old", "which may vary by market"), <a href="https://www.tiktok.com/live/creator-networks/en/blog/how-to-go-live-on-tiktok">TikTok: how to go LIVE</a> ("Enter the Server URL and Stream Key provided by TikTok"), <a href="https://help.instagram.com/292478487812558/">Instagram: Live Producer</a> ("a public account with 1,000 followers or more", "will refresh each time you use Live Producer", "Click Go live in Live Producer to start the stream"), <a href="https://www.facebook.com/help/1636872026560015">Facebook: who can go live</a> ("at least 60 days old", "at least 100 followers"), <a href="https://www.facebook.com/business/help/165076674943644">Facebook: streaming software</a> ("This feature is only available on a computer.", "Your stream key is only valid for your current stream.", "When you're ready, click Go live"), <a href="https://kick.com/terms-of-service">Kick: terms</a> ("anyone under 13 (or under the age of digital consent in their respective country) is strictly prohibited", "only with the supervision of a parent or legal guardian and their consent").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="vertical" aria-labelledby="vertical-h" data-checked="2027-01-01">
+      <h2 id="vertical-h"><!--art:phone-->Make a vertical picture</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> use only the middle of your wide picture, or build a vertical scene of its own. Either way, keep faces and text in the middle.</p>
+        <ul class="bul">
+          <li><strong>Only vertical platforms?</strong> Then switch your app to vertical video before you start, and hold the phone upright. In Moblin that's the Portrait switch in the settings of your stream. You don't need the rest of this part.</li>
+          <li><strong>Only the middle:</strong> YouTube cuts it out by itself when you start in its Live Control Room. Whatever happens at the side is gone for people who watch in the Shorts feed on a phone. Everyone else sees the wide picture.</li>
+          <li><strong>A vertical scene:</strong> in OBS, a plugin such as Aitum Vertical adds a second, vertical picture. You decide where the camera and the alerts go. YouTube accepts it with a second stream key.</li>
+          <li><strong>Twitch Dual Format:</strong> you send a wide and a vertical picture, and viewers get the one that fits their screen. It needs Enhanced Broadcasting, where OBS sends Twitch several versions of your picture at once. For 1080p, Partners and some Affiliates need at least 12.5 Mbps of upload, everyone else 13.5. That's the upload of your hub, not of your phone. It doesn't work from the Twitch phone app.</li>
+          <li><strong>Keep the edges empty:</strong> Twitch puts its own chat and buttons over the vertical picture, so don't put your own chat box in there.</li>
+          <li class="w"><span class="vh">Watch out: </span>YouTube can't add the vertical version after you've started. Set it up before.</li>
+          <li class="w"><span class="vh">Watch out: </span>IRLToolkit wrote in July 2026 that Enhanced Broadcasting stops some other platforms from working on its servers, Kick among them. Test all of them together.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://support.google.com/youtube/answer/2474026">YouTube: start a live stream</a> ("The vertical stream is a center crop of the horizontal stream", "Viewers watching your stream in the Shorts feed on mobile will see the vertical version.", "choose your second stream key to use for your vertical stream", "You can't add the vertical format once the stream has started."), <a href="https://aitum.tv/">Aitum</a> ("Free OBS plugins for vertical streams and recordings"), <a href="https://help.twitch.tv/s/article/dual-format-vertical-video">Twitch: Dual Format</a> ("Viewers automatically get the right one for their device.", "always requires using Enhanced Broadcasting", "Minimum: 12.5 Mbps", "Minimum: 13.5 Mbps", "keep important visuals in the center safe zone", "Skip chat overlay for vertical canvas"), <a href="https://github.com/eerimoq/moblin/blob/main/Common/Localizable.xcstrings">Moblin: texts, source code</a> ("To stream in portrait, enable Settings"), <a href="https://help.twitch.tv/s/article/enhanced-broadcasting">Twitch: Enhanced Broadcasting</a> ("send multiple video qualities directly from your broadcasting software"), <a href="https://kb.irltoolkit.com/cloudobs/3-Destinations/99-TEB">IRLToolkit: Enhanced Broadcasting</a> ("will prevent some other destinations from working properly").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="one-fails" aria-labelledby="one-fails-h" data-checked="2027-01-01">
+      <h2 id="one-fails-h"><!--art:tools-->One platform stopped, or all?</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> if every platform stops, look between you and your hub. If only one stops, it's that platform or its stream key.</p>
+        <ol class="checklist">
+          <li><strong>Open two platforms</strong> on a second phone that isn't in your streaming setup.</li>
+          <li><strong>Both are gone or break up:</strong> your signal, your phone or the hub is the problem. <a href="something-wrong.html">Find what broke while you're live</a> goes through them in order.</li>
+          <li><strong>Only one is gone:</strong> look at that platform's own page for a message, then at its stream key. Instagram gives you a new key every time.</li>
+          <li><strong>Start only that one again</strong> in your hub. Leave the stream from your phone running, because the other platforms are fine.</li>
+        </ol>
+        <ul class="bul">
+          <li><strong>When you stop on Instagram:</strong> end the live video there first, then stop your software. The other way round, the last picture stays on the screen.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://help.instagram.com/292478487812558/">Instagram: Live Producer</a> ("will continue displaying the last frame", "The stream key is not static"). The order of the checks is our own.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="go-live" aria-labelledby="go-live-h">
+      <h2 id="go-live-h" class="vh">Before you go live</h2>
+      <div class="read">
+        <div class="golive" id="before-you-go-live" role="group" aria-labelledby="multistream-go-h" data-checklist="guide-multistream">
+          <h3 id="multistream-go-h">Before you go live</h3>
+          <p class="golive-count" hidden></p>
+          <ul class="golive-list">
+            <li><label><input type="checkbox" value="0" data-nojs-ok> Every platform lets me go live: age, followers and waiting time checked.</label></li>
+            <li><label><input type="checkbox" value="1" data-nojs-ok> The phone sends one stream, and the hub sends the copies.</label></li>
+            <li><label><input type="checkbox" value="2" data-nojs-ok> I saw a test on each platform, private where it offers that.</label></li>
+            <li><label><input type="checkbox" value="3" data-nojs-ok> Instagram and Facebook: a new stream key is in the hub, copied after the test.</label></li>
+            <li><label><input type="checkbox" value="4" data-nojs-ok> No shared chat and no link to another live stream on Twitch.</label></li>
+            <li><label><input type="checkbox" value="5" data-nojs-ok> My face and the text are in the middle of the vertical picture.</label></li>
+          </ul>
+          <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="next-steps" aria-labelledby="next-steps-h">
+      <h2 id="next-steps-h">Where next</h2>
+      <div class="read">
+        <ul class="bul">
+          <li><a href="cloud.html">Move the hub to the cloud</a>: what a hub on a server does for you.</li>
+          <li><a href="into-obs.html">Into OBS</a>: how the picture from your phone gets there.</li>
+          <li><a href="links.html">Apps and services</a>: the ones named here and more.</li>
+          <li><a href="protocols.html">RTMP, SRT or SRTLA?</a> How your phone sends the stream to the hub.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>

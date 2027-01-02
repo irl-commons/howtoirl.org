@@ -1,0 +1,168 @@
+<div class="wrap page plans-page guide-page">
+  <header class="page-head">
+    <h1>Build your first backpack</h1>
+    <p class="lede">A streaming backpack is a small computer with a camera on one side and modems on the other. The system is the software that runs on that computer. Choose it first, buy only parts that are on its list, and get everything running on a desk before it goes into a bag.</p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#system-first">Choose the system first</a></li>
+      <li><a href="#parts-list">The parts, one job each</a></li>
+      <li><a href="#board-power">Power: the board decides</a></li>
+      <li><a href="#put-together">Put it together</a></li>
+      <li><a href="#first-start">First start on a desk</a></li>
+      <li><a href="#test-it">Test it at home, then go out</a></li>
+      <li><a href="#next-steps">Where next</a></li>
+    </ul>
+  </nav>
+
+  <div class="parts">
+    <section class="part" id="system-first" aria-labelledby="system-first-h" data-checked="2027-01-01">
+      <h2 id="system-first-h"><!--art:kit-->Choose the system first</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> pick the system, then a board it supports, then the rest. Boards with almost the same name are not the same board.</p>
+        <table class="ask-table maker-table even-table">
+          <thead><tr><th scope="col">System</th><th scope="col">How finished it is</th><th scope="col">Boards</th><th scope="col">Good to know</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">BELABOX</th><td data-label="How finished it is">Stable, says its maker</td><td data-label="Boards">Radxa Rock 5B+ is its first choice for HDMI. Also Rock 5T and Orange Pi 5 Plus.</td><td data-label="Good to know">Start at belabox.net. The old tutorial on GitHub is out of date. 4 GB of memory is enough.</td></tr>
+            <tr><th scope="row">CeraLive</th><td data-label="How finished it is">Beta, no stable release yet</td><td data-label="Boards">Radxa Rock 5B+ and Orange Pi 5 Plus</td><td data-label="Good to know">Every board has its own download, which the makers call an image. The one for the other board won't start.</td></tr>
+            <tr><th scope="row">IRLbox</th><td data-label="How finished it is">Open beta</td><td data-label="Boards">Orange Pi 3B, 5, 5 Plus and 5 Ultra, Radxa Rock 5A and 5B+, Radxa Zero 3W/E</td><td data-label="Good to know">Only some of these boards have an HDMI input. The Orange Pi 5 Plus and the Rock 5B+ have one, the Rock 5A has none.</td></tr>
+          </tbody>
+        </table>
+        <ul class="bul">
+          <li class="w"><span class="vh">Watch out: </span>A Rock 5B is not a Rock 5B+, and an Orange Pi 5 is not an Orange Pi 5 Plus. Compare the whole name before you order.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://belabox.net/rk3588/">BELABOX: RK3588 boards</a> ("Yes, best choice for HDMI input setups", "Yes, only when HDMI input isn't needed", "now considered stable and preferred for new setups", "The 4GB version of each model has sufficient memory"), <a href="https://github.com/BELABOX/tutorial">BELABOX: old tutorial</a> ("don't use this tutorial"), <a href="https://ceralive.tv/">CeraLive</a> ("No stable release is out yet."), <a href="https://docs.ceralive.tv/install/download/">CeraLive: download</a> ("an image for another board won’t start"), <a href="https://irlbox.com/">IRLbox</a> ("Welcome to the open beta of IRLbox", "Radxa Zero 3W/E").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="parts-list" aria-labelledby="parts-list-h" data-checked="2027-01-01">
+      <h2 id="parts-list-h"><!--art:backpack-->The parts, one job each</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> you need a camera, a board, storage, modems with SIM cards, a power bank, a case with a fan and a receiver. Check each one against your system's list before you buy.</p>
+        <table class="ask-table maker-table even-table">
+          <thead><tr><th scope="col">Part</th><th scope="col">Its job</th><th scope="col">Check before you buy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Camera</th><td data-label="Its job">Makes the picture</td><td data-label="Check before you buy">It can send a picture without menus over HDMI. Look for “clean HDMI” in its specs. CeraLive needs a format that ends in “p”, such as 1080p.</td></tr>
+            <tr><th scope="row">Board</th><td data-label="Its job">Turns the picture into a stream</td><td data-label="Check before you buy">It's on your system's list, with exactly this name.</td></tr>
+            <tr><th scope="row">Storage</th><td data-label="Its job">Holds the system</td><td data-label="Check before you buy">CeraLive wants a microSD card with 32 GB or more. BELABOX recommends eMMC, which is storage on the board, over a card.</td></tr>
+            <tr><th scope="row">Modems</th><td data-label="Its job">Each one brings in a mobile network</td><td data-label="Check before you buy">They're on your system's list. BELABOX's list comes from its users and is no promise. USB modems are the easy way to start.</td></tr>
+            <tr><th scope="row">SIM cards</th><td data-label="Its job">Connect the modems to the mobile networks</td><td data-label="Check before you buy">Each from a different network. Two on the same one tend to fail together.</td></tr>
+            <tr><th scope="row">Power bank</th><td data-label="Its job">Feeds everything</td><td data-label="Check before you buy">It fits your board. The wrong voltage can destroy it, see <a href="#board-power">below</a>.</td></tr>
+            <tr><th scope="row">Fan and case</th><td data-label="Its job">Keep the board cool</td><td data-label="Check before you buy">The case has openings, and the antennas can sit outside.</td></tr>
+            <tr><th scope="row"><a href="receiver.html">Receiver</a></th><td data-label="Its job">Puts the stream together again</td><td data-label="Check before you buy">You know which one you'll use. BELABOX no longer supports its own open-source one.</td></tr>
+          </tbody>
+        </table>
+        <ul class="bul">
+          <li><strong>eMMC:</strong> on the Rock 5B+ it's soldered on, so you have to buy the board with it. For the Orange Pi 5 Plus it's an extra module. BELABOX still needs a card once, to install the system. CeraLive goes onto eMMC straight from your computer, over a USB-C cable that carries data. The card slot then stays empty.</li>
+          <li><strong>Two or more USB modems with BELABOX:</strong> check that you can change the modem's range of IP addresses. With some you can't, and then only one of them works at a time.</li>
+          <li><strong>An M.2 modem</strong> is a bare card for a slot that not every board has. The Rock 5B+ has one, for cards up to 42 mm long. The Orange Pi 5 Plus has none for modems. For IRLbox the card always needs a USB carrier board. You also add antennas and thin cables for them. USB modems usually have their antennas built in.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://helpguide.sony.net/ilc/2320/v1/en/contents/0601_hdmi_info.html">Sony: HDMI Info. Display</a> ("Only the recorded image is displayed on the TV"), <a href="https://docs.ceralive.tv/troubleshooting/no-video/">CeraLive: no video</a> ("The device only captures progressive video."), <a href="https://belabox.net/rk3588/">BELABOX: RK3588 boards</a> ("Installation to an eMMC is recommended", "optional, soldered", "removable module (not included)", "flash the installer instead of the image to a micro SD card"), <a href="https://github.com/BELABOX/tutorial/wiki/Peripherals,-accessories-and-power-banks">BELABOX wiki: modems</a> ("this is not a curated list", "You may not be able to use more than one of those at a time."), <a href="https://github.com/IRLtools/IRLbox/blob/main/docs/devices/gear-recommendations-tested.md">IRLbox: tested gear</a> ("USB cellular carrier board"), <a href="https://docs.ceralive.tv/install/flash-emmc/">CeraLive: eMMC</a> ("your board accepts an image over USB instead of starting normally", "Keep the microSD slot empty."), <a href="https://docs.ceralive.tv/hardware/cellular-modems/">CeraLive: cellular modems</a> ("USB modems are the simplest way to add links.", "USB sticks usually have their antennas built in.", "M.2 modules have none, so you add them.", "only the Rock 5B+ has a slot for one, and it takes 42 mm modules", "Two SIMs on the same carrier tend to fail at the same time."), <a href="https://docs.ceralive.tv/hardware/kit/">CeraLive: kit</a> ("32 GB or more", "plan for airflow"), <a href="https://github.com/BELABOX/srtla">BELABOX: srtla</a> ("is unsupported, no longer under development").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="board-power" aria-labelledby="board-power-h" data-checked="2027-01-01">
+      <h2 id="board-power-h"><!--art:battery-->Power: the board decides</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> check the voltage before you buy. The Rock 5B+ needs 40 W, so look for a power bank with 20 V and 2 A. The Orange Pi 5 Plus runs on 5 V only, and more than that destroys it.</p>
+        <table class="ask-table maker-table even-table">
+          <thead><tr><th scope="col">Board</th><th scope="col">What it wants</th><th scope="col">What to look for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Radxa Rock 5B+</th><td data-label="What it wants">40 W over USB-C. It can ask for a higher voltage.</td><td data-label="What to look for">A power bank that lists 20 V with 2 A or more on one USB-C port. That's 40 W. With 20 V and 1.5 A you only get 30 W.</td></tr>
+            <tr><th scope="row">Radxa Rock 5T</th><td data-label="What it wants">9 to 20 V through a round socket, not over USB-C. BELABOX names 12 V.</td><td data-label="What to look for">A supply with that plug (5.5 × 2.5 mm). Look up the watts at Radxa before you buy.</td></tr>
+            <tr><th scope="row">Orange Pi 5 Plus</th><td data-label="What it wants">5 V, always. It can't ask for anything else. Orange Pi recommends 4 A.</td><td data-label="What to look for">What the power bank gives at 5 V. The big number on the package is usually for a higher voltage. Use the USB-C port next to the network socket. The other one gives the board no power.</td></tr>
+          </tbody>
+        </table>
+        <ul class="bul">
+          <li class="w"><span class="vh">Watch out: </span>Orange Pi warns that a supply with more than 5 V burns out the 5 Plus.</li>
+          <li><strong>A power bank for the 5 Plus:</strong> many give only 3 A at 5 V, which is less than Orange Pi recommends. Test yours at home with all modems on. If the board keeps restarting, it isn't enough. For more than 3 A over USB-C, you also need <a href="power.html#cables">a cable for 5 A</a>.</li>
+          <li><strong>Another board?</strong> Look up volts, amps and plug on its maker's page first.</li>
+          <li><strong>Modems take their power from the board:</strong> how many you can plug in depends on what it can pass on. With too many, you need a USB hub with its own power.</li>
+          <li><strong>Plug everything into the power bank first, then switch on.</strong> Some power banks switch all their ports off for a moment when you plug in something new. A Rock 5B+ with CeraLive restarts when you move its power from one input to the other.</li>
+        </ul>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://docs.radxa.com/en/rock5/rock5b/getting-started/power-supply">Radxa: power supply</a> ("The ROCK 5B+ specifically requires a 40W power adapter.", "15V/2A and 20V/2A"), <a href="https://radxa.com/products/rock5/5t/">Radxa: Rock 5T</a> ("9-20V DC Jack 5525"), <a href="https://web.archive.org/web/20260814053006/http://www.orangepi.org/orangepiwiki/index.php/Orange_Pi_5_Plus">Orange Pi 5 Plus manual, archived copy</a> ("recommended to use 5V/4A Type-C power supply", "only supports a fixed 5V voltage input", "as this will burn out the development board", "please replace the power supply or the Type-C data cable"), <a href="https://belabox.net/rk3588/">BELABOX: RK3588 boards</a> ("No, but it takes 12V via a barrel connector", "how many USB modems can be connected directly, without using a powered USB hub"), <a href="https://github.com/BELABOX/tutorial/wiki/Peripherals,-accessories-and-power-banks">BELABOX wiki: power banks</a> ("Renegotiates all ports on I/O change.", "Specced for 5V 3A output on all ports"), <a href="https://docs.ceralive.tv/troubleshooting/known-issues/">CeraLive: known issues</a> ("don't switch supplies while it's on").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="put-together" aria-labelledby="put-together-h" data-checked="2027-01-01">
+      <h2 id="put-together-h"><!--art:tools-->Put it together</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> antennas before power, modems away from the HDMI cable, and air around the board.</p>
+        <ol class="checklist">
+          <li><strong>Antennas first.</strong> An M.2 modem has tiny sockets for thin cables. Press the cables on gently and screw the antennas onto the other end, before the modem gets power. Without antennas it can break.</li>
+          <li><strong>USB modems away from the HDMI cable and the board.</strong> If they're close together, the picture can drop out until you move them apart. An M.2 modem sits on the board, so keep its antennas away from the HDMI and USB cables instead.</li>
+          <li><strong>Antennas outside a metal case,</strong> with some space between them.</li>
+          <li><strong>Air for the board.</strong> It works hard the whole time. Don't close it up in a box without openings.</li>
+          <li><strong>The small USB plug of a wireless microphone</strong> shouldn't sit right next to a USB 3 port. In a test by Intel, a wireless mouse stopped working there. It worked again when a USB 2 extension cable took its plug to the other side of the notebook. More distance helps, but it doesn't remove the noise completely.</li>
+          <li><strong>Tie the cables down</strong> with cable ties or tape. A pull on the HDMI plug is enough to lose the picture.</li>
+        </ol>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://github.com/BELABOX/tutorial/wiki/Initial-setup-steps-for-various-M.2-modem-module-models">BELABOX wiki: M.2 modems</a> ("or you'll risk damaging the antenna amplifier in the modem", "or even ripping it from the modem PCB", "with SMA connectors on the other (antenna) end"), <a href="https://belabox.net/rk3588/">BELABOX: RK3588 boards</a> ("can cause interference that makes the HDMI capture fail until the modem is removed"), <a href="https://docs.ceralive.tv/hardware/cellular-modems/">CeraLive: cellular modems</a> ("Mount the antennas outside any metal case, spaced apart, and away from the board’s HDMI and USB cables."), <a href="https://docs.ceralive.tv/hardware/kit/">CeraLive: kit</a> ("Encoding video keeps the processor busy"), <a href="https://cdrdv2.intel.com/v1/dl/getContent/841692?fileName=usb30radiofrequencyinterference.pdf">Intel: USB 3.0 and 2.4 GHz, 2012, PDF</a> ("Wireless mouse dongle stacked vertically above USB 3.0 port", "even though it does not eliminate it completely").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="first-start" aria-labelledby="first-start-h" data-checked="2027-01-01">
+      <h2 id="first-start-h"><!--art:desktop-->First start on a desk</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> start with a network cable and no modems. Open the control page first, then add one part at a time.</p>
+        <ol class="checklist">
+          <li><strong>Put the system on the microSD card.</strong> Download the image for exactly your board and write it to the card on a computer. For BELABOX on eMMC, take the installer instead. The board copies the system to the eMMC and switches itself off. Then take the card out and switch the board on again. Check the name and size of the card first: everything on it gets erased.</li>
+          <li><strong>Connect the board to your router with a cable</strong> and switch it on. Be patient: IRLbox needs 3 to 10 minutes the first time, and you mustn't switch it off in between.</li>
+          <li><strong>Open the control page</strong> on a phone or computer on the same network: <code>belabox.local</code>, <code>ceralive.local</code> or <code>irlbox.local</code>. If it doesn't open, look up the board's IP address in your router and type that in. On the road, connect your phone to the backpack's own hotspot if it has one, or to a modem with Wi-Fi that's plugged into it.</li>
+          <li><strong>Connect the camera</strong> and look for a picture.</li>
+          <li><strong>Add the first modem,</strong> then the second. With BELABOX, two USB modems must not use the same range of IP addresses. Open the settings page of one of them in a browser and give it a different range, if it lets you. For an M.2 modem, switch the board off first and put it in with its antennas on.</li>
+          <li><strong>Enter your receiver</strong> and start a stream that only you can see.</li>
+        </ol>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://github.com/IRLtools/IRLbox/blob/main/docs/installation/irlbox-standard-installation.md">IRLbox: installation</a> ("Be patient and do not power off during this process", "http://irlbox.local/"), <a href="https://github.com/BELABOX/tutorial/wiki">BELABOX wiki</a> ("connect the encoder to a network via Ethernet", "If you want to use more than one modem", "you can utilize a modem with Wifi support"), <a href="https://docs.ceralive.tv/install/first-boot/">CeraLive: first boot</a> ("leave modems unplugged for this first setup"), <a href="https://docs.ceralive.tv/install/flash-sd-card/">CeraLive: writing the card</a> ("Flashing erases everything on it."), <a href="https://docs.ceralive.tv/configure/wifi-and-hotspot/">CeraLive: hotspot</a> ("Use it to connect a phone or laptop straight to the device"), <a href="https://irlbox.com/">IRLbox</a> ("Create your own hotspot directly from the device"), <a href="https://docs.ceralive.tv/start/quick-start/">CeraLive: quick start</a> ("Look up the device’s IP address in your router and open that instead.").</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="test-it" aria-labelledby="test-it-h" data-checked="2027-01-01">
+      <h2 id="test-it-h"><!--art:test-->Test it at home, then go out</h2>
+      <div class="read">
+        <p class="short-answer"><strong>In short:</strong> pull out each USB modem and the camera cable once while you stream. Leave the power cable and the antennas alone. A fault is easier to find at your desk than on the street.</p>
+        <ol class="checklist">
+          <li><strong>Pull the network cable</strong> and take the backpack off your home Wi-Fi. Otherwise the stream goes on over your router and the test shows nothing.</li>
+          <li><strong>Pull the first USB modem,</strong> wait, put it back. Then the second. The stream should go on both times. Leave an M.2 modem in its slot while the power is on.</li>
+          <li><strong>Pull the HDMI cable</strong> and put it back. See if the picture returns by itself.</li>
+          <li><strong>Stop the stream, shut the board down, then switch it on again.</strong> BELABOX and CeraLive have a button for that on the control page. Don't just pull the power, that can damage what's on the card. Start the stream again and note how long it all takes. BELABOX only starts it by itself if you switch on “Start streaming automatically” on its control page. Leave that off if you don't want to go live by accident.</li>
+          <li><strong>Close the bag for an hour</strong> while it streams. Feel how warm the board and the power bank get.</li>
+          <li><strong>Walk around the block</strong> with the stream on, past a spot with a weak signal. Watch it on a phone that isn't part of the setup.</li>
+        </ol>
+        <p>CeraLive's team says to test your modem, its software, the SIM card and the receiver together before an event. That's good advice for every system.</p>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://docs.ceralive.tv/troubleshooting/known-issues/">CeraLive: known issues</a> ("Test your modem, firmware, SIM and receiver together"), <a href="https://docs.ceralive.tv/reference/bonding-explained/">CeraLive: bonding</a> ("over all your links at the same time: cellular modems, Wi-Fi and Ethernet"), <a href="https://web.archive.org/web/20260814053006/http://www.orangepi.org/orangepiwiki/index.php/Orange_Pi_5_Plus">Orange Pi 5 Plus manual, archived copy</a> ("please use the poweroff command to turn off the linux system of the development board before power off"), <a href="https://docs.ceralive.tv/configure/system/">CeraLive: system</a> ("Power Off shuts the device down completely."), <a href="https://github.com/BELABOX/belaUI/blob/master/public/index.html">BELABOX: the control page's code</a> ("Power off", "Start streaming automatically"). The steps are our own.</p></details>
+      </div>
+    </section>
+
+    <section class="part" id="go-live" aria-labelledby="go-live-h">
+      <h2 id="go-live-h" class="vh">Before you go live</h2>
+      <div class="read">
+        <div class="golive" id="before-you-go-live" role="group" aria-labelledby="first-backpack-go-h" data-checklist="guide-first-backpack">
+          <h3 id="first-backpack-go-h">Before you leave home</h3>
+          <p class="golive-count" hidden></p>
+          <ul class="golive-list">
+            <li><label><input type="checkbox" value="0" data-nojs-ok> The power bank is full and fits the board.</label></li>
+            <li><label><input type="checkbox" value="1" data-nojs-ok> Every modem has its antennas and a SIM card with data left.</label></li>
+            <li><label><input type="checkbox" value="2" data-nojs-ok> Without the network cable, the stream kept going when I pulled a modem.</label></li>
+            <li><label><input type="checkbox" value="3" data-nojs-ok> The closed bag didn't get hot in an hour.</label></li>
+            <li><label><input type="checkbox" value="4" data-nojs-ok> I can open the control page on my phone when I'm away from home.</label></li>
+            <li><label><input type="checkbox" value="5" data-nojs-ok> Spares: an HDMI cable, a USB cable, a card with the system on it, tape.</label></li>
+          </ul>
+          <p class="golive-note" hidden>Your ticks stay on this device. <button type="button" class="golive-clear">Clear ticks</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="next-steps" aria-labelledby="next-steps-h">
+      <h2 id="next-steps-h">Where next</h2>
+      <div class="read">
+        <ul class="bul">
+          <li><a href="build.html">Build your own backpack</a>: the systems, with links to their makers.</li>
+          <li><a href="receiver.html">A receiver for your bonded stream</a>: which ones there are.</li>
+          <li><a href="power.html">Power, and taking power banks on a flight</a>: work out how long yours lasts.</li>
+          <li><a href="ready-made.html">A ready-made backpack, with support</a>: if you'd rather not build one.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>

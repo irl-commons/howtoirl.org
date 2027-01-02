@@ -6,9 +6,12 @@ import render as r
 from addresses import address
 sys.path.insert(0,str(ROOT/'scripts'))
 import setup as setup_answers
+import real_terms
 import share
 import category
+import hosting
 import guide_search
+import help_advanced
 pkg=ROOT/'node_modules/@irl-commons/data'
 data={k:json.loads((pkg/'data'/f'{k}.json').read_text())[k] for k in ['words','services','guides','standards']}
 cfg=json.loads((ROOT/'site.json').read_text())
@@ -29,7 +32,7 @@ answer_meta=setup_answers.answer_meta(setup)
 authored=[{'name':n,**m} for n,m in authored_meta.items()]
 cats=category.table(authored+answer_meta)
 for name,meta in authored_meta.items():
- if name.startswith('tips/'):
+ if 'part' in meta:
   r.HELP_OWN.append({'id':name.removesuffix('.html').replace('/','-'),'step':meta['part'],'href':name,
                      'title':meta['title'].removesuffix(' · How to IRL'),'sub':meta['description']})
 def help_badges(body):
@@ -71,6 +74,7 @@ for src in sorted((ROOT/'content').rglob('*.html')):
  body=r.fill_standards(body,data['standards'],data['services'],data['words'])
  body=r.fill_services(body,data['services'])
  body=r.fill_calc(body,r.datause.load_model())
+ body=hosting.fill(body,data['services'])
  body=setup_answers.stamp_sections(body)
  name=src.relative_to(ROOT/'content').as_posix()
  rendered[name]=category.head(finish(body),cats.get(name))
@@ -84,6 +88,7 @@ for name,body in answer_pages.items():
 topics=guide_search.topics(authored+answer_meta,setup['groups'],rendered,data['services'])
 rendered['fix.html']=rendered['fix.html'].replace('<!--guide-search:index-->',guide_search.index(authored+answer_meta,glossary_words,data['services'],topics))
 rendered['help.html']=help_badges(guide_search.help_index(rendered['help.html'],r.HELP_OWN,topics))
+rendered['help.html']=help_advanced.add(rendered['help.html'],data['services'],data['standards'])
 (ROOT/'.generated').mkdir(exist_ok=True)
 (ROOT/'.generated/answer-pages.json').write_text(json.dumps(answer_meta,ensure_ascii=False))
 # Every page gets its link preview tags and share image (scripts/share.py, src/components/Head.astro,
@@ -93,6 +98,9 @@ rendered['help.html']=help_badges(guide_search.help_index(rendered['help.html'],
 (ROOT/'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
  +''.join(f'  <url><loc>https://{cfg["domain"]}/{address(n)}</loc></url>\n' for n in cfg['pages'])+'</urlset>\n')
 (ROOT/'.generated').mkdir(exist_ok=True)
+# The real term beside the site's own word, once per page. The glossary itself lists it under "Also called".
+terms=real_terms.chosen(data['words'],cfg['realTerms'],cfg['glossaryWords'])
+rendered={name:body if name=='glossary.html' else real_terms.add(body,terms) for name,body in rendered.items()}
 (ROOT/'.generated/content.json').write_text(json.dumps(rendered,ensure_ascii=False))
 if 'links.html' in json.loads((ROOT/'site.json').read_text())['pages']:
  (ROOT/'.generated/links-filters.css').write_text(r.links_filters_css(data['services']))

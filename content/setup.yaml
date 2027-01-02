@@ -325,7 +325,7 @@ answers:
         notes:
           teradek-prism-mobile: an encoder on the back of the camera that bonds; by subscription or licence.
           yolobox-ultra: an all-in-one box with a screen and HDMI inputs; bonding is a paid service.
-          liveu-solo: bonded encoders for creators. Bonding is a subscription ($45/month); one connection works without.
+          liveu-solo: bonded encoders for creators. Bonding is a subscription; one connection works without.
     side:
       - else: '<strong>Choose something else when</strong> the picture is fine but heat or the battery ends it: <a href="#more">the phone gives up</a>.'
       - next: '<strong>Next:</strong> to show the camera and your phone together, see <a href="#several-cameras">several cameras</a>.'
@@ -365,7 +365,7 @@ answers:
         select: [{class: cloud, tags: multi-camera}]
         notes:
           irlhosting: cloud OBS servers for IRL streamers, with a receiver for bonded streams, and drop protection.
-          irltoolkit: cloud OBS with overlays and drop protection. The Advanced plan ($179/month) offers more than one input on request.
+          irltoolkit: cloud OBS with overlays and drop protection. The Advanced plan offers more than one input on request.
       - title: In the backpack
         count: [option, options]
         pre: When you mix while you're out.
@@ -394,7 +394,7 @@ answers:
         select: [{class: cloud}, {id: [obs-studio, noalbs-tool]}]
         notes:
           irlhosting: cloud OBS servers for IRL streamers, with a receiver for bonded streams, and drop protection.
-          irltoolkit: cloud OBS with overlays and drop protection. The Advanced plan ($179/month) offers more than one input on request.
+          irltoolkit: cloud OBS with overlays and drop protection. The Advanced plan offers more than one input on request.
           noalbs-cloud: the hosted NOALBS. It switches OBS scenes when the bitrate drops, with a phone dashboard and chat commands.
           obs-studio: " on a server you rent: the OBS you know."
           simplestreamer: a hosted server that sends your stream on to up to three platforms and shows a BRB screen when the signal drops.
@@ -449,7 +449,7 @@ answers:
         select: [{id: [irlhosting, irltoolkit, obs-studio]}]
         notes:
           irlhosting: '<a class="gl" href="glossary.html#cloud-obs">cloud OBS</a> servers, with a receiver for bonded streams, and <a class="gl" href="glossary.html#drop-protection">drop protection</a>.'
-          irltoolkit: cloud OBS with overlays and drop protection. For desk and phone, request a second input on the Advanced plan ($179/month).
+          irltoolkit: cloud OBS with overlays and drop protection. For desk and phone, request a second input on the Advanced plan.
           obs-studio: " on a server you rent: the OBS you know. You can import your scene collection from home."
         after:
           - "! Going live in your app only feeds the hub. Before your first stream, check how your hub goes live on the platform, and whether its input has to be switched on."
@@ -560,7 +560,7 @@ answers:
         select: [{class: cloud}]
         notes:
           irlhosting: cloud OBS servers for IRL streamers, with a receiver for bonded streams, and drop protection.
-          irltoolkit: cloud OBS with overlays and drop protection. The Advanced plan ($179/month) offers more than one input on request.
+          irltoolkit: cloud OBS with overlays and drop protection. The Advanced plan offers more than one input on request.
           noalbs-cloud: the hosted NOALBS. It switches OBS scenes when the bitrate drops, with a phone dashboard and chat commands.
           simplestreamer: a hosted server that sends your stream on to up to three platforms and shows a BRB screen when the signal drops.
     sources:
