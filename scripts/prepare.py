@@ -9,6 +9,7 @@ import setup as setup_answers
 import real_terms
 import share
 import category
+import hosting
 import guide_search
 import help_advanced
 pkg=ROOT/'node_modules/@irl-commons/data'
@@ -73,6 +74,7 @@ for src in sorted((ROOT/'content').rglob('*.html')):
  body=r.fill_standards(body,data['standards'],data['services'],data['words'])
  body=r.fill_services(body,data['services'])
  body=r.fill_calc(body,r.datause.load_model())
+ body=hosting.fill(body,data['services'])
  body=setup_answers.stamp_sections(body)
  name=src.relative_to(ROOT/'content').as_posix()
  rendered[name]=category.head(finish(body),cats.get(name))

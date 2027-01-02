@@ -154,6 +154,14 @@ links.html:
   share_icon: book
   share_line: Phone apps, bonding and receivers, backpacks, cloud production and more for IRL streaming.
 
+hosting.html:
+  title: "Receivers and hubs: hosted or your own · How to IRL"
+  description: What hosted receivers, hubs and cloud OBS services accept and do with your stream, and the programs you can run on a server of your own.
+  section: links.html
+  next: {href: receiver.html, label: A receiver for your bonded stream}
+  share_icon: cloud
+  share_line: What each hosted service does with your stream, and what you can run on a server of your own.
+
 contact.html:
   title: Contact · How to IRL
   description: "How to reach the person behind How to IRL: email, Discord and GitHub."

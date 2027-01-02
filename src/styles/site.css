@@ -1156,6 +1156,14 @@ rect.tw-thin { fill: var(--highlight); }
 .guide-page .part-chain { margin-bottom: var(--s3); }
 .guide-page .chain-title { margin: var(--s3) 0 var(--s1); font-size: 17px; }
 .guide-page .ask-table { font-size: var(--t-small); }
+/* Receivers and hubs: the tables use the full width, and what is good to know goes under each service. */
+.hosting-page .read:has(> .host-table) { max-width: none; }
+.hosting-page .read:has(> .host-table) > :not(.host-table) { max-width: var(--read); }
+.host-table tbody th { width: auto; }
+.ask-table.host-table td:nth-child(2) { width: auto; color: inherit; }
+.host-table .notes, .host-table .notes td { border-top: 0; padding-top: 0; }
+.host-table .notes td::before { content: none; }
+.host-table .unstated { color: var(--muted); }
 @media (max-width: 759px) { .guide-page .ask-table td:nth-child(2) { width: auto; } }
 .guide-page .golive { margin-top: 0; }
 .guide-page .bul li.w { padding-left: 26px; }

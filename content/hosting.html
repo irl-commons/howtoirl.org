@@ -1,0 +1,94 @@
+<div class="wrap page plans-page guide-page hosting-page">
+  <header class="page-head">
+    <h1>Receivers and hubs: hosted or your own</h1>
+    <p class="lede">When you stream from outside, your app often sends the stream to a server first. Here is what each hosted service does with it, and which programs do the same on a server of your own.</p>
+  </header>
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#which-kind">Which kind do you need?</a></li>
+      <li><a href="#hosted-receivers">Hosted receivers</a></li>
+      <li><a href="#hubs">Hubs and OBS in the cloud</a></li>
+      <li><a href="#scene-switching">Only the scene switching</a></li>
+      <li><a href="#run-it-yourself">Run it yourself</a></li>
+      <li><a href="#before-you-sign-up">Before you sign up</a></li>
+    </ul>
+  </nav>
+  <div class="parts">
+    <section class="part" id="which-kind" aria-labelledby="which-kind-h">
+      <h2 id="which-kind-h">Which kind do you need?</h2>
+      <div class="read">
+        <ul class="bul">
+          <li><strong>OBS runs on your computer at home:</strong> a hosted <a href="glossary.html#relay">receiver</a> is enough. It receives your stream, and OBS picks it up there.</li>
+          <li><strong>You have no computer at home, or the stream must go on when that computer fails:</strong> a <a href="glossary.html#hub">hub</a>. It goes live for you.</li>
+          <li><strong>You have a server and like to look after it:</strong> run the receiver yourself.</li>
+          <li><strong>One phone, one connection, straight to the platform:</strong> you need none of these.</li>
+        </ul>
+        <p>Every fact below comes from the makers' own pages. You find their exact words in Sources under each table. “Not stated” means those pages don't say. Most services say on their own site what they cost. A few only show it after you sign in, or don't say. Some let you try them first. If you can't find that on their site, ask before you pay.</p>
+        <!--hosting:waiting-->
+      </div>
+    </section>
+
+    <section class="part" id="hosted-receivers" aria-labelledby="hosted-receivers-h" data-checked="<!--hosting:checked-->">
+      <h2 id="hosted-receivers-h">Hosted receivers</h2>
+      <div class="read">
+        <p>They receive your stream and hand it to your own OBS. OBS builds the show and goes live.</p>
+        <ul class="bul">
+          <li><strong>Accepts:</strong> the ways to send video to it. <a href="protocols.html">RTMP, SRT or SRTLA?</a> explains the three common ones. RIST can bond several connections too, like SRTLA.</li>
+          <li><strong>Scene switching:</strong> how <a href="glossary.html#noalbs">NOALBS</a> or a similar tool learns how your stream is doing. The tool reads the receiver's <a href="glossary.html#stats-url">stats URL</a> and can show your <a href="glossary.html#brb">BRB scene</a> when the signal drops.</li>
+        </ul>
+        <!--hosting:receivers-->
+      </div>
+    </section>
+
+    <section class="part" id="hubs" aria-labelledby="hubs-h" data-checked="<!--hosting:checked-->">
+      <h2 id="hubs-h">Hubs and OBS in the cloud</h2>
+      <div class="read">
+        <p>They receive your stream and go live for you. Some run OBS on their server. Most of the others send your stream on and show a picture or a video when your signal drops. If a hub's pages say where its servers are, you find that under Good to know.</p>
+        <p>End your stream at the hub, not only in your app. To the hub, a stopped app looks like a lost signal.</p>
+        <!--hosting:hubs-->
+        <p>BELABOX Cloud also has a hub, <a href="links.html#belabox-cloud-stream-servers">BELABOX cloud stream servers</a>. That link has a short description. The hub isn't in the table, because its maker only shows what it does after you sign in, and then there is no page to quote.</p>
+      </div>
+    </section>
+
+    <section class="part" id="scene-switching" aria-labelledby="scene-switching-h" data-checked="<!--hosting:checked-->">
+      <h2 id="scene-switching-h">Only the scene switching</h2>
+      <div class="read">
+        <p><strong><a href="https://noalbs.com/">NOALBS Cloud</a></strong> does what the program NOALBS does, but runs on their server instead of your computer. It works beside a receiver and OBS.</p>
+        <!--hosting:switcher-->
+      </div>
+    </section>
+
+    <section class="part" id="run-it-yourself" aria-labelledby="run-it-yourself-h" data-checked="<!--hosting:checked-->">
+      <h2 id="run-it-yourself-h">Run it yourself</h2>
+      <div class="read">
+        <p>These programs run on a rented server, or on a computer at home that the internet can reach. You keep them up to date, and you decide who gets in.</p>
+        <!--hosting:own-->
+      </div>
+    </section>
+
+    <section class="part" id="before-you-sign-up" aria-labelledby="before-you-sign-up-h">
+      <h2 id="before-you-sign-up-h">Before you sign up</h2>
+      <div class="read">
+        <p>Ask these questions first.</p>
+        <ul class="bul">
+          <li>Does it accept what your app or backpack sends?</li>
+          <li>Is a server near the places you stream from?</li>
+          <li>What do viewers see when your signal drops, and for how long?</li>
+          <li>How do you end the stream? With some hubs, stopping your app isn't enough.</li>
+          <li>Who helps you on a Saturday night, and where?</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" id="next-steps" aria-labelledby="next-steps-h">
+      <h2 id="next-steps-h">Where next</h2>
+      <div class="read">
+        <ul class="bul">
+          <li><a href="receiver.html">A receiver for your bonded stream</a>: how to pick one and set it up.</li>
+          <li><a href="cloud.html">Move the hub to the cloud</a>: what changes when OBS no longer runs at home.</li>
+          <li><a href="into-obs.html">Into OBS</a>: how OBS picks the stream up.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>

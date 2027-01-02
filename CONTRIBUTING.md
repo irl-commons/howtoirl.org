@@ -7,6 +7,9 @@ The glossary, services, guides and standards belong to
 [IRL Commons](https://github.com/irl-commons/irl-commons). Please send data
 changes there first; this site consumes a pinned package and keeps no data fork.
 See its CONTRIBUTING guide for source evidence and prefilled issue forms.
+One exception: what receivers, hubs and servers do (`content/hosting.yaml`) is
+kept here until the data package has fields for it. Send corrections to those
+facts here.
 The organisation's community health defaults apply here.
 
 ## Frontend assets

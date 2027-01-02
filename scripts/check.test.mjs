@@ -983,10 +983,70 @@ test('/tips lists every tip; each tip has its answer, three steps, a check, its 
  assert.ok(/<li>If the picture looks hazy or lights have halos, gently wipe the lens/.test(docs.get('phone-setup.html'))&&docs.get('phone-setup.html').includes('href="https://support.apple.com/en-us/102514"'),'Phone setup: the sourced lens line');
 });
 
+test('Receivers and hubs: each service quotes its sources, and nothing is about prices or partners', ()=>{
+ const text=docs.get('hosting.html'),main=text.slice(text.indexOf('<main'),text.indexOf('</main>'));
+ const services=[...main.matchAll(/<tbody id="([a-z0-9-]+)"><tr><th scope="rowgroup"[^>]*><a href="(https:\/\/[^"]+)">([^<]+)<\/a>/g)];
+ assert.ok(services.length>=18,String(services.length));
+ const tables=main.match(/<table class="ask-table host-table"[\s\S]*?<\/table>/g);
+ assert.equal(tables.length,3);
+ // A service's facts are quoted in the fold under its table, under its own name.
+ for(const [,,,name] of services) assert.ok(main.includes(`<p class="tip-src"><strong>${name}:</strong> <a href="https://`),name);
+ assert.ok(!/\(\)|undefined|<!--/.test(main));
+ const visible=main.replace(/<[^>]+>/g,' ');
+ assert.doesNotMatch(visible,/[$€£]|\b(?:EUR|USD)\b|\d\s*(?:\/|per)\s*mo(?:nth)?\b|affiliate|promo code|discount/i);
+ for(const [,url] of main.matchAll(/href="(https:[^"]+)"/g)) assert.ok(!/[?&#;](?:ref(?:_?(?:id|code)|err?al\w*|errer)?|aff\w*|partner\w*|promo\w*|coupon\w*|\w*clickid|a_aid|fpr|tag|via|utm_\w+)=/i.test(url),url);
+ const links=docs.get('links.html');
+ assert.ok(links.slice(links.indexOf('<main'),links.indexOf('</main>')).includes('href="/hosting"'),'Apps and services links it, not only the footer');
+});
+
+test('Receivers and hubs: no source, a price, a partner link or the wrong table stops the build; a service new in the data is named on the page', async()=>{
+ const {execFileSync}=await import('node:child_process');
+ execFileSync('python3',['-c', `
+import copy, json, sys
+sys.path[:0] = ['shared', 'scripts']
+import hosting, setup
+services = json.load(open('node_modules/@irl-commons/data/data/services.json'))['services']
+by_id = {s['id']: s for s in services}
+base = setup.load_yaml(hosting.PATH)
+assert hosting.problems(base, by_id) == [], hosting.problems(base, by_id)
+first = next(iter(base['receivers']['services']))
+def stops(reason, change):
+    data = copy.deepcopy(base)
+    change(data, hosting.facts(data['receivers']['services'][first])[0])
+    found = hosting.problems(data, by_id)
+    assert any(reason in line for line in found), (reason, found)
+stops('a fact needs is, page, url and quote', lambda data, fact: fact.pop('quote'))
+stops('a fact needs is, page, url and quote', lambda data, fact: fact.update(quote=' '))
+stops('a fact needs is, page, url and quote', lambda data, fact: fact.update(quote=2027))
+stops('a fact needs is, page, url and quote', lambda data, fact: fact.update(watch=True))
+for day in ['2199-01-01', 'soon', '', None]:
+    stops('is not the day the pages were read', lambda data, fact: data.update(checked=day))
+for end in ['?ref=howtoirl', '?lang=en&via=howtoirl', '?aff_id=1', '?fpr=howtoirl', '?irclickid=1']:
+    stops('is not a plain https address', lambda data, fact: fact.update(url=fact['url'] + end))
+    stops('is not a plain https address', lambda data, fact: data['receivers']['services'][first].update(url='https://new.example/' + end))
+for price in ['From {} EUR', 'EUR {}', '{} dollars', '{}/month', 'five euros a month', 'a free trial']:
+    stops('no prices here', lambda data, fact: fact.update(quote=price.format(5)))
+stops('no prices here', lambda data, fact: fact.update(page='Plans from {} euros'.format(5)))
+# Limits, and an address that only looks like a partner link, are fine.
+assert hosting.PRICE.search('7 hours per month on up to 2 servers') is None
+assert hosting.plain('https://gitlab.example/maker/app/-/blob/main/README.md?ref_type=heads')
+stops('is listed twice', lambda data, fact: data['hubs']['services'].update({first: {}}))
+stops('does not belong under own', lambda data, fact: data['own']['services'].update({first: data['receivers']['services'].pop(first)}))
+stops('does not belong under hubs', lambda data, fact: data['hubs']['services'].update({first: data['receivers']['services'].pop(first)}))
+stops('does not belong under receivers', lambda data, fact: data['receivers']['services'].update(moblin={}))
+stops('needs the reason it is left out', lambda data, fact: data.update(left_out={'moblin': None}))
+stops('left_out: new-hub is not in IRL Commons', lambda data, fact: data.update(left_out={'new-hub': 'no page to quote'}))
+assert hosting.problems({**base, 'left_out': None}, by_id) == []
+new = {**services[0], 'id': 'new-hub', 'name': 'New & Hub', 'url': 'https://new.example/', 'kind': 'hub', 'part': ['platform']}
+assert '<a href="https://new.example/">New &amp; Hub</a>' in hosting.waiting(base, {**by_id, 'new-hub': new})
+assert hosting.problems(base, {**by_id, 'new-hub': new}) == []
+`],{stdio:'pipe'});
+});
+
 test('Fix, guide and tip badges identify individual pages, Help listings and share cards', async()=>{
  const share=JSON.parse(await readFile('.generated/share.json','utf8'));
  const want=name=>name.startsWith('fix/')?'fix':name.startsWith('tips/')?'tip':
-  ['index.html','help.html','glossary.html','links.html','fix.html','tips.html','contact.html','legal-notice.html','impressum.html','privacy.html','datenschutz.html'].includes(name)?null:'guide';
+  ['index.html','help.html','glossary.html','links.html','hosting.html','fix.html','tips.html','contact.html','legal-notice.html','impressum.html','privacy.html','datenschutz.html'].includes(name)?null:'guide';
  const badge=c=>new RegExp(`<span class="cat cat-${c}"><svg viewBox="0 0 16 16" aria-hidden="true">[\\s\\S]*?</svg>${{guide:'Guide',fix:'Fix',tip:'Tip'}[c]}</span>\\s*<h1`);
  for(const [name,text] of docs){
   const main=text.slice(text.indexOf('<main'),text.indexOf('</main>'));

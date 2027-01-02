@@ -98,6 +98,12 @@ Home and Fix share their list of live problems and setup guides from `content/se
 The Fix search index comes from page metadata, apps with support links and the published glossary
 (`scripts/guide_search.py`). Search runs in the browser. The guide links work without JavaScript.
 
+Receivers and hubs (`/hosting`) is built from `content/hosting.yaml`
+(`scripts/hosting.py`). Every fact there names its page and quotes it. It has no
+prices. A receiver or hub that is new in the data package is named on the page as
+"not described here yet" until it is in that file, or in its `left_out` list with
+a reason.
+
 Edit prose in `content/` and each page's title, description, language and pager
 link in `src/pages.yaml`. The head, header with the site navigation, drawings,
 pager and footer are Astro components in `src/components/`, put together by

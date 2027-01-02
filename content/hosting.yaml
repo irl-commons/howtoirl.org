@@ -1,0 +1,298 @@
+# What hosted receivers, hubs and self-hosted servers can do, for /hosting (scripts/hosting.py).
+#
+# Names and addresses come from IRL Commons by id. An entry can set another address with url and says why. This file adds
+# what a service or program does. Every fact names the page it comes from and quotes the words it rests on. Leave a fact
+# out when nobody states it: the page then says "Not stated". No prices: what a service costs is on its own site.
+# These facts belong in the data package. Until it has fields for them, they are kept here.
+
+checked: 2027-01-01
+
+# A receiver or hub in IRL Commons that isn't on the page, and why. The page names one that is in neither list.
+left_out:
+  belabox-cloud-stream-servers: a hub of its own, but what it does is only shown after you sign in, so there is no page to quote
+
+receivers:
+  columns: {accepts: Accepts, servers: Servers in, switching: Scene switching}
+  services:
+    belabox-cloud:
+      accepts:
+        - {is: "SRT and SRTLA.", page: "BELABOX on GitHub Sponsors", url: "https://github.com/sponsors/rationalsa", quote: "BELABOX cloud SRT + srtla"}
+        - {is: "It works with a BELABOX encoder and with phones.", page: "BELABOX on GitHub Sponsors", url: "https://github.com/sponsors/rationalsa", quote: "with BELABOX, or for phone streaming"}
+      servers:
+        - {is: "USA, EU, UK, Japan, Singapore, Australia, Brazil and South Africa.", page: BELABOX Cloud, url: "https://belabox.net/cloud", quote: "servers in USA, EU, UK, Japan, Singapore, Australia, Brazil and South Africa datacenters"}
+      switching:
+        - {is: NOALBS can read its stats., page: BELABOX on GitHub Sponsors, url: "https://github.com/sponsors/rationalsa", quote: outputs stats compatible with NOALBS automatic scene switching}
+      notes:
+        - {is: "It's for people who sponsor BELABOX on GitHub, or who have a voucher from its shop.", page: BELABOX Cloud sign-in, url: "https://cloud.belabox.net/", quote: available to the BELABOX sponsors on Github and to users who have a voucher code}
+        - {is: "Not every sponsor tier and not every voucher includes the receivers.", page: "BELABOX on GitHub Sponsors", url: "https://github.com/sponsors/rationalsa", quote: "tier, sponsors get access to my BELABOX cloud SRT"}
+        - {is: "What counts is the total value of your vouchers and your sponsorship.", page: "BELABOX shop", url: "https://shop.belabox.net/product/belabox-cloud-voucher", quote: "You can also combine vouchers and a Github sponsorship, and the total value will add up"}
+        - {is: "Vouchers are sent by hand, which can take up to 48 hours.", page: BELABOX shop, url: "https://shop.belabox.net/product/belabox-cloud-voucher", quote: orders are processed manually and this can take up to 48hrs}
+    irl-com-de:
+      # The address in IRL Commons opens in German.
+      url: "https://irl.com.de/?lang=en"
+      accepts:
+        - {is: "SRT, SRTLA, RTMP and RTMPS.", page: "IRL.com.de: FAQ", url: "https://irl.com.de/faq/?lang=en", quote: "stream via SRT/SRTLA with link bonding on mobile, or via RTMP/RTMPS from OBS"}
+        - {is: "Enhanced RTMP works too.", page: "IRL.com.de", url: "https://irl.com.de/?lang=en", quote: "classic RTMP plus Enhanced RTMP (e-rtmpv1/v2)"}
+      servers:
+        - {is: Germany., page: "IRL.com.de: FAQ", url: "https://irl.com.de/faq/?lang=en", quote: All servers are located in Germany}
+      switching:
+        - {is: Its panel has the settings for NOALBS., page: "IRL.com.de: switching from another service", url: "https://irl.com.de/guide/switch-from-antiscuff/?lang=en", quote: you can keep using NOALBS. The matching config with the stats URL is in the panel}
+      notes:
+        - {is: "It can also send the stream on to Twitch, Kick, YouTube and Facebook, without OBS.", page: "IRL.com.de: FAQ", url: "https://irl.com.de/faq/?lang=en", quote: "Twitch, Kick, YouTube Live, Facebook Live"}
+        - {is: "You start that by hand, unless you switch on automatic start.", page: "IRL.com.de: push targets", url: "https://irl.com.de/guide/push-targets-multistream/?lang=en", quote: "Enable “Start automatically when the stream arrives” when creating the target; otherwise it stays in “waiting” until you start it manually"}
+        - {is: "A BRB loop can hold that connection when your signal drops, once you switch it on for the platform.", page: "IRL.com.de: BRB loop", url: "https://irl.com.de/guide/brb-fallback/?lang=en", quote: the BRB loop takes over after a short moment and the connection to the platform stays open}
+        - {is: "The loop needs H.264 video with AAC sound.", page: "IRL.com.de: BRB loop", url: "https://irl.com.de/guide/brb-fallback/?lang=en", quote: "BRB is not enabled on the target, your account has no points, or the stream is not H.264 with AAC"}
+        - {is: "It takes 1 point from your account for every minute you stream with it switched on.", page: "IRL.com.de: BRB loop", url: "https://irl.com.de/guide/brb-fallback/?lang=en", quote: "60 points per hour, which is 1 point per minute"}
+        - {is: "That counts even while your signal holds.", page: "IRL.com.de: BRB loop", url: "https://irl.com.de/guide/brb-fallback/?lang=en", quote: "BRB therefore costs points even without an outage"}
+        - {is: "An hour of streaming earns 0.1 points.", page: "IRL.com.de: points", url: "https://irl.com.de/guide/loyalty-referral/?lang=en", quote: "0.1 points per streaming hour, credited per minute"}
+        - {is: You sign in with Twitch or Kick., page: "IRL.com.de: terms of use", url: "https://irl.com.de/terms-of-use/?lang=en", quote: You sign up with a valid Twitch or Kick account}
+        - {is: You have to be 14 or over., page: "IRL.com.de: terms of use", url: "https://irl.com.de/terms-of-use/?lang=en", quote: You must be at least 14 years old and meet the minimum age of the platform you sign in with}
+    irlrelays:
+      accepts:
+        - {is: "RIST, SRT, SRTLA and RTMP.", page: "IRLrelays: NOALBS guide", url: "https://irlrelays.com/guides/noalbs", quote: "for RIST, SRT, SRTLA, or RTMP"}
+        - {is: "RTMP can carry HEVC video too.", page: "IRLrelays", url: "https://irlrelays.com/", quote: "RTMP: H.264 + H.265 / HEVC"}
+      servers:
+        - {is: "24 regions, listed on its status page.", page: "IRLrelays: status", url: "https://irlrelays.com/status", quote: 24 REGIONS}
+      switching:
+        - {is: "NOALBS, with a stats URL of your own.", page: "IRLrelays: NOALBS guide", url: "https://irlrelays.com/guides/noalbs", quote: The private Stats URL selects the correct protocol response}
+      notes:
+        - {is: "It comes with a remote for your OBS: switch scenes, mute, start and stop from a phone.", page: "IRLrelays: OBS remote", url: "https://irlrelays.com/guides/obs-remote-control", quote: "It can switch scenes, show or hide scene sources, mute inputs, and start or stop streaming"}
+        - {is: Your own OBS builds the show and goes live., page: IRLrelays, url: "https://irlrelays.com/", quote: "adds your scenes and overlays, and sends the finished show to your streaming platform"}
+        - {is: "IRLhosting has moved its own receivers here.", page: "IRLhosting: plans", url: "https://irlhosting.com/plans/", quote: "endpoints for your own OBS have moved to their own home: IRLrelays.com"}
+    irlplus-bond:
+      # IRL Commons links the page about the protocol.
+      url: "https://bond.irlplus.cloud/"
+      accepts:
+        - {is: "IRL+ BOND, from the IRL+ app or its bond-send program.", page: IRL+ BOND, url: "https://bond.irlplus.cloud/", quote: The bond-send app on your streaming rig (or the IRL+ app on your phone)}
+        - {is: The app is only for Android., page: IRL+ Cast, url: "https://www.irlplus.uk/cast/", quote: A native Android app for going live from a phone}
+        - {is: "It is still a test version.", page: "IRL+ Cast", url: "https://www.irlplus.uk/cast/", quote: "Open testing"}
+      servers:
+        - {is: "United Kingdom, North America and Australia.", page: "IRL+ BOND: status", url: "https://bond.irlplus.cloud/status", quote: United Kingdom North America Australia}
+      switching:
+        - {is: "A stats URL of your own, which scene switchers can read.", page: IRL+ BOND, url: "https://bond.irlplus.cloud/", quote: a private stats URL that popular auto-scene-switching tools understand}
+      notes:
+        - {is: "BOND is IRL+'s own protocol, not SRTLA or RIST.", page: "IRL+ BOND: protocol", url: "https://bond.irlplus.cloud/protocol", quote: "Not SRT, not SRTLA, not RIST."}
+        - {is: "You need an access token from the person who runs the receiver.", page: "IRL+ BOND", url: "https://bond.irlplus.cloud/", quote: "Streamers: use the access token given to you"}
+        - {is: "Without one you can only try it, for 4 hours at a time.", page: "IRL+ BOND: trial", url: "https://bond.irlplus.cloud/trial", quote: "The clock starts when you first go live and runs for 4 hours, up to 2 trials every 24 hours"}
+    streamer-tools-ingest:
+      # IRL Commons 0.4.0 still has the old address, which only shows a notice.
+      url: "https://streamertools.dev/ingest"
+      accepts:
+        - {is: SRT and SRTLA., page: "Streamer Tools: ingest", url: "https://streamertools.dev/ingest", quote: "Plain SRT, or SRTLA to bond several connections into one stream"}
+      servers:
+        - {is: You pick a location. The page doesn't say which there are., page: "Streamer Tools: ingest", url: "https://streamertools.dev/ingest", quote: Choose the ingest location that suits where you stream}
+      notes:
+        - {is: It shows the bitrate that arrives while you're live., page: "Streamer Tools: ingest", url: "https://streamertools.dev/ingest", quote: A bitrate viewer shows what's arriving while you're live}
+        - {is: It moved here from streamertools.org., page: the old Streamer Tools site, url: "https://streamertools.org/ingest", quote: "StreamerTools has a new address: streamertools.dev. The old site no longer works."}
+        - {is: You have to be 13 or over., page: "Streamer Tools: terms", url: "https://streamertools.dev/terms", quote: You must be at least 13 years old}
+
+hubs:
+  columns: {accepts: Accepts, goes_live: Goes live on, drop: When your signal drops, control: You control it with}
+  services:
+    irlhosting:
+      accepts:
+        - {is: "SRT, SRTLA, RIST, RTMP and Enhanced RTMP.", page: "IRLhosting: plans", url: "https://irlhosting.com/plans/", quote: "Ingest SRT/SRTLA, RIST, RTMP/ERTMP"}
+      goes_live:
+        - {is: "Twitch, Kick, YouTube, Facebook or any RTMP server.", page: "IRLhosting: plans", url: "https://irlhosting.com/plans/", quote: "Stream to Twitch, Kick, YouTube, Facebook or any RTMP server"}
+        - {is: "The two larger plans send to up to 5 or 12 at once.", page: IRLhosting, url: "https://irlhosting.com/", quote: Intermediate streams to up to 5 platforms at once and Professional to up to 12}
+      drop:
+        - {is: "Shows a BRB scene, stays connected and switches back.", page: "IRLhosting: disconnect protection", url: "https://irlhosting.com/disconnect-protection/", quote: "stays connected to Twitch, Kick or YouTube, switches to a BRB scene while your video is missing, and switches back as soon as it returns"}
+      control:
+        - {is: "Two web tools, IRLstudio and IRLremote.", page: "IRLhosting: plans", url: "https://irlhosting.com/plans/", quote: Every plan can be run from IRLstudio and IRLremote}
+        - {is: "Commands in Twitch and Kick chat. In Kick chat it can't answer.", page: "IRLhosting: NOALBS commands", url: "https://irlhosting.com/guides/noalbs-commands/", quote: "NOALBS reads Kick chat and runs commands from it, but it can't send messages to Kick chat. On Twitch it can reply"}
+      notes:
+        - {is: "It's OBS in the cloud, with NOALBS set up on every plan.", page: "IRLhosting: NOALBS commands", url: "https://irlhosting.com/guides/noalbs-commands/", quote: Every Cloud OBS plan comes with NOALBS}
+        - {is: A ping test shows which of its 26 locations answers you fastest., page: "IRLhosting: ping test", url: "https://irlhosting.com/tools/ping-test/", quote: Test all 26 locations}
+        - {is: "They set the server up for you, within 24 hours and usually much sooner.", page: "IRLhosting: plans", url: "https://irlhosting.com/plans/", quote: "Set up for you within 24 hours, usually much sooner"}
+        - {is: "Its privacy policy says it isn't meant for children under 13.", page: "IRLhosting: privacy policy", url: "https://irlhosting.com/whmcs/index.php?rp=/knowledgebase/4/Privacy-Policy.html", quote: "Our services are not intended for children under the age of 13"}
+    irltoolkit:
+      accepts:
+        - {is: "SRT, SRTLA, RTMP and RTMPS.", page: "IRLToolkit: quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart", quote: "any of our ingest protocols: RTMP, RTMPS, SRT and SRTLA"}
+      goes_live:
+        - {is: "Twitch, or any other address that accepts RTMP or SRT.", page: "IRLToolkit: quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart", quote: "If you plan on streaming to Twitch, click the [Twitch] button on the left side"}
+        - {is: "2 at once on the Standard plan, 5 on Advanced. You can buy more.", page: "IRLToolkit: quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart", quote: Standard provides 2 destination slots by default while Advanced provides 5. You can purchase additional destination slots}
+      drop:
+        - {is: Shows your own BRB message and keeps the stream running., page: IRLToolkit, url: "https://irltoolkit.com/", quote: we'll display your customized be right back (BRB) message to your viewers and keep your stream running}
+      control:
+        - {is: A dashboard in the browser., page: IRLToolkit, url: "https://irltoolkit.com/", quote: Manage your OBS server entirely through our dashboard}
+        - {is: Commands in Twitch chat., page: "IRLToolkit: commands", url: "https://kb.irltoolkit.com/cloudobs/4-Commands", quote: Only supports listening and responding in Twitch chat}
+      notes:
+        - {is: "It's OBS in the cloud, with scenes, text, images and browser sources.", page: IRLToolkit, url: "https://irltoolkit.com/", quote: "Full access to OBS in the cloud including scenes, text, images, media, and browser sources"}
+        - {is: "You get the sign-in for your server by email, usually within an hour. At some times of day it can take 6 hours or more.", page: "IRLToolkit: quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart", quote: "this email arrives within an hour of purchase. However, during certain hours of the day, activation could be delayed 6 hours or more"}
+        - {is: A server shuts down after 50 hours., page: "IRLToolkit: quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart", quote: The server has a 50 hour session uptime limit after which it will shutdown}
+        - {is: "While it isn't streaming, it also shuts down after 10 minutes in which nothing happens.", page: "IRLToolkit: quick start", url: "https://kb.irltoolkit.com/cloudobs/0-QuickStart", quote: "If the server is on but not streaming and remains idle for longer than 10 minutes, it will automatically shut down"}
+        - {is: "Its privacy policy says it isn't meant for anyone under 18.", page: "IRLToolkit: privacy policy", url: "https://irltoolkit.com/privacy-policy/", quote: Our Service does not address anyone under the age of 18}
+    doink-tv:
+      accepts:
+        - {is: "SRTLA and SRT, with H.264 video of up to 8,000 kbps.", page: doink.tv, url: "https://doink.tv/", quote: "SRTLA (port 5000), SRT (port 8890) Video and audio H.264 video, AAC audio, CBR, up to 8,000 kbps"}
+      goes_live:
+        - {is: "Twitch, Kick, YouTube, X or any RTMP address. 2 at once, 6 with its paid plan, plus.", page: doink.tv, url: "https://doink.tv/", quote: "2 active targets at once, 6 with plus (20 saved presets): Twitch, Kick, YouTube, X, and custom RTMP/RTMPS"}
+      drop:
+        - {is: "Shows a picture or your own scene and holds the stream, for 15 minutes unless you change that.", page: "doink.tv: guide", url: "https://doink.tv/guide", quote: "holds your stream during a disconnect (1 to 30 minutes, or up to 90 with plus; default 15 minutes). Choose a built-in fallback slate or design a custom scene"}
+      control:
+        - {is: "A dashboard, and a private link that opens on any phone. Switching scenes there needs its paid plan, plus.", page: "doink.tv: changelog", url: "https://doink.tv/changelog", quote: "a private link that works without signing in, on any phone, in Moblin or as an OBS dock. Everyone has Controls; switching scenes needs plus"}
+      notes:
+        - {is: "Send H.264, not HEVC.", page: "doink.tv: SRTLA", url: "https://doink.tv/srtla", quote: "Why does doink require H.264 instead of HEVC/H.265?"}
+        - {is: "End the stream on the dashboard. If you only stop your app, it stays live.", page: "doink.tv: drop protection", url: "https://doink.tv/drop-protection", quote: "Because fallback keeps your stream live after your encoder stops, hold End stream on your dashboard"}
+        - {is: One stream lasts up to 24 hours., page: "doink.tv: terms", url: "https://doink.tv/terms", quote: "One stream can run for up to 24 hours, with or without plus"}
+        - {is: "Its servers are in France, Italy and the USA.", page: doink.tv, url: "https://doink.tv/", quote: "Gravelines, France · Milan, Italy · Vint Hill, USA · Hillsboro, USA (auto-picked by lowest ping)"}
+        - {is: You have to be 18 or over., page: "doink.tv: terms", url: "https://doink.tv/terms", quote: You must be 18 or over to have an account}
+    simplestreamer:
+      accepts:
+        - {is: "SRTLA, SRT, RIST and RTMP.", page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: "SRTLA, SRT, RIST and RTMP ingest"}
+        - {is: "Send H.264, not HEVC.", page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: "Send H.264 video with AAC audio; HEVC isn't supported yet"}
+      goes_live:
+        - {is: "Up to 3 at once: Twitch, Kick, YouTube, Facebook or any RTMP server.", page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: "Twitch, Kick, YouTube, Facebook or any RTMP server, up to 3 at once"}
+      drop:
+        - {is: Shows your BRB screen and stays connected., page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: "Viewers see your BRB screen 1.5 seconds after your video stops, and you're live again 1 second after it's back. The platform stays connected"}
+      control:
+        - {is: A dashboard., page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: "Control from your phone SimpleStreamer dashboard, chat commands and mod links"}
+        - {is: Commands in Twitch and Kick chat., page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: Run your stream from Twitch and Kick chat}
+        - {is: A private link for each mod., page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: Give each mod a private link}
+      notes:
+        - {is: "It comes from IRLhosting. OBS on your own PC can be one of the 3 places it sends to.", page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: "to pull your stream into OBS on your own PC, as one of your 3 destinations"}
+        - {is: A second phone or encoder can take over when the first one drops., page: SimpleStreamer, url: "https://irlhosting.com/plans/simplestreamer/", quote: A backup phone or encoder on standby that takes over when your main one drops}
+        - {is: "IRLhosting's privacy policy says its services aren't meant for children under 13.", page: "IRLhosting: privacy policy", url: "https://irlhosting.com/whmcs/index.php?rp=/knowledgebase/4/Privacy-Policy.html", quote: "Our services are not intended for children under the age of 13"}
+    nodrop:
+      # IRL Commons links its quick start, which is for people who already have it.
+      url: "https://nodrop.irl.run/"
+      accepts:
+        - {is: "SRT, SRTLA and RTMP.", page: NoDrop, url: "https://nodrop.irl.run/", quote: "Send an RTMP/SRT/SRTLA feed to our cloud service"}
+        - {is: "SRT from a LiveU Solo PRO needs LiveU's LRT subscription.", page: "NoDrop: LiveU Solo PRO", url: "https://kb.irltoolkit.com/nodrop/3-streaming-devices/3-liveu-solo-pro", quote: "Just be sure that you're subscribed to LRT and it is turned on, otherwise, SRT will not work"}
+        - {is: There are set-up pages for Moblin and IRL Pro., page: "NoDrop: quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart", quote: "Phones Android (IRL Pro) iPhone (Moblin)"}
+      goes_live:
+        - {is: "Twitch, Kick, YouTube, or any RTMP or SRT address.", page: "NoDrop: quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart", quote: We also support custom RTMP and SRT URLs for other platforms}
+        - {is: Up to 3 at once., page: NoDrop, url: "https://nodrop.irl.run/", quote: Multistream to up to 3 destinations at once}
+        - {is: Its custom plan allows up to 10., page: NoDrop, url: "https://nodrop.irl.run/", quote: Multistream to up to 10 destinations at once}
+      drop:
+        - {is: "Switches to a picture, a looping video or a second stream.", page: "NoDrop: quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart", quote: An image which will be displayed scaled to the size of the screen Video A video file which will loop continuously Ingest Another incoming live stream}
+      control:
+        - {is: Commands in a Discord channel of your own., page: "NoDrop: quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart", quote: After you link Discord and are assigned your NoDrop Command Channel}
+      notes:
+        - {is: It comes from IRLToolkit., page: "NoDrop: quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart", quote: Thank you for purchasing IRLToolkit NoDrop!}
+        - {is: You need a Discord account., page: NoDrop, url: "https://nodrop.irl.run/", quote: A Discord account is currently required to use this service}
+        - {is: "IRLToolkit's privacy policy says its tools aren't meant for anyone under 18.", page: "IRLToolkit: privacy policy", url: "https://irltoolkit.com/privacy-policy/", quote: "Our Service does not address anyone under the age of 18"}
+        - {is: "It encodes the picture again, which adds about 1.5 to 2 seconds.", page: NoDrop, url: "https://nodrop.irl.run/", quote: "Since NoDrop is transcoded and composited, a delay of around 1.5-2 seconds will be added to the stream"}
+        - {is: One session lasts up to 24 hours., page: NoDrop, url: "https://nodrop.irl.run/", quote: We currently enforce a session limit of 24 hours}
+        - {is: "End the stream with /stopstream. If you only stop your app, viewers get that picture or video instead.", page: "NoDrop: quick start", url: "https://kb.irltoolkit.com/nodrop/0-QuickStart", quote: "When you stop streaming on your streaming device, or you lose reception, NoDrop will automatically switch to your “Fallback Source”"}
+    open-live:
+      accepts:
+        - {is: "SRT, WebRTC and EFP cameras.", page: Open Live, url: "https://openlive.apps.osaas.io/", quote: "Open Live supports EFP cameras, SRT sources, and any WebRTC-capable source"}
+      goes_live:
+        - {is: "Twitch, YouTube and Facebook, all at once if you like.", page: "Open Live: stream to Twitch", url: "https://openlive.apps.osaas.io/guides/stream-to-twitch", quote: You can add YouTube and Facebook outputs the same way and stream to all of them at once}
+        - {is: Or an RTMP address of your own., page: "Open Live: stream to Twitch", url: "https://openlive.apps.osaas.io/guides/stream-to-twitch", quote: "For a specific Twitch server or RTMPS, use Platform: Custom RTMP with your own URL"}
+      drop:
+        - {is: "For your own cameras, its guide only tells you to test it: cut one off in a rehearsal and check that the stream goes on.", page: "Open Live: first live show", url: "https://openlive.apps.osaas.io/guides/first-live-show", quote: "Deliberately kill one source mid-rehearsal. Confirm the mix keeps running and the operator can see which feed went"}
+        - {is: "When a guest drops, it only marks them, and you switch away yourself.", page: "Open Live: remote guests", url: "https://openlive.apps.osaas.io/remote-guests", quote: "If a guest who is on air drops off, Studio marks their tile, but it never cuts away on its own"}
+      control:
+        - {is: A studio in your browser., page: "Open Live: stream to Twitch", url: "https://openlive.apps.osaas.io/guides/stream-to-twitch", quote: "You mix cameras, graphics and guests in your browser"}
+      notes:
+        - {is: "It's a whole production studio. You can also run it on servers of your own.", page: Open Live, url: "https://openlive.apps.osaas.io/", quote: "Use it fully managed on Liivo Cloud, or deploy it on any cloud or on-premise Kubernetes infrastructure"}
+        - {is: "Its guide says the shared video servers that come with its plans aren't for live production. For a real show you run your own, with a graphics card, or add one that only you use.", page: "Open Live: first live show", url: "https://openlive.apps.osaas.io/guides/first-live-show", quote: "There are three answers, not two, and the middle one is not for live production"}
+        - {is: "A production you leave running uses up the hours in your plan. Stop it after the show.", page: "Open Live", url: "https://openlive.apps.osaas.io/", quote: "A production left running counts hours even when nothing is happening. Stop it after the show."}
+        - {is: Its host says its servers are in Sweden., page: "Open Live's host: where it runs", url: "https://www.osaas.io/blog/osc-runs-on-swedish-infrastructure", quote: "OSC runs fully on Swedish infrastructure, Swedish-owned, in Stockholm"}
+        - {is: "The terms of its host say it isn't meant for children under 13.", page: "Open Live's host: terms", url: "https://www.osaas.io/terms.html", quote: "The services are not designed for or directed to children under thirteen (13) years of age"}
+
+# Shown as a list: it works beside a receiver and doesn't receive any video.
+switcher:
+  id: noalbs-cloud
+  facts:
+    - {is: "It doesn't receive your video. Once a second it reads the stats of the server you stream to.", page: "NOALBS: stream servers", url: "https://docs.noalbs.com/guides/stream-servers/", quote: NOALBS doesn’t receive your video. It reads the server’s stats URL once a second}
+    - {is: "When the signal gets weak or goes, it switches your own OBS to another scene, and back when it returns.", page: NOALBS Cloud, url: "https://noalbs.com/", quote: "puts OBS on LOW or BRB when the signal goes, then back to LIVE when it returns"}
+    - {is: "You need OBS 28 or later.", page: NOALBS Cloud, url: "https://noalbs.com/", quote: turn on OBS’s WebSocket server (built into OBS 28 and later)}
+    - {is: "The stats URL has to be open to the internet, so it can't read a server that only exists in your home network.", page: "NOALBS: stream servers", url: "https://docs.noalbs.com/guides/stream-servers/", quote: "NOALBS Cloud reads stats from its own servers, not from your PC"}
+    - {is: "You and your mods control it with commands in Twitch, Kick and YouTube chat, or with a remote control on a web page.", page: "NOALBS Cloud: terms", url: "https://noalbs.com/terms", quote: "a dashboard to control OBS remotely, stream history, a chat bot for Twitch, Kick and YouTube"}
+    - {is: You have to be 16 or over., page: "NOALBS Cloud: terms", url: "https://noalbs.com/terms", quote: You need to be at least 16}
+    - {is: "It can't help when your phone streams straight to the platform. Then there's no server to read.", watch: true, page: NOALBS Cloud, url: "https://noalbs.com/", quote: Then there’s no server for NOALBS to read}
+
+own:
+  columns: {accepts: Accepts, passes_on: Passes on, runs_on: Runs on, noalbs: NOALBS can read it}
+  services:
+    go-irl:
+      accepts:
+        - {is: SRTLA., page: go-irl README, url: "https://github.com/e04/go-irl", quote: "a complete, open-source SRTLA server"}
+      passes_on:
+        - {is: "SRT, to OBS IRL Source, an add-on for OBS.", page: go-irl README, url: "https://github.com/e04/go-irl", quote: "Install obs-irl-source in OBS Studio"}
+        - {is: "UDP, to OBS's own Media Source.", page: go-irl README, url: "https://github.com/e04/go-irl", quote: Local UDP output for OBS Media Source}
+      runs_on:
+        - {is: "Windows, macOS and Linux.", page: go-irl README, url: "https://github.com/e04/go-irl", quote: "Runs natively on Windows, macOS, and Linux"}
+      noalbs:
+        - {is: "Yes, NOALBS on your own computer, from version 2.21.0.", page: NOALBS releases, url: "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching/releases", quote: "Added support for go-irl stats Full Changelog: v2.20.0...v2.21.0"}
+        - {is: NOALBS Cloud doesn't name it., page: NOALBS Cloud, url: "https://noalbs.com/", quote: "BELABOX Cloud SRT Live Server MediaMTX NGINX RTMP Node Media Server Nimble OpenIRL IRLHosting Xiu OpenRTMP RIST"}
+      notes:
+        - {is: It can switch OBS to an offline scene by itself., page: go-irl README, url: "https://github.com/e04/go-irl", quote: "It automatically switches to a predefined “offline” scene when network quality degrades"}
+        - {is: "On a rented server you run it twice: there, and on the computer with OBS. OBS gets the stream from the second one.", page: "go-irl README", url: "https://github.com/e04/go-irl", quote: "run the client component locally where OBS is installed"}
+        - {is: "The one on the server only starts with a passphrase, unless you switch encryption off.", page: go-irl README, url: "https://github.com/e04/go-irl", quote: Server mode refuses to start without}
+    irl-srt-server:
+      accepts:
+        - {is: "SRT. For SRTLA it needs an SRTLA receiver in front of it, a separate program called srtla_rec.", page: irl-srt-server README, url: "https://github.com/irlserver/irl-srt-server", quote: SRTLA/bonded (via srtla_rec)}
+        - {is: "Its makers keep their own version of that one.", page: "irlserver's srtla README", url: "https://github.com/irlserver/srtla", quote: "This is a fork of the original SRTLA implementation by BELABOX"}
+      passes_on:
+        - {is: SRT., page: irl-srt-server settings, url: "https://github.com/irlserver/irl-srt-server/blob/main/src/sls.conf", quote: "Players connect here: srt://<host>:4000?streamid=play/live/<stream>"}
+      runs_on:
+        - {is: "Linux and macOS, not Windows.", page: irl-srt-server README, url: "https://github.com/irlserver/irl-srt-server", quote: SLS builds and runs on Linux and on macOS. It is not supported on Windows.}
+      noalbs:
+        - {is: "Yes, with an API key.", page: NOALBS README, url: "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching", quote: version of srt-live-server you need to add a pre-configured apiKey for authentication}
+      notes:
+        - {is: "Set a passphrase before others can reach it. Without one, anyone who learns the name of a stream can watch or replace it.", page: irl-srt-server settings, url: "https://github.com/irlserver/irl-srt-server/blob/main/src/sls.conf", quote: learns a streamid can publish or play your streams}
+    openirl-srtla-receiver:
+      accepts:
+        - {is: SRT and SRTLA., page: OpenIRL Relay README, url: "https://github.com/OpenIRL/openirl-relay", quote: "Ingest: SRT, SRTLA (bonded uplinks)."}
+        - {is: "RIST and RTMP only with plug-ins that need a licence.", page: "OpenIRL Relay README", url: "https://github.com/OpenIRL/openirl-relay", quote: "Optional extensions ship as signed, license-gated plugins"}
+      passes_on:
+        - {is: SRT., page: OpenIRL Relay README, url: "https://github.com/OpenIRL/openirl-relay", quote: SRT egress}
+      runs_on:
+        - {is: "Linux with Docker, on an x86-64 processor. Not on ARM.", page: OpenIRL Relay README, url: "https://github.com/OpenIRL/openirl-relay", quote: ARM servers are not supported}
+      noalbs:
+        - {is: "Yes, from NOALBS 2.14.0.", page: OpenIRL Relay README, url: "https://github.com/OpenIRL/openirl-relay", quote: Requires NOALBS 2.14.0 or newer}
+      notes:
+        - {is: Every stream has one key to send and another to play., page: OpenIRL Relay README, url: "https://github.com/OpenIRL/openirl-relay", quote: "Give the publish key only to whoever sends the stream, and the play key to whoever plays it"}
+        - {is: "It replaces OpenIRL's srtla-receiver, which gets no more updates.", page: OpenIRL Relay releases, url: "https://github.com/OpenIRL/openirl-relay/releases", quote: The old srtla-receiver image is no longer updated}
+        - {is: "The source is public, but not under an open-source licence.", page: OpenIRL Relay licences, url: "https://github.com/OpenIRL/openirl-relay/blob/main/LICENSING.md", quote: Neither is an OSI open-source license; both make the source available}
+    moo-rist-receiver:
+      accepts:
+        - {is: "RIST, for example from IRLbox.", page: moo RIST receiver, url: "https://moo-the-cow.github.io/moo-rist-hosting-native/", quote: RIST is supported on IRLBOX and IRLWHATEVER (android app)}
+      passes_on:
+        - {is: "RIST, to OBS.", page: moo RIST receiver, url: "https://moo-the-cow.github.io/moo-rist-hosting-native/", quote: "[OBS] (no-encryption, no-secret)"}
+      runs_on:
+        - {is: Windows and Linux., page: moo RIST receiver, url: "https://moo-the-cow.github.io/moo-rist-hosting-native/", quote: windows simply download the autosetup}
+        - {is: Its requirements name macOS too., page: moo RIST receiver, url: "https://moo-the-cow.github.io/moo-rist-hosting-native/", quote: Requirement Linux/MacOs}
+      noalbs:
+        - {is: "NOALBS reads a “RIST receiver”, but doesn't name this one.", page: "NOALBS: kinds of stream servers", url: "https://docs.noalbs.com/reference/stream-server-kinds/", quote: RIST receiver}
+      notes:
+        - {is: "With IRLbox, set a user name and a password and leave encryption off on the way from IRLbox to the receiver.", page: "moo RIST receiver", url: "https://moo-the-cow.github.io/moo-rist-hosting-native/", quote: "ON IRLBOX USE NO ENCRYPTION BUT USERNAME AND PASSWORD TO THE RECEIVER IN ANY SETUP"}
+        - {is: "On a rented server, encrypt the way from the receiver to OBS, with a secret.", page: "moo RIST receiver", url: "https://moo-the-cow.github.io/moo-rist-hosting-native/", quote: "[receiver] => [forwarder] (encryption, secret) => [OBS] (encryption, secret)"}
+    mediamtx:
+      accepts:
+        - {is: "SRT, RTMP, WebRTC, RTSP and more. SRTLA isn't in its list.", page: "MediaMTX: introduction", url: "https://mediamtx.org/docs/kickoff/introduction", quote: "Publish streams to the server with Media-over-QUIC, SRT, WebRTC, RTSP, RTMP, HLS, MPEG-TS, RTP"}
+      passes_on:
+        - {is: "SRT, RTMP, WebRTC, RTSP and HLS.", page: "MediaMTX: introduction", url: "https://mediamtx.org/docs/kickoff/introduction", quote: "Read streams from the server with Media-over-QUIC, SRT, WebRTC, RTSP, RTMP, HLS"}
+      runs_on:
+        - {is: "Linux, Windows and macOS.", page: "MediaMTX: introduction", url: "https://mediamtx.org/docs/kickoff/introduction", quote: "Compatible with Linux, Windows and macOS"}
+      noalbs:
+        - {is: "Yes, with MediaMTX's API switched on.", page: "NOALBS: kinds of stream servers", url: "https://docs.noalbs.com/reference/stream-server-kinds/", quote: MediaMTX needs its API turned on}
+      notes:
+        - {is: "With its default settings, anyone who can reach it can send a stream to it and watch yours. Set a password before others can reach it.", page: MediaMTX settings, url: "https://github.com/bluenviron/mediamtx/blob/main/mediamtx.yml", quote: "'any' means any user, including anonymous ones"}
+    librtmp2-server:
+      accepts:
+        - {is: "RTMP and Enhanced RTMP. No SRT, so no bonding.", page: librtmp2-server README, url: "https://github.com/OpenRTMP/librtmp2-server", quote: "Not supported: DASH, LL-HLS, WebRTC, SRT"}
+      passes_on:
+        - {is: RTMP and Enhanced RTMP., page: librtmp2-server README, url: "https://github.com/OpenRTMP/librtmp2-server", quote: Focused on RTMP/E-RTMP only}
+      runs_on:
+        - {is: Docker., page: librtmp2-server README, url: "https://github.com/OpenRTMP/librtmp2-server", quote: Alpine-based images on GHCR}
+        - {is: You can also build it yourself from the source code., page: librtmp2-server README, url: "https://github.com/OpenRTMP/librtmp2-server", quote: cargo build --release}
+      noalbs:
+        - {is: "Yes, as OpenRTMP, from NOALBS 2.19.0.", page: NOALBS releases, url: "https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching/releases", quote: Add OpenRTMP (librtmp2-server) stream server support}
+      notes:
+        - {is: Its makers call it alpha software., page: librtmp2-server README, url: "https://github.com/OpenRTMP/librtmp2-server", quote: librtmp2-server is alpha software}
+        - {is: "Each stream has three keys: to send, to play and to read the stats.", page: librtmp2-server README, url: "https://github.com/OpenRTMP/librtmp2-server", quote: "three unique, auto-generated keys"}
+    srtla:
+      accepts:
+        - {is: SRTLA., page: srtla README, url: "https://github.com/BELABOX/srtla", quote: We'll set up the srtla receiver to run on port 5000}
+      passes_on:
+        - {is: "SRT, to a second program that you run beside it.", page: srtla README, url: "https://github.com/BELABOX/srtla", quote: in listener mode to make the stream available on}
+      runs_on:
+        - {is: Linux., page: srtla README, url: "https://github.com/BELABOX/srtla", quote: Only Linux is supported}
+      notes:
+        - {is: "BELABOX says this receiver, srtla_rec, is no longer developed and not meant for real use.", page: srtla README, url: "https://github.com/BELABOX/srtla", quote: "The server component - srtla_rec - in this repository is unsupported, no longer under development and not suitable for production deployment"}
+        - {is: "On its own it has no login and no encryption.", page: srtla README, url: "https://github.com/BELABOX/srtla", quote: this basic setup doesn't implement authentication or encryption}
