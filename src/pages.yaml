@@ -112,6 +112,14 @@ tips/wifi-off-test.html:
   section: tips.html
   share_icon: hotspot
 
+tips/try-4g.html:
+  part: connections
+  title: 5G keeps dropping? Try 4G · How to IRL
+  description: "How to turn 5G off on iPhone, Pixel and Samsung phones, and how to test whether 4G gives your stream a steadier picture."
+  section: tips.html
+  share_icon: tower
+  share_line: Turn 5G off in your phone's settings, test at the same spot, and keep the steadier one.
+
 tips/twitch-test-mode.html:
   part: receiver
   title: Test on Twitch without going live · How to IRL

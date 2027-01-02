@@ -61,6 +61,8 @@ test('Questions lead to the relevant page in the built Fix index',async()=>{
   ['test on Twitch','/tips/twitch-test-mode'],
   ['Can chat hear me on BRB?','/hybrid'],
   ['My camera is on Wi-Fi. Should I turn Wi-Fi off to test?','/tips/wifi-off-test'],
+  ['5G keeps dropping','/tips/try-4g'],
+  ['How do I turn off 5G?','/tips/try-4g'],
   ['I stopped my phone. Am I still live?','/hybrid'],
   ['two SIMs in one iPhone','/phone-setup'],
   ['How many GB per hour?','/data-plans'],

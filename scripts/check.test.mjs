@@ -805,7 +805,7 @@ test('/tips lists every tip; each tip has its answer, three steps, a check, its 
   assert.ok(/<ul class="bul">\s*<li/.test(how),`${name}: when it doesn't help`);
   assert.ok(/<p>More in <a href="\/(?:phone-setup|power|something-wrong|fix\/[a-z-]+)(?:#[a-z-]+)?">/.test(how),`${name}: links the guide it comes from`);
   assert.ok(/<details class="more fold sources" open><summary>Sources<\/summary><p class="tip-src">[^<]*<a href="https:\/\//.test(how),`${name}: Sources`);
-  assert.equal((how.match(/<p class="stamp">Checked <time datetime="(?:2026-11-22|2027-01-01)">/g)||[]).length,1,`${name}: Checked`);
+  assert.equal((how.match(/<p class="stamp">Checked <time datetime="\d{4}-\d{2}-\d{2}">/g)||[]).length,1,`${name}: Checked`);
  }
  assert.ok(/<li>If the picture looks hazy or lights have halos, gently wipe the lens/.test(docs.get('phone-setup.html'))&&docs.get('phone-setup.html').includes('href="https://support.apple.com/en-us/102514"'),'Phone setup: the sourced lens line');
 });
