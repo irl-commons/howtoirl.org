@@ -103,6 +103,14 @@ action-camera.html:
   share_icon: action
   next: {href: better-picture.html, label: A standalone camera}
 
+filming-in-public.html:
+  title: "Filming in public: people, places and the rules · How to IRL"
+  description: "What to know before you film strangers, record sound, enter a shop or a station, show where you are, drive or fly a drone."
+  section: help.html
+  part: sender
+  share_icon: signpost
+  next: {href: help.html, label: "Help"}
+
 fix.html:
   title: Something not working? · How to IRL
   description: "Trying to stream and something isn't working: the problems asked most, each with its checks in order and a link to send to whoever helps you."

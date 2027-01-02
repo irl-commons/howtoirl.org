@@ -23,6 +23,7 @@ HINTS = {
     'satellite.html': 'no signal at all',
     'multistream.html': 'multistream simulcast restream TikTok portrait 9:16 same time two platforms',
     'action-camera.html': 'GoPro USB webcam video no audio microphone Wi-Fi camera test turn off',
+    'filming-in-public.html': 'legal law privacy faces consent police allowed permission driving drone location safety',
     'phone-setup.html': 'two SIMs one iPhone second phone 0% camera switching leave Moblin freezes background Twitch Inspector bitrate picture',
     'data-plans.html': 'GB per hour data usage calculator',
     'stream-settings.html': '720p 1080p 60 fps blurry pixelated quality keyframe HEVC H.265 CBR settings',
