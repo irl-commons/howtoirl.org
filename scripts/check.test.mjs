@@ -238,6 +238,17 @@ test('Each page explains sales once and links to the open data and source code i
  }
 });
 
+test('The site\'s own text names no prices', async()=>{
+ // No prices until three stewards look after the data (GOVERNANCE.md in irl-commons/irl-commons). This covers content/
+ // and src/pages.yaml; descriptions in the data package are changed there.
+ const own=['src/pages.yaml',...(await readdir('content',{recursive:true})).filter(f=>/\.(html|yaml)$/.test(f)).map(f=>'content/'+f)];
+ assert.ok(own.length>20);
+ for(const file of own){
+  const price=/.{0,40}(?:(?:[$€£¥]|\b(?:EUR|USD|GBP|CHF))\s?\d|\d\s?(?:[$€£¥]|(?:EUR|USD|GBP|CHF|dollars?|euros?|pounds?)\b)).{0,20}/i.exec(await readFile(file,'utf8'));
+  assert.equal(price,null,`${file}: ${price}`);
+ }
+});
+
 test('Answer blocks are collapsible, with the first one open; step-by-step answers have no folds', ()=>{
  const text=allAnswers();
  const open={'better-picture':[true,false,false,false],'build':[true,true],'receiver':[true,true]};
