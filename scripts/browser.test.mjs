@@ -326,6 +326,28 @@ test('Help ranks matching tips and guides, supports app filters and restores edi
  }finally{await browser.close();await server.close();}
 });
 
+test('Everyday words and dictated questions find the same guide in Fix and Help',async()=>{
+ const server=await serve('dist'), browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  page.setDefaultTimeout(5000);
+  for(const [path,input,first] of [
+   ['/fix','#guide-query','#guide-results a'],
+   ['/help#guides','#gq','#g-own + ul .gi:visible a.tt'],
+  ]){
+   await page.goto(server.origin+path);
+   for(const [question,target] of [
+    ['lights look smeary at night','/tips/wipe-the-lens'],
+    ['um okay so how many gigs does like three hours of live video eat up','/data-plans'],
+    ['so where can i buy like a whole bag that just works','/ready-made'],
+   ]){
+    await page.locator(input).fill(question);
+    assert.equal((await page.locator(first).first().getAttribute('href')).split('#')[0],target,`${path}: ${question}`);
+   }
+  }
+ }finally{await browser.close();await server.close();}
+});
+
 test('On desktop, guide search stays level with the Help tabs when results run out',async()=>{
  const server=await serve('dist'), browser=await chromium.launch();
  try{

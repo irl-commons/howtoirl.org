@@ -1,7 +1,7 @@
 import { requireElement, requireId } from "./dom.ts";
 import { storageOrNull } from "./theme.ts";
 import { countText, fuzzy, guidesHash, parseHash } from "./help-query.ts";
-import { matchScore, sectionFor } from "./guide-rank.ts";
+import { matchScore, sectionFor, wordWeights } from "./guide-rank.ts";
 import type { Tab } from "./help-query.ts";
 
 interface Channel {
@@ -602,13 +602,15 @@ export function initHelp() {
     b.setAttribute("aria-pressed", on ? "true" : "false");
     b.hidden = !show;
   }
+  let weight: ReturnType<typeof wordWeights> | undefined;
   const renderGuides = () => {
     const list = cur();
     // Compute scores once per query, not for each filter and app count.
     const query = gq.value.trim();
+    if (query) weight ??= wordWeights(guides.map(g => ({ title: g.title, keywords: g.q })));
     for (const g of guides) {
       if (g.sections) g.link.setAttribute("href", g.link.pathname + sectionFor(query, g.sections));
-      g.score = query ? matchScore(query, g.title, g.q, g.fix) : 1;
+      g.score = query ? matchScore(query, g.title, g.q, g.fix, weight) : 1;
     }
     Array.from(page.querySelectorAll<HTMLButtonElement>("[data-fsrc]")).forEach(function (b) {
       const k = b.getAttribute("data-fsrc") ?? "";

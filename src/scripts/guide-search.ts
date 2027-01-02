@@ -1,5 +1,5 @@
 import { requireElement, requireId } from "./dom.ts";
-import { matchScore, sectionFor } from "./guide-rank.ts";
+import { matchScore, sectionFor, wordWeights } from "./guide-rank.ts";
 
 export function initGuideSearch() {
   const search = document.getElementById("guide-search");
@@ -15,6 +15,8 @@ export function initGuideSearch() {
     return { row, link, title, keywords, sections, fix: link.pathname.startsWith("/fix/") };
   });
 
+  let weight: ReturnType<typeof wordWeights> | undefined;
+
   function hide() {
     list.hidden = true;
     status.textContent = "";
@@ -23,10 +25,11 @@ export function initGuideSearch() {
   function show() {
     const q = input.value.trim();
     if (!q) return hide();
+    weight ??= wordWeights(index);
     const matches = index
       .map(({ row, title, keywords, fix, link, sections }) => {
         if (sections) link.setAttribute("href", link.pathname + sectionFor(q, sections));
-        return { row, score: matchScore(q, title, keywords, fix) };
+        return { row, score: matchScore(q, title, keywords, fix, weight) };
       })
       .filter(m => m.score > 0)
       .sort((a, b) => b.score - a.score);

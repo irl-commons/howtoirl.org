@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {matchScore} from '../src/scripts/guide-rank.ts';
+import {loadIndex,search} from './search-eval.mjs';
 
 test('Fix search prioritizes the symptom, then other titles, then descriptions', () => {
  const score=(title, fix=false, keywords='')=>matchScore('frozen',title,keywords,fix);
@@ -30,12 +31,8 @@ test('Fix search includes every local guide, symptom, tip, app help row and publ
 });
 
 test('Questions lead to the relevant page in the built Fix index',async()=>{
- const html=await readFile('dist/fix.html','utf8');
- const decode=text=>text.replaceAll('&#x27;',"'").replaceAll('&amp;','&').replaceAll('&quot;','"');
- const rows=[...html.matchAll(/<li[^>]* data-search="([^"]*)"><a href="([^"]+)"><span>([^<]+)<\/span>/g)]
-  .map(([,terms,href,name])=>({href,title:decode(name),keywords:href.split('#')[0].replace(/[-/]/g,' ')+' '+decode(terms)}));
- const top=query=>rows.map(({title,keywords,href})=>({href,score:matchScore(query,title,keywords,href.startsWith('/fix/'))}))
-  .filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(r=>r.href);
+ const index=await loadIndex(),{rows}=index;
+ const top=query=>search(query,index).slice(0,3).map(r=>r.href.split('#')[0]==='/glossary'?r.href:r.href.split('#')[0]);
  for (const [q,path] of [
   ['no audio','/fix/no-sound-or-alerts'],
   ['my mic stopped working','/fix/no-sound-or-alerts'],
