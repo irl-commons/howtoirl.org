@@ -60,6 +60,14 @@ protocols.html:
   section: help.html
   next: {href: power.html, label: "Power, and taking power banks on a flight"}
 
+multistream.html:
+  title: "Stream to several platforms, and vertical video · How to IRL"
+  description: "Send one stream up from the street and let a hub pass it on to several platforms. What Twitch, Kick and TikTok allow, and two ways to make a vertical picture."
+  section: help.html
+  part: receiver
+  share_icon: cloud
+  next: {href: cloud.html, label: "Move the hub to the cloud"}
+
 power.html:
   title: Power, and taking power banks on a flight · How to IRL
   description: How long a power bank really runs your IRL stream, measuring your setup's draw, USB-C cables and voltages, and the rules for taking power banks on a flight.
