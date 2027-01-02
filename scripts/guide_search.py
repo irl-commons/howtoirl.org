@@ -22,6 +22,7 @@ HINTS = {
     'action-camera.html': 'GoPro USB webcam video no audio microphone Wi-Fi camera test turn off',
     'phone-setup.html': 'two SIMs one iPhone second phone 0% camera switching leave Moblin freezes background Twitch Inspector bitrate picture',
     'data-plans.html': 'GB per hour data usage calculator',
+    'stream-settings.html': '720p 1080p 60 fps blurry pixelated quality keyframe HEVC H.265 CBR settings',
     'into-obs.html': 'scene switcher stats URL',
     'glossary.html#stats-url': 'scene switcher',
     'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input',

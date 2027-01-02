@@ -32,7 +32,7 @@ answer_meta=setup_answers.answer_meta(setup)
 authored=[{'name':n,**m} for n,m in authored_meta.items()]
 cats=category.table(authored+answer_meta)
 for name,meta in authored_meta.items():
- if name.startswith('tips/'):
+ if 'part' in meta:
   r.HELP_OWN.append({'id':name.removesuffix('.html').replace('/','-'),'step':meta['part'],'href':name,
                      'title':meta['title'].removesuffix(' · How to IRL'),'sub':meta['description']})
 def help_badges(body):

@@ -8,9 +8,11 @@ import {parseAdvanced,stackHash} from '../src/scripts/help-advanced.ts';
 import {ROOM,flowOf,flowSvg,wrap} from '../src/scripts/stack-flow.ts';
 import path from 'node:path';
 import {HtmlValidate} from 'html-validate';
+import {parse} from 'yaml';
 import {pngSize,readCard} from './share-card.mjs';
 const root=path.resolve('dist');
 const config=JSON.parse(await readFile('site.json','utf8'));
+const authored=parse(await readFile('src/pages.yaml','utf8'));
 const docs=new Map(await Promise.all(config.pages.map(async name=>[name,await readFile(path.join(root,name),'utf8')])));
 const ids=text=>new Set([...text.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
 const decode=s=>s.replaceAll('&amp;','&');
@@ -525,7 +527,7 @@ test('Help: Guides list the site\'s own pages first, then every IRL Commons guid
  assert.deepEqual([...own.matchAll(/<a class="tt" href="([^"]+)">/g)].map(m=>m[1]),['/one-phone','/second-network','/hybrid','/better-picture',
   '/several-cameras','/cloud','/more','/satellite','/receiver','/into-obs','/build','/ready-made',
   '/fix/live-not-on-platform','/fix/picture-frozen','/fix/no-sound-or-alerts','/fix/second-link-idle','/data-plans','/why-bonding',
-  '/something-wrong','/protocols','/power','/phone-setup','/action-camera',...config.pages.filter(n=>n.startsWith('tips/')).map(link)]);
+  '/something-wrong','/protocols','/power','/phone-setup','/action-camera',...Object.entries(authored).filter(([,meta])=>meta.part).map(([name])=>link(name))]);
  for(const m of own.matchAll(/<a class="tt"[^>]*>([^<]+)<\/a><span class="by">([^<]*)</g)) assert.ok(m[2]&&!m[2].toLowerCase().startsWith(m[1].toLowerCase()),m[1]);
  const guides=JSON.parse(readFileSync('node_modules/@irl-commons/data/data/guides.json','utf8')).guides;
  const other=h.slice(h.indexOf('id="g-other"'));
@@ -816,6 +818,25 @@ test('Guide pages: each section with claims ends in its Sources, each has a chec
   assert.ok(home.includes(`href="${link(name)}"`),`Home links ${name}`);
  }
  assert.ok(/Tips from other streamers/.test(docs.get('power.html')));
+});
+
+test('Guides with a part in pages.yaml: each section with claims has its Sources and a Checked date, each page a checklist', ()=>{
+ const guides=Object.entries(authored).filter(([name,meta])=>meta.part&&!name.startsWith('tips/')).map(([name])=>name);
+ const help=docs.get('help.html');
+ for(const name of guides){
+  const text=docs.get(name),parts=[...text.matchAll(/<section class="part" id="([^"]+)"[\s\S]*?<\/section>/g)];
+  assert.ok(/<p class="lede">[^<]/.test(text),`${name}: says first what it is about`);
+  assert.deepEqual(parts.slice(-2).map(part=>part[1]),['go-live','next-steps'],name);
+  for(const [part,id] of parts.slice(0,-2)){
+   assert.ok(part.includes('<strong>In short:</strong>'),`${name}#${id}: the short answer first`);
+   assert.ok(/<details class="more fold sources" open><summary>Sources<\/summary><p class="tip-src">[\s\S]*?<a href="https:\/\//.test(part),`${name}#${id}: Sources`);
+   assert.ok(/<p class="stamp">Checked <time datetime="/.test(part),`${name}#${id}: Checked`);
+  }
+  const list=text.match(new RegExp(`<div class="golive" id="[^"]+" role="group" aria-labelledby="[^"]+" data-checklist="guide-${name.replace('.html','')}">[\\s\\S]*?</ul>`));
+  const items=list?.[0].match(/<input type="checkbox" value="\d+" data-nojs-ok>/g)??[];
+  assert.ok(items.length>=3&&items.length<=7,`${name}: a checklist of three to seven`);
+  assert.equal(help.split(`<a class="tt" href="${link(name)}">`).length-1,1,`${name}: one row in Help`);
+ }
 });
 
 test('Checked stamps: a date and Report a mistake, only where the last fact-check left nothing open', ()=>{

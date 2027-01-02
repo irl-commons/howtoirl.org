@@ -10,7 +10,7 @@
 #   share               site: use the site's share card instead of one of its own (scripts/share.py)
 #   share_icon          the drawing on the page's share card, where the page has none of its own
 #   share_line          the line on the share card, where the page's own first sentence is too long
-#   part            filter for tips in Help → Guides
+#   part            lists the page in Help → Guides, under this filter
 #   category            fix, guide or tip for the badge (scripts/category.py), where the folder or section doesn't say
 
 index.html:
@@ -33,6 +33,14 @@ data-plans.html:
   description: 'What to look for in a data plan or SIM for an IRL stream: upload speed, how much data a stream uses, the limits behind "unlimited", coverage maps, testing a spot, and roaming abroad.'
   section: help.html
   next: {href: links.html, label: Apps and services}
+
+stream-settings.html:
+  title: "Stream settings: bitrate, resolution and frame rate · How to IRL"
+  description: "Pick a bitrate your upload can hold, then a resolution and frame rate that fit it. What Twitch, YouTube and Kick accept, and when HEVC helps."
+  section: help.html
+  part: sender
+  share_icon: meter
+  next: {href: data-plans.html, label: "Data plans and SIMs"}
 
 why-bonding.html:
   title: Why more than one network? · How to IRL

@@ -1165,6 +1165,8 @@ rect.tw-thin { fill: var(--highlight); }
 .host-table .notes td::before { content: none; }
 .host-table .unstated { color: var(--muted); }
 @media (max-width: 759px) { .guide-page .ask-table td:nth-child(2) { width: auto; } }
+.guide-page .even-table td:nth-child(2) { width: auto; color: inherit; }
+.guide-page .even-table tbody th { min-width: 9em; white-space: normal; }
 .guide-page .golive { margin-top: 0; }
 .guide-page .bul li.w { padding-left: 26px; }
 .guide-page .bul li.w::before { content: "!"; content: "!" / ""; left: 0; top: calc(0.5lh - 8.5px); width: 17px; height: 17px; box-sizing: border-box; border-radius: 4px; background: none; border: 1.5px solid var(--caution); color: var(--caution); font: 700 12px/14px var(--sans); text-align: center; }
