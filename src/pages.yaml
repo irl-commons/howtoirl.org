@@ -118,7 +118,7 @@ tips/try-4g.html:
   description: "How to turn 5G off on iPhone, Pixel and Samsung phones, and how to test whether 4G gives your stream a steadier picture."
   section: tips.html
   share_icon: tower
-  share_line: Turn 5G off in your phone's settings, test at the same spot, and keep the steadier one.
+  share_line: Turn 5G off in your phone's settings, test 4G at the same spot, and keep the steadier one.
 
 tips/twitch-test-mode.html:
   part: receiver
@@ -205,10 +205,10 @@ tips/crop-out-the-stream-key.html:
 tips/twitch-disconnect-protection.html:
   part: tools
   title: "On Twitch, turn on Disconnect Protection · How to IRL"
-  description: "Twitch can keep your stream up for as long as 90 seconds while you reconnect. Where to turn it on, and how to test it."
+  description: "Twitch can keep your stream up for up to 90 seconds while you reconnect. Where to turn it on, and how to test it."
   section: tips.html
   share_icon: timer
-  share_line: Your stream stays up for as long as 90 seconds while you reconnect.
+  share_line: Your stream can stay up for up to 90 seconds while you reconnect.
 
 links.html:
   title: Apps and services · How to IRL

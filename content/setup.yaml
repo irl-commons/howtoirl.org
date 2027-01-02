@@ -469,7 +469,7 @@ answers:
           - 'A backpack, for a standalone camera or long days: <a href="#more">build or buy one</a>.'
       - title: Switch scenes while you are away
         before:
-          - "! Remote apps connect straight to OBS. A cloud OBS works from anywhere; OBS at home needs a way in, like the stream."
+          - '! <span id="switch-scenes">Remote apps</span> connect straight to OBS. A cloud OBS works from anywhere; OBS at home needs a way in, like the stream.'
           - Chat commands need no way in, and a mod can type them for you.
         select: [{tags: scene-control}]
         notes:
@@ -812,24 +812,24 @@ answers:
               text: 'There may be too little bitrate for that much movement. At your next break, go down one size. <a href="stream-settings.html#size">Pick a size that fits your bitrate</a>.'
             stays:
               label: No, it stays blocky
-              text: 'Look at the bitrate in your app. If it’s far below what you set, the connection is probably the limit. <a href="something-wrong.html#lower-bitrate">Why your app lowers it</a>.'
+              text: 'Look at the bitrate in your app. If it’s far below what you set, the connection is probably the limit. Try another spot, and go down one size at your next break. <a href="something-wrong.html#lower-bitrate">Why your app lowers it</a>.'
         places:
           label: Only in some places
           text: Does the bitrate in your app drop at the same time?
           choices:
             drops:
               label: Yes, it drops
-              text: 'Your app may be lowering the bitrate to keep the stream going. Move on, and give it time to climb again.'
+              text: 'Your app may be lowering the bitrate to keep the stream going. Walk to another spot, and give the bitrate time to climb again.'
             holds:
               label: No, it holds
-              text: 'Parts of the video may be getting lost on the way. On SRT or SRTLA, look for lost packets, then <a href="protocols.html#latency">check your SRT latency</a>. Streaming straight to the platform? Compare the same spot on another network in a private test.'
+              text: 'On SRT or SRTLA, see whether your receiver’s dropped packets go up when the picture breaks up. If they do, <a href="protocols.html#latency">check your SRT latency</a>. Streaming straight to the platform? Compare the same spot on another network in a private test.'
         always:
           label: All the time
           text: Is the preview on your phone sharp?
           choices:
             sharp:
               label: Yes, it’s sharp
-              text: 'Then look further along. Check the resolution and bitrate in your app, and in OBS if you use it.'
+              text: 'Then the problem starts after the camera. Check that the bitrate in your app <a href="stream-settings.html#size">fits the size you picked</a>. If you use OBS, check the same there.'
             soft:
               label: No, it’s soft there too
               text: '<a href="tips/wipe-the-lens.html">Wipe the lens</a>, then check which camera and zoom you’re using.'
@@ -873,7 +873,7 @@ answers:
           choices:
             in-obs:
               label: Yes
-              text: 'Restart the source with your feed in OBS. That interrupts the picture for a moment. With NOALBS you can type <code>!fix</code> in chat instead, while the scene with your feed is on air. Then clap again.'
+              text: 'With NOALBS, type <code>!fix</code> in chat while the scene with your feed is on air. Without it, restart the source with your feed in OBS, or ask a helper at the PC. That interrupts the picture for a moment. Then clap again.'
             direct:
               label: No, straight to the platform
               text: 'Ask a second viewer to reload and listen. If they hear it too, stop and restart the stream at a break.'
@@ -886,10 +886,10 @@ answers:
               text: 'Do you hear the clap before your hands meet? Delay the mic. Do you hear it after? Then the sound has to come earlier. Change it a little at a time in a private test, and clap again.'
             one-device:
               label: No, from one
-              text: 'Look for a delay you set earlier, in your app and in OBS. Set it to zero and clap again.'
+              text: 'Look for a delay you set earlier, in your app and in OBS. Set it to zero and clap again. Still off, or no delay there? Set one as in step 3 below.'
         drifts:
           label: It gets worse over time
-          text: 'A fixed delay won’t fix that. In a private test, clap at the start and again after ten minutes. Start with one camera and one mic, then add the rest one by one.'
+          text: 'A fixed delay won’t fix that. In a private test, clap at the start and again after ten minutes. Start with one camera and one mic, then add the rest one by one. The device that brings the drift back is the one to change.'
         headphones:
           label: I only notice it on Bluetooth headphones
           text: 'Bluetooth can add a delay of its own. Listen with wired headphones, or ask a viewer, before you change anything.'
@@ -907,8 +907,9 @@ answers:
           - 'If it keeps happening, try a source made for IRL, such as {obs-irl-source}.'
       - title: If it's always the same, set a delay
         before:
-          - "In Moblin, open the audio settings, then Delays. A positive number makes the sound later, a negative number makes it earlier."
-          - "In OBS, open Edit, then Advanced Audio Properties, and change the Sync Offset of the source with the sound. It works the same way."
+          - "In Moblin, open the audio settings, then Delays. The number is in seconds. A positive number makes the sound later, a negative number makes it earlier."
+          - "In OBS, open Edit, then Advanced Audio Properties, and change the Sync Offset of the source with the sound. Plus and minus work the same way, but OBS counts in milliseconds: 0.10 s in Moblin is 100 ms in OBS."
+          - "In another app, look for a mic or audio delay in its sound settings, and check which unit it uses."
           - "! Set the delay in one place only. If you change it in the app and in OBS, the two add up."
     sources:
       - {label: "BELABOX: audio glitching in OBS", url: "https://belabox.net/obs-audio-glitching.html"}
@@ -926,38 +927,38 @@ answers:
     title: Stuck on the BRB scene
     summary: 'First find out whether your video reaches the receiver. If it does, check the picture in OBS and go back on air by hand.'
     check:
-      text: Does your receiver show a bitrate for your stream right now?
+      text: 'Open your receiver’s <a href="glossary.html#stats-url">statistics page</a>. Does it show a bitrate for your stream right now?'
       choices:
         arriving:
           label: Yes, it’s arriving
-          text: 'Look at your live scene in OBS before you switch, or ask a helper to. If it’s moving and safe to show, switch to it by hand. What happens?'
+          text: 'In OBS, turn on Studio Mode. Pick your live scene and look at it in the preview, or ask a helper to. Viewers still see BRB. If the picture moves and is safe to show, click Transition. What happens?'
           choices:
             frozen:
               label: The picture in OBS is frozen or black
-              text: 'Stay on BRB. Restart the source with your feed in OBS. Switch once the picture moves.'
+              text: 'Turn automatic switching off, so BRB stays up. Restart the source with your feed in OBS. Check picture and sound, switch to your live scene, then turn automatic switching back on.'
             stays:
               label: My live scene stays on
               text: 'Check your channel to make sure viewers see you. Later, check that automatic switching is on and that it reads the right receiver.'
             returns:
               label: It jumps back to BRB
-              text: 'The scene switcher still thinks your feed is gone or weak. Turn automatic switching off for now and switch by hand. Later, compare its limits with your normal bitrate.'
+              text: 'The scene switcher still thinks your feed is gone or weak. Turn automatic switching off for now and switch by hand. Later, compare its limits with your normal bitrate, then turn it back on.'
         nothing:
           label: No, nothing arrives
           text: 'Then BRB is doing its job. Check that your app is still sending, then <a href="something-wrong.html#drops">check the connection</a>.'
         unknown:
           label: I can’t see the receiver
-          text: 'Look at your live scene in OBS, or ask someone who already has access. Never send anyone the link to your statistics: it can contain your stream key.'
+          text: 'Turn on Studio Mode in OBS and look at your live scene in the preview, or ask someone who already has access. Never send anyone the link to your statistics: it can contain your stream key.'
     layout: steps
     blocks:
       - title: Go back on air by hand
         before:
-          - "Check in OBS that the feed is moving and safe to show. Then pick your live scene there or in your remote app, and look at your channel."
+          - "Turn on Studio Mode in OBS, so that picking a scene doesn't put it on air yet. Check in the preview that the feed is moving and safe to show. Then click Transition and look at your channel."
           - 'With NOALBS, you can type <code>!switch</code> and the scene name in chat. In NOALBS Cloud, only you and the members of your workspace can use it, unless you open it to your mods.'
       - title: Check that the switcher sees your feed
         before:
-          - "Is automatic switching on? NOALBS calls it Auto switch."
+          - 'Is automatic switching on? NOALBS calls it "Auto switch".'
           - 'Is it reading the right <a class="gl" href="glossary.html#stats-url">stats URL</a>, with the right stream name or key? A switcher in the cloud can''t reach an address inside your home, such as 192.168.1.20.'
-          - "Is the scene on air one it may leave? NOALBS switches between your LIVE, LOW and BRB scenes, even if you picked one by hand. It leaves a separate Privacy scene alone. It can also leave Starting, if you turned on Then switch to LIVE."
+          - 'Which scene is on air? NOALBS switches between LIVE, LOW and BRB by itself, even if you picked one of them by hand. It doesn''t switch away from a separate Privacy scene. It switches away from Starting only if "Then switch to LIVE" is on.'
       - title: Check the limits
         before:
           - 'If the limit for LOW or BRB is above your normal bitrate, the switcher leaves your live scene although the feed is fine. NOALBS Cloud starts with LOW at 800 kbps, and BRB only when there''s no feed.'

@@ -10,13 +10,13 @@
       <div class="read">
         <p>LTE in these menus means 4G. Do this while you're off air: your phone can lose mobile data for a moment when it switches.</p>
         <ul class="bul">
-          <li><strong>iPhone:</strong> Settings, Cellular, Cellular Data Options, Voice &amp; Data, then LTE. With two SIMs, pick the one you stream on before you open Cellular Data Options.</li>
-          <li><strong>Google Pixel:</strong> Settings, Network &amp; internet, SIMs, then Preferred network type.</li>
+          <li><strong>iPhone:</strong> Settings, Cellular (Mobile Service in some countries), your SIM if you have two, Cellular Data Options, Voice &amp; Data, then LTE. 5G Auto can still use 5G.</li>
+          <li><strong>Google Pixel:</strong> Settings, Network &amp; internet, SIMs, your SIM, then Preferred network type.</li>
           <li><strong>Samsung Galaxy:</strong> Settings, Connections, Mobile networks, then Network mode.</li>
           <li><strong>Other Android phones:</strong> look for a similar name in the SIM or mobile network settings.</li>
         </ul>
-        <p>What you can pick depends on your phone and your carrier. You may not find a choice for only 5G or only 4G.</p>
-        <p id="moblink"><strong>Using a spare phone with Moblink?</strong> Moblink sends over whatever mobile connection that phone has, and has no 4G or 5G setting of its own. Switch it on the spare phone.</p>
+        <p>What you can pick depends on your phone and your carrier. Your phone may not let you pick only 5G or only 4G.</p>
+        <p id="moblink"><strong>Using a spare phone with Moblink?</strong> Moblink uses whatever mobile connection that phone has. There's no 4G or 5G setting in Moblink itself. Change the setting on the spare phone.</p>
       </div>
     </section>
 
@@ -24,17 +24,17 @@
       <h2 id="how-h">Test both</h2>
       <div class="read">
         <ol class="checklist">
-          <li>Go where you'll stream, and start a <a href="phone-setup.html#private-test">private test</a> on mobile data.</li>
-          <li>Watch a few minutes on 5G, then a few minutes on 4G. Keep the same spot and the same bitrate.</li>
-          <li>Switch back and try 5G once more. A busy network can change from one minute to the next.</li>
+          <li>Go where you'll stream, on mobile data. Start a <a href="phone-setup.html#private-test">private test</a> with 5G on and watch for a few minutes.</li>
+          <li>Stop it, switch to 4G, then test again at the same spot with the same bitrate.</li>
+          <li>Then try 5G once more. A busy network can change from one minute to the next.</li>
         </ol>
-        <p><strong>Check:</strong> which one froze less, and held its bitrate better? Use that one here.</p>
+        <p><strong>Check:</strong> which one froze less and held its bitrate better? Use that one at this spot. Your phone can use 4G even with 5G on, so you're comparing the two settings.</p>
         <ul class="bul">
-          <li class="w"><span class="vh">Watch out: </span>4G isn't always the better one. In another place, test again or go back to automatic.</li>
+          <li class="w"><span class="vh">Watch out: </span>4G isn't always the better one. In another place, test again or go back to the automatic setting.</li>
           <li>Both drop? <a href="something-wrong.html#drops">More on drops on the move</a>, or <a href="second-network.html">add a second network</a>.</li>
         </ul>
         <p>More in <a href="phone-setup.html#private-test">the phone guide</a>.</p>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Apple: <a href="https://support.apple.com/guide/iphone/view-or-change-cellular-data-settings-iph3dd5f213/ios">cellular data settings</a> ("Turn off 5G: Tap Voice &amp; Data, then choose LTE"; options depend on "your iPhone model, carrier, and region"), <a href="https://support.apple.com/en-us/109323">cellular data with more than one SIM</a> ("choose a line"). Google: <a href="https://support.google.com/pixelphone/answer/2926415?hl=en">mobile networks on a Pixel</a> ("Pick your preferred network type from options, like 5G and LTE"; options "vary by phone and Android version"). Samsung: <a href="https://www.samsung.com/au/support/mobile-devices/change-network-mode/">changing the network mode</a> (in a low reception area "you may need to revert your Network Mode from 5G to 4G"). Moblink: <a href="https://github.com/eerimoq/moblink/blob/23f68fc0e9ecc2e2eeb09783061813c11ff8f9db/app/src/main/java/com/eerimoq/moblink/MainActivity.kt">source code</a> (it asks Android for a mobile connection with internet, not for 4G or 5G).</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Apple: <a href="https://support.apple.com/guide/iphone/view-or-change-cellular-data-settings-iph3dd5f213/ios">cellular data settings</a> ("Turn off 5G: Tap Voice &amp; Data, then choose LTE"; options depend on "your iPhone model, carrier, and region"), <a href="https://support.apple.com/en-us/109323">cellular data with more than one SIM</a> ("choose a line"; the <a href="https://support.apple.com/en-gb/109323">UK page</a> calls the menu "Mobile Service"). Google: <a href="https://support.google.com/pixelphone/answer/2926415?hl=en">mobile networks on a Pixel</a> ("Pick your preferred network type from options, like 5G and LTE"; options "vary by phone and Android version") and the <a href="https://android.googlesource.com/platform/packages/apps/Settings/+/7c598253ff60f06f8e6fe046f18fd88e9daa72d3/src/com/android/settings/spa/network/SimsSection.kt">SIMs page in Android's source code</a> (tapping a SIM opens its network settings). Samsung: <a href="https://www.samsung.com/au/support/mobile-devices/change-network-mode/">changing the network mode</a> (in a low reception area "you may need to revert your Network Mode from 5G to 4G"). Moblink: <a href="https://github.com/eerimoq/moblink/blob/23f68fc0e9ecc2e2eeb09783061813c11ff8f9db/app/src/main/java/com/eerimoq/moblink/MainActivity.kt">source code</a> (it asks Android for a mobile connection with internet, not for 4G or 5G).</p></details>
       </div>
     </section>
   </div>

@@ -612,7 +612,7 @@ test('Each live problem has checks, sources and a way to get more help', ()=>{
  for(const id of FIX){
   const h=answerHtml(home,id);
   assert.ok(h.includes('<details class="more fold sources" open><summary>Sources</summary><p class="tip-src"><a href="https://'),id);
-  assert.ok(h.includes('Still stuck?')&&h.includes('href="/something-wrong"')&&h.includes('Hide your stream key'),id);
+  assert.ok(h.includes('Still stuck?')&&h.includes('href="/something-wrong"')&&h.includes('Crop your stream key out of screenshots'),id);
   if(id==='picture-frozen'){
    assert.match(h,/<div class="fix-branches"><h2>Is the picture still moving in the preview on your phone\?<\/h2>/);
    assert.match(docs.get('fix.html'),/data-search="[^"]*wi-fi camera[^"]*noalbs[^"]*"><a href="\/fix\/picture-frozen"/);
@@ -803,7 +803,7 @@ test('/tips lists every tip; each tip has its answer, three steps, a check, its 
   assert.equal((how.match(/<ol class="checklist">(?:\s*<li>[\s\S]*?<\/li>){3}\s*<\/ol>/g)||[]).length,1,`${name}: three steps`);
   assert.ok(how.includes('<p><strong>Check:</strong> '),`${name}: the check`);
   assert.ok(/<ul class="bul">\s*<li/.test(how),`${name}: when it doesn't help`);
-  assert.ok(/<p>More in <a href="\/(?:phone-setup|power|something-wrong|fix\/[a-z-]+)(?:#[a-z-]+)?">/.test(how),`${name}: links the guide it comes from`);
+  assert.ok(/<p>More in <a href="\/(?:phone-setup|one-phone|power|something-wrong|fix\/[a-z-]+)(?:#[a-z-]+)?">/.test(how),`${name}: links the guide it comes from`);
   assert.ok(/<details class="more fold sources" open><summary>Sources<\/summary><p class="tip-src">[^<]*<a href="https:\/\//.test(how),`${name}: Sources`);
   assert.equal((how.match(/<p class="stamp">Checked <time datetime="\d{4}-\d{2}-\d{2}">/g)||[]).length,1,`${name}: Checked`);
  }

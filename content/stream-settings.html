@@ -10,9 +10,9 @@
       <div class="read">
         <p class="short-answer"><strong>In short:</strong> keep your bitrate at or below three quarters of the lowest upload you measure.</p>
         <ol class="checklist">
-          <li><strong>Measure</strong> where you'll stream, on mobile data and at the same time of day. <a href="data-plans.html#spot-check">Run three tests and note the lowest upload</a>.</li>
+          <li><strong>Run a speed test</strong> where you'll stream, on mobile data, at the time of day you'll stream. <a href="data-plans.html#spot-check">Do it three times and note the lowest upload</a>.</li>
           <li><strong>Take three quarters</strong> of that number. OBS gives this as a starting point. With 6 Mbps of upload, that's 4.5 Mbps.</li>
-          <li><strong>Pick a size</strong> from the table below that needs no more than that.</li>
+          <li><strong>Pick a size</strong> from the table below that needs no more than that. Then set that size and its bitrate in your app. In Moblin: Settings, Streams, your stream, then Video.</li>
         </ol>
         <ul class="bul">
           <li><strong>Walking or driving?</strong> Your upload changes all the time, so leave more room. Start lower and go up after a good test.</li>
@@ -26,24 +26,26 @@
     <section class="part" id="size" aria-labelledby="size-h" data-checked="2027-01-01">
       <h2 id="size-h"><!--art:studio-->Which size fits?</h2>
       <div class="read">
-        <p class="short-answer"><strong>In short:</strong> start with 720p at 30 fps and about 3 Mbps. Go up one step when that runs without trouble.</p>
+        <p class="short-answer"><strong>In short:</strong> start with 720p at 30 fps and 3 Mbps if your lowest upload is 4 Mbps or more. Go up one step when that runs without trouble and the next size still fits your upload.</p>
         <table class="ask-table maker-table">
           <caption class="vh">Bitrate per picture size on Twitch and YouTube</caption>
-          <thead><tr><th scope="col">Size</th><th scope="col">Twitch</th><th scope="col">YouTube, H.264</th></tr></thead>
+          <thead><tr><th scope="col">Size</th><th scope="col">Twitch</th><th scope="col">YouTube, H.264 (Mbps)</th></tr></thead>
           <tbody>
-            <tr><th scope="row">720p, 30 fps</th><td data-label="Twitch">3 Mbps</td><td data-label="YouTube, H.264">3 at least, 8 recommended</td></tr>
-            <tr><th scope="row">720p, 60 fps</th><td data-label="Twitch">4.5 Mbps</td><td data-label="YouTube, H.264">3 at least, 8 recommended</td></tr>
-            <tr><th scope="row">1080p, 30 fps</th><td data-label="Twitch">4.5 Mbps</td><td data-label="YouTube, H.264">5 at least, 14 recommended</td></tr>
-            <tr><th scope="row">1080p, 60 fps</th><td data-label="Twitch">6 Mbps</td><td data-label="YouTube, H.264">6 at least, 17 recommended</td></tr>
+            <tr><th scope="row">720p, 30 fps</th><td data-label="Twitch">3 Mbps</td><td data-label="YouTube, H.264 (Mbps)">3 at least, 8 recommended</td></tr>
+            <tr><th scope="row">720p, 60 fps</th><td data-label="Twitch">4.5 Mbps</td><td data-label="YouTube, H.264 (Mbps)">3 at least, 8 recommended</td></tr>
+            <tr><th scope="row">1080p, 30 fps</th><td data-label="Twitch">4.5 Mbps</td><td data-label="YouTube, H.264 (Mbps)">5 at least, 14 recommended</td></tr>
+            <tr><th scope="row">1080p, 60 fps</th><td data-label="Twitch">6 Mbps</td><td data-label="YouTube, H.264 (Mbps)">6 at least, 17 recommended</td></tr>
           </tbody>
         </table>
         <ul class="bul">
+          <li><strong>Measured less than 4 Mbps?</strong> Try another spot or another network first.</li>
+          <li><strong>Two numbers for YouTube?</strong> The first is the least YouTube asks for. The second is what it recommends. On a phone, stay near the first until a walking test looks clean.</li>
           <li><strong>Kick:</strong> 1 to 8 Mbps, up to 1080p at 60 fps. Kick gives no number per size.</li>
           <li><strong>Lots of movement?</strong> Walking and panning need more bitrate than a still shot. If the picture turns blocky when you move, <a href="fix/picture-blocky.html">go down one size</a>.</li>
           <li><strong>30 or 60 fps?</strong> 60 looks smoother. It also needs more bitrate, and more work from your phone.</li>
-          <li><strong>Data:</strong> an hour at 3 Mbps uses about 1.4 GB, at 6 Mbps about 2.7 GB. <a href="data-plans.html#calculator">Work out yours</a>.</li>
+          <li><strong>Data:</strong> an hour at 3 Mbps uses about 1.6 GB, at 6 Mbps about 3.0 GB, with the usual extra for sending. <a href="data-plans.html#calculator">Work out yours</a>.</li>
         </ul>
-        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Twitch: <a href="https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US">Broadcasting Guidelines</a>. YouTube: <a href="https://support.google.com/youtube/answer/2853702">encoder settings, bitrates and resolutions</a>. Kick: <a href="https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com">how to stream on Kick</a>. The data use is bitrate times time, without overhead.</p></details>
+        <details class="more fold sources" open><summary>Sources</summary><p class="tip-src">Twitch: <a href="https://help.twitch.tv/s/article/broadcasting-guidelines?language=en_US">Broadcasting Guidelines</a>. YouTube: <a href="https://support.google.com/youtube/answer/2853702">encoder settings, bitrates and resolutions</a>. Kick: <a href="https://help.kick.com/en/articles/7066931-how-to-stream-on-kick-com">how to stream on Kick</a>. The data use is bitrate times time, with sound at 128 kbps and <a href="data-plans.html#overhead">the extra for sending</a>.</p></details>
       </div>
     </section>
 
@@ -52,7 +54,7 @@
       <div class="read">
         <p class="short-answer"><strong>In short:</strong> the numbers in the table are for the last step, to the platform. If you stream straight from your phone, that's the only step.</p>
         <ul class="bul">
-          <li><strong>Phone to <a href="glossary.html#hub">hub</a>:</strong> set this one in your phone app. Your mobile upload decides how high it can go.</li>
+          <li><strong>Phone to <a href="glossary.html#hub">hub</a>:</strong> set this one in your phone app. Keep it at or below three quarters of your lowest mobile upload, as above.</li>
           <li><strong>Hub to platform:</strong> set this one in OBS. The hub's own internet carries it, so pick it from the table.</li>
           <li class="w"><span class="vh">Watch out: </span>The hub can't add detail that never arrived. If your phone sends a blocky 2 Mbps, 6 Mbps from OBS won't fix it.</li>
         </ul>
@@ -65,7 +67,7 @@
         <p class="short-answer"><strong>In short:</strong> H.264, a keyframe every 2 seconds and AAC sound work on Twitch and YouTube. Kick asks for H.264 and 2 seconds too.</p>
         <ul class="bul">
           <li><strong><a href="glossary.html#codec">Codec</a>:</strong> H.264 is the safe choice. YouTube also takes H.265 and AV1. Kick doesn't.</li>
-          <li><strong>Keyframe interval:</strong> 2 seconds.</li>
+          <li><strong>Keyframe interval:</strong> 2 seconds. A keyframe is a full picture. The frames after it only store what changed.</li>
           <li><strong>Sound:</strong> AAC at 128 kbps. That's what YouTube recommends for stereo, and Twitch takes up to 160.</li>
           <li><strong>Rate control in OBS:</strong> CBR, a constant bitrate. All three platforms ask for it.</li>
           <li><strong><a href="glossary.html#adaptive-bitrate">Adaptive bitrate</a> in your phone app:</strong> leave it on. It goes below your number when the connection gets weak, and back up later. <a href="something-wrong.html#lower-bitrate">Why it matters</a>.</li>
@@ -83,7 +85,7 @@
           <ul class="golive-list">
             <li><label><input type="checkbox" value="0" data-nojs-ok> Stream in private for 15 minutes, on mobile data, where you'll really be.</label></li>
             <li><label><input type="checkbox" value="1" data-nojs-ok> Walk, turn and pan. Talk while you do it.</label></li>
-            <li><label><input type="checkbox" value="2" data-nojs-ok> Watch the bitrate in your app. Does it stay near your number?</label></li>
+            <li><label><input type="checkbox" value="2" data-nojs-ok> Watch the bitrate in your app. It can dip when you walk. Does it come back up, and does the picture stay watchable?</label></li>
             <li><label><input type="checkbox" value="3" data-nojs-ok> Watch the result on a second device. Is it sharp when you move?</label></li>
             <li><label><input type="checkbox" value="4" data-nojs-ok> Write down the settings that worked.</label></li>
           </ul>

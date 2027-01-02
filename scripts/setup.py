@@ -559,7 +559,7 @@ def fix_detail_html(a: dict, services: list[dict], by_id: dict) -> str:
           </div>
         </div>
         {notes}
-        <p class="fix-support">{ui_icon("message-circle")}Asking for help? Include your app and its version, phone, network and when the problem started. Hide your stream key in screenshots.</p>
+        <p class="fix-support">{ui_icon("message-circle")}Asking for help? Include your app and its version, phone, network and when the problem started. Crop your stream key out of screenshots.</p>
         {sources_html(a)}
       </section>'''
 
