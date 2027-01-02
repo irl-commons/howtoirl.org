@@ -37,6 +37,27 @@ entry with the fix. `states` adds page states to check, such as home page answer
 that only show when they are the URL fragment. A control marked `data-nojs-ok` is
 complete without script (a checkbox that is only ticked) and is not reported as dead.
 
+## Search questions
+
+`search-questions.json` holds made-up questions, typed and dictated, each with the
+page or the part of a page that answers it, and some that no guide can answer.
+`npm test` runs them through the search of the built site and fails when a score
+drops below `minimum`. `npm run search-eval` prints the scores and every question
+in `tuning` whose first result isn't right:
+
+- `recall@1`, `recall@3`: the right page comes first, or is among the first three
+- `MRR`: a right page counts 1 in first place, 1/2 in second, 1/3 in third, averaged
+- `citation`: the first result also opens the right part of the page
+- `wrong`, `empty`: the first result is another page, or there is none
+- `abstained`: how many of the unanswerable questions get no result
+
+When a question misses, add the words people use in `scripts/guide_search.py`: to
+`HINTS` for one page, to `SYNONYMS` for a term several pages use, or to `SECTIONS`
+for one part of a long page. Only work on the questions in `tuning`. Those in
+`heldOut` show whether a change also helps with wording nobody had in mind, so
+don't fit words to them. Once you have, move the question to `tuning` and write
+a new one.
+
 ## Page weight
 
 `npm test` compares the size of each page (its HTML, and the HTML with the

@@ -95,8 +95,9 @@ The Guides tab on Help shows the badge on each of the site's own rows. The colou
 custom properties in `src/styles/site.css` for both light and dark themes.
 
 Home and Fix share their list of live problems and setup guides from `content/setup.yaml`.
-The Fix search index comes from page metadata, apps with support links and the published glossary
-(`scripts/guide_search.py`). Search runs in the browser. The guide links work without JavaScript.
+The Fix search index comes from page metadata, everyday words for the terms in the guides, apps with support
+links and the published glossary (`scripts/guide_search.py`). [CONTRIBUTING.md](CONTRIBUTING.md) explains how the
+build checks it with a set of questions. Search runs in the browser. The guide links work without JavaScript.
 
 Edit prose in `content/` and each page's title, description, language and pager
 link in `src/pages.yaml`. The head, header with the site navigation, drawings,

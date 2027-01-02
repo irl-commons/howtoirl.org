@@ -9,24 +9,36 @@ import render
 
 # Phrases people use before they know the terms in the guides.
 HINTS = {
-    'fix/no-sound-or-alerts.html': 'audio microphone mic muted silent chat cannot hear me stopped echo',
-    'fix/picture-frozen.html': 'video freeze freezing froze stuck stopped still live',
-    'fix/second-link-idle.html': 'second phone SIM network idle zero traffic',
-    'fix/live-not-on-platform.html': 'viewers offline not live phone says live nobody sees it Twitch YouTube',
+    'fix/no-sound-or-alerts.html': 'audio microphone mic muted silent quiet chat people cannot hear me voice stopped echo music donation tts',
+    'fix/picture-frozen.html': 'video image freeze freezing froze stuck stopped not moving still live',
+    'fix/second-link-idle.html': 'second phone SIM modem dongle hotspot network idle zero traffic nothing unused',
+    'fix/live-not-on-platform.html': 'viewers friends people offline not live phone says live nobody sees it nothing black Twitch YouTube',
     'something-wrong.html': 'stream cuts out lag laggy buffering choppy drops stopped disconnected',
     'power.html': 'modem restarts',
     'one-phone.html': 'start first stream beginner not started yet Twitch',
-    'hybrid.html': 'desk and away screen mic muted hear chat phone feed broadcast',
-    'more.html': 'phone gives up overheats shuts down battery died',
-    'satellite.html': 'no signal at all',
-    'action-camera.html': 'GoPro USB webcam video no audio microphone Wi-Fi camera test turn off',
+    'hybrid.html': 'desk and away screen mic muted hear chat phone feed broadcast gaming computer walk outside leave house',
+    'more.html': 'phone gives up overheats hot sun shuts down dies battery died empty drains cooler fan',
+    'satellite.html': 'no signal at all bars reception Starlink mountains forest sea boat countryside remote nowhere',
+    'second-network.html': 'another SIM modem dongle Wi-Fi cellular combine both backup',
+    'why-bonding.html': 'full bars reception fast 5G crowd busy festival concert stadium event city',
+    'better-picture.html': 'Sony Canon DSLR dark night quality capture card',
+    'several-cameras.html': 'two three multiple second camera angles at once',
+    'cloud.html': 'internet router broadband at home went down rent VPS',
+    'receiver.html': 'relay server where to send',
+    'build.html': 'DIY parts Raspberry Pi make my own',
+    'ready-made.html': 'buy rent hire kit complete',
+    'action-camera.html': 'GoPro Insta360 Osmo USB webcam video no audio microphone Wi-Fi camera test turn off connect',
     'phone-setup.html': 'two SIMs one iPhone second phone 0% camera switching leave Moblin freezes background Twitch Inspector bitrate picture',
     'data-plans.html': 'GB per hour data usage calculator',
-    'into-obs.html': 'scene switcher stats URL',
+    'into-obs.html': 'phone video feed computer laptop scene switcher stats URL',
     'glossary.html#stats-url': 'scene switcher',
     'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input',
     'tips/plug-in-before-live.html': 'add power cable while live unplug change battery',
-    'tips/clap-sync.html': 'audio delay out of sync',
+    'tips/clap-sync.html': 'audio delay out of sync lips mouth match voice late early',
+    'tips/wave-and-count.html': 'how far behind late lag seconds chat',
+    'tips/wipe-the-lens.html': 'blurry smeary foggy glowy dirty fingerprint',
+    'tips/twitch-test-mode.html': 'practice rehearse try private nobody watching',
+    'tips/power-bank-idle.html': 'switches turns itself off sleep',
 }
 
 # Direct a specific question to the relevant part of a long guide. Only
@@ -36,7 +48,13 @@ SECTIONS = {
     'action-camera.html': {'usb-or-wifi': 'gopro|webcam|usb|sound', 'wifi': 'wifi|hotspot'},
     'phone-setup.html': {'test-where': 'inspector|twitch', 'what-counts': 'sim',
                          'second-alone': 'leave|background|freeze', 'see-shares': 'zero|share'},
-    'data-plans.html': {'calculator': 'gb|hour|calculator'},
+    'data-plans.html': {'calculator': 'gb|hour|calculator', 'abroad': 'abroad|country|trip|travel|holiday|esim',
+                        'small-print': 'unlimited|slow|throttled', 'use-rules': 'hotspot|tethering|modem',
+                        'maps': 'coverage|map'},
+    'one-phone.html': {'one-phone-ios': 'iphone|ipad', 'one-phone-android': 'android'},
+    'something-wrong.html': {'show-something': 'tunnel|brb|show', 'ask-for-help': 'ask|write',
+                             'drops': 'pixelated|blocky|stutter|walk|move'},
+    'why-bonding.html': {'shared-cell': 'crowd|crowded|busy|event|festival|concert|stadium'},
     'protocols.html': {'latency': 'latency'},
 }
 
@@ -59,13 +77,28 @@ APPS = {
     'tips/watch-the-mic-meter.html': ['moblin'],
 }
 
+# Other words for terms the guides use: a page with the term on the left in its search text is also found by the
+# words on the right. Phrases that only fit one page belong in HINTS. The build stops when no page has a term.
+SYNONYMS = {
+    'abroad': 'travel trip holiday vacation foreign overseas',
+    'backpack': 'bag rucksack',
+    'flight': 'plane airplane airport luggage carry',
+    'gb': 'gig gigs gigabytes allowance',
+    'mobile data': 'cellular 4g 5g lte',
+    'mobile network': 'cellular carrier provider 4g 5g lte',
+    'plan': 'carrier provider contract prepaid',
+    'power bank': 'battery pack charger portable',
+    'private test': 'practice rehearse',
+    'spare phone': 'old extra another',
+}
+
 
 def topics(pages: list[dict], groups: list[dict], rendered: dict, services: list[dict]) -> dict[str, str]:
     """Collect headings and card labels at build time. Keep sources and navigation out."""
     labels = {c.get('href') or c['to'] + '.html': c['title'] + ' ' + c.get('text', '')
               for g in groups for c in g['cards']}
     apps = {s['id']: s['name'] for s in render.help_apps(services)}
-    result = {}
+    result, used = {}, set()
     for p in pages:
         name = p['name']
         if not category.of(name, p):
@@ -77,7 +110,12 @@ def topics(pages: list[dict], groups: list[dict], rendered: dict, services: list
         text = html.unescape(re.sub('<[^>]*>', ' ', ' '.join(h for h in headings if h != 'Still stuck?')))
         terms = ' '.join([p['description'], labels.get(name.removeprefix('fix/'), ''),
                           HINTS.get(name, ''), *SECTIONS.get(name, {}).values(), *(apps[key] for key in APPS.get(name, [])), text])
-        result[name] = ' '.join(dict.fromkeys(terms.lower().replace('|', ' ').split()))
+        terms = terms.lower().replace('|', ' ')
+        found = [term for term in SYNONYMS if re.search(rf'\b{re.escape(term)}\b', terms)]
+        used.update(found)
+        result[name] = ' '.join(dict.fromkeys(' '.join([terms, *(SYNONYMS[term] for term in found)]).split()))
+    if unused := sorted(SYNONYMS.keys() - used):
+        raise ValueError(f'No page uses these terms with synonyms: {", ".join(unused)}')
     return result
 
 

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "build": "python3 scripts/prepare.py && astro build && python3 scripts/finish.py && node scripts/share-images.mjs",
-    "test": "node --test scripts/check.test.mjs scripts/banned-phrases.test.mjs scripts/budget.test.mjs scripts/guide-search.test.mjs scripts/guide-rank.test.mjs",
+    "test": "node --test scripts/check.test.mjs scripts/banned-phrases.test.mjs scripts/budget.test.mjs scripts/guide-search.test.mjs scripts/guide-rank.test.mjs scripts/search-eval.test.mjs",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build && npm test",
     "check:browser": "node --test scripts/browser.test.mjs",
     "budget": "node scripts/budget.mjs",
+    "search-eval": "node scripts/search-eval.mjs",
     "snapshots": "node scripts/snapshots.mjs",
     "serve": "node scripts/serve.mjs"
   },
