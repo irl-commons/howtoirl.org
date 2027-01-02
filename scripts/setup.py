@@ -559,7 +559,7 @@ def fix_detail_html(a: dict, services: list[dict], by_id: dict) -> str:
           </div>
         </div>
         {notes}
-        <p class="fix-support">{ui_icon("message-circle")}Asking for help? Include your app and its version, phone, network and when the problem started. Hide your stream key in screenshots.</p>
+        <p class="fix-support">{ui_icon("message-circle")}Asking for help? Include your app and its version, phone, network and when the problem started. Crop your stream key out of screenshots.</p>
         {sources_html(a)}
       </section>'''
 
@@ -703,7 +703,8 @@ def fill(body: str, setup: dict, *, home: bool) -> str:
     groups = {g['id']: g for g in setup['groups']}
     slots = {
         'phone-links': phone_links,
-        'symptoms': lambda: symptoms_html(groups['fix']['cards'], share=not home),
+        # Home keeps the first four, which streamers ask about most. Fix lists them all.
+        'symptoms': lambda: symptoms_html(groups['fix']['cards'][:4] if home else groups['fix']['cards'], share=not home),
         'improve': lambda: improve_html(groups['improve'], home),
         'learn': lambda: learn_html(groups['learn']['cards']),
         'answers': lambda: moved_html(setup),
@@ -715,9 +716,10 @@ def fill(body: str, setup: dict, *, home: bool) -> str:
 HELP_PAGES = {'one-phone': 'sender', 'second-network': 'connections', 'hybrid': 'tools', 'better-picture': 'sender',
               'several-cameras': 'tools', 'cloud': 'receiver', 'more': 'sender', 'satellite': 'connections', 'receiver': 'receiver',
               'into-obs': 'tools', 'build': 'sender', 'ready-made': 'sender', 'live-not-on-platform': 'tools', 'picture-frozen': 'sender',
-              'no-sound-or-alerts': 'tools', 'second-link-idle': 'connections', 'data-plans.html': 'connections', 'why-bonding.html': 'connections',
+              'no-sound-or-alerts': 'tools', 'second-link-idle': 'connections',
+              'picture-blocky': 'sender', 'sound-out-of-sync': 'tools', 'stuck-on-brb': 'tools', 'data-plans.html': 'connections', 'why-bonding.html': 'connections',
               'something-wrong.html': 'tools', 'protocols.html': 'receiver', 'power.html': 'sender', 'phone-setup.html': 'connections',
-              'action-camera.html': 'sender'}
+              'action-camera.html': 'sender', 'stream-settings.html': 'sender', 'crowds.html': 'connections', 'chat-and-crew.html': 'tools'}
 HELP_SKIP = {'a', 'in', 'one', 'the', 'and', 'to', 'your'}
 
 
