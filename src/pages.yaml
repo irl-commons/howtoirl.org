@@ -104,6 +104,14 @@ phone-setup.html:
   section: help.html
   next: {href: protocols.html, label: "RTMP, SRT or SRTLA?"}
 
+bike.html:
+  title: "Stream from a bike · How to IRL"
+  description: "Set everything up while you stand still, keep both hands on the bars, keep wind out of the microphone and know what to do when the stream drops."
+  section: help.html
+  part: sender
+  share_icon: action
+  next: {href: action-camera.html, label: "Use an action camera in your stream"}
+
 action-camera.html:
   title: Use an action camera in your stream · How to IRL
   description: "How to get live video from a DJI, GoPro or similar camera to your phone, over USB or Wi-Fi: what the camera and the app need, 2.4 or 5 GHz, and a test at home."
