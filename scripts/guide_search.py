@@ -19,6 +19,7 @@ HINTS = {
     'hybrid.html': 'desk and away screen mic muted hear chat phone feed broadcast',
     'chat-and-crew.html': 'text to speech TTS read chat mod moderator remote control Tailscale alerts crew',
     'more.html': 'phone gives up overheats shuts down battery died',
+    'events.html': 'concert convention stadium festival busy network slow crowd venue wifi login page captive portal',
     'satellite.html': 'no signal at all',
     'multistream.html': 'multistream simulcast restream TikTok portrait 9:16 same time two platforms',
     'action-camera.html': 'GoPro USB webcam video no audio microphone Wi-Fi camera test turn off',
