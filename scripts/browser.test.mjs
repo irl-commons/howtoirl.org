@@ -315,6 +315,8 @@ test('Help ranks matching tips and guides, supports app filters and restores edi
   assert.equal(await first.getAttribute('href'),'/tips/twitch-test-mode');
   await input.fill('no audio');
   assert.equal(await first.getAttribute('href'),'/fix/no-sound-or-alerts');
+  await input.fill('test mic while walking');
+  assert.equal(await first.getAttribute('href'),'/tips/watch-the-mic-meter#walking');
   await input.fill('zzzzzz');
   assert.ok(await page.locator('#gnone').isVisible());
   await input.fill('');
@@ -372,6 +374,8 @@ test('Fix search works by keyboard, dismisses results and opens the selected gui
   assert.equal(await input.evaluate(el=>document.activeElement===el),true);
   await input.fill('zzzzzz');
   assert.match(await results.innerText(),/No matches/);
+  await input.fill('wind noise');
+  assert.equal(await results.locator('a').first().getAttribute('href'),'/tips/watch-the-mic-meter#walking');
   await input.fill('frozen');
   await input.press('Enter');
   await page.waitForURL(server.origin+'/fix/picture-frozen');

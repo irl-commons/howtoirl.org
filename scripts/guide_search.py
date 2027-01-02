@@ -24,7 +24,7 @@ HINTS = {
     'data-plans.html': 'GB per hour data usage calculator',
     'into-obs.html': 'scene switcher stats URL',
     'glossary.html#stats-url': 'scene switcher',
-    'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input',
+    'tips/watch-the-mic-meter.html': 'chat cannot hear me microphone input understand voice outside noise jacket rubbing',
     'tips/plug-in-before-live.html': 'add power cable while live unplug change battery',
     'tips/clap-sync.html': 'audio delay out of sync',
 }
@@ -40,6 +40,7 @@ SECTIONS = {
                          'second-alone': 'leave|background|freeze', 'see-shares': 'zero|share'},
     'data-plans.html': {'calculator': 'gb|hour|calculator'},
     'protocols.html': {'latency': 'latency'},
+    'tips/watch-the-mic-meter.html': {'walking': 'walking|walk|wind|rustle|clothes|jacket|rubbing'},
 }
 
 

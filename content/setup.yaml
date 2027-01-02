@@ -726,7 +726,7 @@ answers:
       - title: Check the mic
         before:
           - 'Hearing an echo? Mute the player on your second device. If viewers still hear two copies, check whether <a href="#several-cameras">two feeds carry the same sound</a>.'
-          - "Speak into the mic. Check that the right input is selected and its level moves with your words."
+          - 'Speak into the mic. Check that the right input is selected and its level moves with your words. If your voice gets hard to understand outside, <a href="tips/watch-the-mic-meter.html#walking">try a short walking test</a> before your next stream.'
           - '! A scene can switch to another mic. In Moblin that''s a scene''s Override setting (a <a class="gl" href="glossary.html#mic-override">mic override</a>). Check the mic of the scene you''re in.'
       - title: If you use OBS, check the mixer
         before:

@@ -67,6 +67,9 @@ test('Questions lead to the relevant page in the built Fix index',async()=>{
   ['I stopped my phone. Am I still live?','/hybrid'],
   ['two SIMs in one iPhone','/phone-setup'],
   ['How many GB per hour?','/data-plans'],
+  ['wind noise','/tips/watch-the-mic-meter'],
+  ['jacket rubbing on mic','/tips/watch-the-mic-meter'],
+  ['Can people understand me while walking outside?','/tips/watch-the-mic-meter'],
  ]) assert.equal(top(q)[0],path,q+' → '+top(q).join(', '));
  for(const {href,title} of rows.filter(r=>r.href.startsWith('/tips/'))) assert.equal(top(title)[0],href,title);
  assert.deepEqual(top('zzzzzz'),[]);
