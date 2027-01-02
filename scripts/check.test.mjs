@@ -112,16 +112,24 @@ test('Local links and fragments resolve',async()=>{
   if(hash&&docs.has(target))assert.ok(ids(docs.get(target)).has(hash),`${name}: ${value}`);
  }
 });
-test('Strict CSP: one first-party script, no inline executable code or third-party resources',async()=>{
+test('Strict CSP: one first-party script, inert JSON-LD only, no inline executable code or third-party resources',async()=>{
  const scripts=new Set();
  for(const [name,text] of docs){
   assert.ok(!/<style\b|\sstyle=|\son\w+=/i.test(text),name);
   const pageScripts=[...text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
-  assert.equal(pageScripts.length,1,name);
-  for(const m of pageScripts){
+  const executable=pageScripts.filter(m=>!/\btype="application\/ld\+json"/.test(m[1]));
+  const jsonLd=pageScripts.filter(m=>/\btype="application\/ld\+json"/.test(m[1]));
+  assert.equal(executable.length,1,name);
+  assert.equal(jsonLd.length,1,name);
+  for(const m of executable){
    assert.match(m[1],/\btype="module"/);
    assert.match(m[1],/\bblocking="render"/);
    assert.equal(m[2].trim(),'');const src=/src="([^"]+)"/.exec(m[1]);assert.ok(src);assert.ok(src[1].startsWith('/assets/'));scripts.add(src[1]);
+  }
+  for(const m of jsonLd){
+   assert.ok(!/\bsrc=/i.test(m[1]),name);
+   assert.ok(!/<\/?script|<!--/i.test(m[2]),name);
+   assert.doesNotThrow(()=>JSON.parse(m[2]),name);
   }
   assert.ok(!/<(?:img|script|iframe|video|audio)[^>]+src="(?:https?:|\/\/)|<link[^>]+href="(?:https?:|\/\/)(?![^>]*rel="canonical")/i.test(text.replace(/<link rel="(?:canonical|alternate)"[^>]*>/g,'')),name);
  }
@@ -851,5 +859,88 @@ with tempfile.TemporaryDirectory() as tmp:
     assert share.template_hash() == before, 'moving the stylesheet changed the card hash'
     (root / 'src/styles/site.css').write_bytes(css + b'.x{}')
     assert share.template_hash() != before, 'a stylesheet change must change the card hash'
+`],{stdio:'pipe'});
+});
+
+test('Structured data: Organization, BreadcrumbList and HowTo JSON-LD stay valid, canonical and CSP-safe', async()=>{
+ const addr=name=>name==='index.html'?'':name.replace(/\.html$/,'');
+ const howtoPages=new Set();
+ for(const [name,text] of docs){
+  const m=/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/.exec(text);
+  assert.ok(m,`${name}: missing JSON-LD block`);
+  const parsed=JSON.parse(m[1]);
+  assert.equal(parsed['@context'],'https://schema.org',name);
+  assert.ok(Array.isArray(parsed['@graph'])&&parsed['@graph'].length>=1,name);
+  const canonical=`https://${config.domain}/${addr(name)}`;
+  const types=parsed['@graph'].map(n=>n['@type']);
+  assert.ok(!types.includes('FAQPage'),`${name}: FAQPage must stay excluded`);
+  for(const node of parsed['@graph']){
+   for(const u of [node.url,node['@id']].filter(Boolean)){
+    assert.ok(!/\.html(?:[#?]|$)/.test(u),`${name}: ${u} uses .html`);
+   }
+  }
+  if(name==='index.html'){
+   assert.deepEqual(types,['Organization','Organization','WebSite']);
+   const [commons,siteOrg,website]=parsed['@graph'];
+   assert.equal(commons['@id'],'https://irlcommons.org/#organization');
+   assert.equal(siteOrg['@id'],'https://howtoirl.org/#organization');
+   assert.equal(siteOrg.parentOrganization['@id'],commons['@id']);
+   assert.ok(siteOrg.logo?.url?.startsWith('https://howtoirl.org/assets/share/site.png?v='));
+   assert.ok(Array.isArray(siteOrg.sameAs)&&siteOrg.sameAs.includes('https://github.com/irl-commons/howtoirl.org'));
+   assert.equal(website.url,'https://howtoirl.org/');
+   assert.equal(website.publisher['@id'],siteOrg['@id']);
+  }else{
+   const crumb=parsed['@graph'].find(n=>n['@type']==='BreadcrumbList');
+   assert.ok(crumb,`${name}: missing BreadcrumbList`);
+   assert.equal(crumb['@id'],`${canonical}#breadcrumb`,name);
+   const list=crumb.itemListElement;
+   assert.ok(list.length>=2,name);
+   assert.equal(list[0].position,1,name);
+   assert.equal(list[0].item,'https://howtoirl.org/',name);
+   assert.equal(list.at(-1).item,canonical,name);
+   list.forEach((item,i)=>{
+    assert.equal(item.position,i+1,name);
+    assert.ok(item.name&&!item.name.includes('\u00ad'),`${name}: bad breadcrumb label`);
+    assert.ok(!/\.html(?:[#?]|$)/.test(item.item),`${name}: ${item.item}`);
+   });
+   if(name.startsWith('fix/'))assert.equal(list[1].item,'https://howtoirl.org/fix',name);
+   if(name.startsWith('tips/'))assert.equal(list[1].item,'https://howtoirl.org/tips',name);
+   const howto=parsed['@graph'].find(n=>n['@type']==='HowTo');
+   if(howto){
+    howtoPages.add(name);
+    assert.equal(howto.url,canonical,name);
+    assert.ok(howto.image.startsWith(`https://${config.domain}/assets/share/`),name);
+    assert.ok(Array.isArray(howto.step)&&howto.step.length>=2,`${name}: HowTo needs at least two steps`);
+    for(const entry of howto.step){
+     if(entry['@type']==='HowToSection'){
+      assert.ok(entry.name&&entry.itemListElement.length>=1,name);
+      for(const s of entry.itemListElement){
+       assert.equal(s['@type'],'HowToStep',name);
+       assert.ok(s.text&&!/{[a-z0-9-]+}/.test(s.text),`${name}: unresolved token in step`);
+      }
+     }else{
+      assert.equal(entry['@type'],'HowToStep',name);
+      assert.ok(entry.text&&!/{[a-z0-9-]+}/.test(entry.text),`${name}: unresolved token in step`);
+     }
+    }
+   }
+  }
+ }
+ for(const tip of config.pages.filter(p=>p.startsWith('tips/')))assert.ok(howtoPages.has(tip),`${tip} should emit HowTo`);
+ for(const guide of ['one-phone.html','second-network.html','hybrid.html','phone-setup.html','protocols.html','power.html','something-wrong.html','stream-settings.html','crowds.html','data-plans.html']){
+  assert.ok(howtoPages.has(guide),`${guide} should emit HowTo`);
+ }
+ for(const nonStep of ['index.html','help.html','fix.html','tips.html','glossary.html','links.html','contact.html','legal-notice.html','impressum.html','privacy.html','datenschutz.html']){
+  assert.ok(!howtoPages.has(nonStep),`${nonStep} must not emit HowTo`);
+ }
+ await assert.rejects(()=>stat(path.join(root,'llms.txt')),'llms.txt must stay excluded');
+ const {execFileSync}=await import('node:child_process');
+ execFileSync('python3',['-c',`
+import json, sys
+sys.path.insert(0, "scripts")
+import structured_data as sd
+encoded = sd.serialize_jsonld({"name": "</script><!--test-->"})
+assert "</script" not in encoded and "<!--" not in encoded
+assert json.loads(encoded) == {"name": "</script><!--test-->"}
 `],{stdio:'pipe'});
 });

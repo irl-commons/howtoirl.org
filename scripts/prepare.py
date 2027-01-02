@@ -9,6 +9,7 @@ import setup as setup_answers
 import share
 import category
 import guide_search
+import structured_data
 pkg=ROOT/'node_modules/@irl-commons/data'
 data={k:json.loads((pkg/'data'/f'{k}.json').read_text())[k] for k in ['words','services','guides','standards']}
 cfg=json.loads((ROOT/'site.json').read_text())
@@ -88,7 +89,9 @@ rendered['help.html']=help_badges(guide_search.help_index(rendered['help.html'],
 (ROOT/'.generated/answer-pages.json').write_text(json.dumps(answer_meta,ensure_ascii=False))
 # Every page gets its link preview tags and share image (scripts/share.py, src/components/Head.astro,
 # scripts/share-images.mjs).
-(ROOT/'.generated/share.json').write_text(json.dumps(share.manifest(authored+answer_meta,rendered,setup,cfg),ensure_ascii=False,indent=1))
+share_data=share.manifest(authored+answer_meta,rendered,setup,cfg)
+(ROOT/'.generated/share.json').write_text(json.dumps(share_data,ensure_ascii=False,indent=1))
+(ROOT/'.generated/structured-data.json').write_text(json.dumps(structured_data.manifest(authored+answer_meta,rendered,setup,share_data,cfg),ensure_ascii=False,indent=1))
 # The sitemap lists every page in site.json.
 (ROOT/'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
  +''.join(f'  <url><loc>https://{cfg["domain"]}/{address(n)}</loc></url>\n' for n in cfg['pages'])+'</urlset>\n')
